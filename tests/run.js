@@ -138,9 +138,10 @@ section('網站檔案', () => {
   eq('起始網址用相對路徑', [mf.start_url, mf.scope], ['./', './']);
   const repo = html.match(/repo:'([^']+)'/)[1]; eq('儲存庫名稱', repo, 'ha20030601/tw-wire-calc');
   for (const [k, t] of Object.entries({ bug: 'bug_report.yml', feature: 'feature_request.yml' })) eq(`範本 ${t}`, [html.includes(t), has('.github/ISSUE_TEMPLATE/' + t)], [true, true]);
-  for (const m of html.matchAll(/<script(?: id="core")?>([\s\S]*?)<\/script>/g)) eq('程式語法', !!new (require('vm').Script)(m[1]), true);
+  for (const m of html.matchAll(/<script(?: id="\w+")?>([\s\S]*?)<\/script>/g)) eq('程式語法', !!new (require('vm').Script)(m[1]), true);
   const files = fs.readdirSync(root, { recursive: true }).map(String).filter(f => !/^(\.git|node_modules|\.claude)([\\/]|$)/.test(f) && /\.(html|js|json|ya?ml|md|webmanifest)$/.test(f));
   for (const f of files) if (!f.endsWith('run.js')) eq(`沒有金鑰 ${f}`, /gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|@gmail\.com/.test(read(f)), false);
+  eq('找不到頁面時有自己的說明頁', /<a href="\/">/.test(read('wire-calc/404.html')), true); eq('網頁不被中途改寫', /^ {2}Cache-Control: .*no-transform$/m.test(read('wire-calc/_headers')), true);
   eq('不從外部網站載入程式或樣式', /<(?:script|link)[^>]+(?:src|href)="https?:/.test(html), false);
 });
 

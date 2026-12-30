@@ -1,4 +1,6 @@
+# no-transform：不讓 Cloudflare 在網頁裡插入機器人偵測程式，也保留 ETag，更新時不必重新下載
 /*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), camera=(), microphone=()
