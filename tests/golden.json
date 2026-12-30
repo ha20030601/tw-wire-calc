@@ -1,90 +1,90 @@
 {
- "params": "bbbcce3f03f211a7c37b4b25e9c0160ccac9d4013e2fb3e5f58acfc769cb9b22",
+ "params": "b2711ccc3d697ba4b0c7ae5ae560e9cd448c598db566f5250da130192e3e9716",
  "total": 17352,
  "groups": {
   "線徑配管 branch pvc/pvc": {
    "n": 672,
-   "sha256": "b2d82c34c6b629f0c6255e21c2f99fc49ad92486eb679815ebaf85c4d964df45"
+   "sha256": "642ebcf302a9f4f494a7a0fd7b46344ed62d1ab5fa06ad3aab15c57d665ac5ff"
   },
   "線徑配管 branch pvc/emt": {
    "n": 672,
-   "sha256": "58242373317b571c0789adb1b09ac67380469a459bc03264651d0f5954997967"
+   "sha256": "a73cff07e98ffd6f0228673a45a8b5b7b2635abd136d65575843dad9d55297cc"
   },
   "線徑配管 branch pvc/rsg": {
    "n": 672,
-   "sha256": "68b2e8590410ce879873a3533f16a0ea296d1c841ee190d3b499ad7813b563a8"
+   "sha256": "f559f27804734477d41627e88b212b73c69000766f7340f8a1c2b74c8efdea14"
   },
   "線徑配管 branch xlpe/pvc": {
    "n": 672,
-   "sha256": "79a794530268f755f8bbe7e68293081b0253b2bc63ac0763876ab8ea4ec648d5"
+   "sha256": "2526bb41aa5ac9b5889a6d1471a5e4867b4f64cbdeca35ec1322604e3d4b3e4f"
   },
   "線徑配管 branch xlpe/rsg": {
    "n": 1344,
-   "sha256": "35e43d0cd3ec1f0ab85dbd53109ed8be036d0feda37db3a42ad19635740328fc"
+   "sha256": "042b0e0c2acb3e7b33e8b618804dabfb036437c5442d636b43bdeebaf48183ac"
   },
   "線徑配管 branch xlpe/emt": {
    "n": 672,
-   "sha256": "982ddaadaa64aeb86a231d971bb5f85b0a1b63496db9e9bdffba492362580704"
+   "sha256": "c780a3758bb3abae7928153805bd67abf7e7c12e7cd2dddf8be550185e1a09f5"
   },
   "線徑配管 outlet pvc/pvc": {
    "n": 672,
-   "sha256": "15db6549be21007192891cbd31f96111d330e3774cee9d550e1966b3466ce136"
+   "sha256": "782740a414b2bf42423e65ee209280d947ae5ca144e40c81e32ec3f59c2b92fa"
   },
   "線徑配管 outlet pvc/emt": {
    "n": 672,
-   "sha256": "19ae9d3b1b991feca15c18524060c723d5419a6b3a6319a7b420d85ecada87f8"
+   "sha256": "52bca65699285b28e54335f0ddea746ee964c8a256bb090773a10a60c155933a"
   },
   "線徑配管 outlet pvc/rsg": {
    "n": 672,
-   "sha256": "12dbe5d8e20550d7f7310c22796b32a3f98ab8ac64757b10c38df1df508a507b"
+   "sha256": "c2e08e010fda151e52843c47d24efc995233b96aa518e0d60c41efd598a10849"
   },
   "線徑配管 outlet xlpe/pvc": {
    "n": 672,
-   "sha256": "47ae46aee6f7658a051609ad0f2e5674db05d98dacdba3fc59a5004321cdaf94"
+   "sha256": "2df64b1a8be40a36afb10f069819a3385c48f7c90d632f12116f85173cafa88d"
   },
   "線徑配管 outlet xlpe/rsg": {
    "n": 1344,
-   "sha256": "01b3af011c1232d3f6c14b46e8f28c81711ffffcd81767e2e0ba282fb6204bd6"
+   "sha256": "f1325c9dbbc7d77d93f69ebf23ecb534f6a49b12ae6c232471125d568e9b923e"
   },
   "線徑配管 outlet xlpe/emt": {
    "n": 672,
-   "sha256": "e346aed007591806271ac6db0b079618835d811b04ffc2a05e8d88083ad003a8"
+   "sha256": "befba18efea34215e4db0811300e404abec3dc45805e8df6c44b242bb67821b7"
   },
   "線徑配管 feeder pvc/pvc": {
    "n": 672,
-   "sha256": "40f00ff9e6efd37077c86640858caa9603f2eedd71501f7ed4902597402942d4"
+   "sha256": "b96bd661acb5506905069be05e8670153077d43a38945aacf5c7988d71b44974"
   },
   "線徑配管 feeder pvc/emt": {
    "n": 672,
-   "sha256": "9871452560f62b065ff782c759421edaaf3d8c86ec7fcc4cd1ed63a722ed17e7"
+   "sha256": "7431c75ed31d1eb5660aab60d0810167fb60f87ab3c6cc0414f8b616b9ddebea"
   },
   "線徑配管 feeder pvc/rsg": {
    "n": 672,
-   "sha256": "c134ee4250a5c25b1b89d2760770234b24756c3b68a8becaad801155ee4c81b4"
+   "sha256": "92df9d04cec162575b8bc22fce147e0b2b9cb0146b2a925cfa5a1bad785609c7"
   },
   "線徑配管 feeder xlpe/pvc": {
    "n": 672,
-   "sha256": "99e3d80ba2b89d1eb1227d5925c7bf11ad35679c96f97425e48f221e7e9be67e"
+   "sha256": "1e164a1e8ecb9a1e3a225e7d340f85518f8082ea798808a96e331c3285c35015"
   },
   "線徑配管 feeder xlpe/rsg": {
    "n": 1344,
-   "sha256": "954d940c9b89c0e12b2e969e172a3f40d69e42555d12535f55b034d3b3f9b78e"
+   "sha256": "1b0550b653adc95b8026956b47617dda0b3b70ac301424b5708de2b2cb96ff31"
   },
   "線徑配管 feeder xlpe/emt": {
    "n": 672,
-   "sha256": "f712febea531535dc0bd1cefaa2f50e5765378b29588c1666cab2137aec0b576"
+   "sha256": "0f31befec22a9c8d738437ec1a5608e51852e6e359970f572833dbb181552139"
   },
   "馬達壓降 3Φ pvc/pvc": {
    "n": 540,
-   "sha256": "d630209bc6cbbfc5984936afc833ef538c1085c9198dd4b03a061083b54b16ad"
+   "sha256": "7db3e638790fe3b3fcb2bac48bcf087fabcf8ff20105a4d7bf6ab40dcbe3d41a"
   },
   "馬達壓降 3Φ xlpe/emt": {
    "n": 540,
-   "sha256": "1b274189d180299c5c43855af63061f69d31acf70a8357747e8ce2b9912c0920"
+   "sha256": "8093fbbfab9fcea89a01868fcfa0de934a79ba4647097f4698f803430a3bde33"
   },
   "馬達壓降 3Φ xlpe/rsg": {
    "n": 540,
-   "sha256": "8b97787f383b7e7403a985b5cd7b7cecba919559aed97015bec3e13aae2d5558"
+   "sha256": "e8f4bb4150c6158dd6a3ae30da63e1ff20a94f5dd9032868a6e66fa3bd18c340"
   },
   "馬達壓降 1Φ pvc/pvc": {
    "n": 540,
