@@ -588,6 +588,56 @@ function motor(P,x){
   return r;
 }
 
+/* ---- 線徑查電流：indoor 的反向查詢 ---- */
+// 只查單條導線，數值全部來自 basis、ampacity、topBreaker、blocks，不另立公式。
+// 參數被使用者改過時標成「自訂」，不冒充法規數值。
+const STOCK=defaults();
+const down=v=>String(Math.floor(v*100+1e-6)/100); // 容許值一律無條件捨去，照著輸入「線徑配管」頁一定合格
+const at=(o,p)=>p.split('/').reduce((v,k)=>v?.[k],o);
+const own=(P,item,...paths)=>paths.every(p=>JSON.stringify(at(P,p))===JSON.stringify(at(STOCK,p)))?item:{...item,tag:'自訂',text:item.text+'；數值已由使用者修改'};
+// x：wire 線徑 id、ins、pipe、term、temp；m 管內載流導線數（不含接地線）
+function lookup(P,x){
+  const w=wire(x.wire),b=basis(P,x),a=ampacity(P,b,w,x.m),col=column(x.m),min=wire(P.rule.minWire);
+  const r={x,wire:w,b,a,m:x.m,col,cap:a.cap,rows:[],uses:[],notes:[],limits:[]};
+  if(a.cap==null)r.limits.push(law(`規則${b.ref}的「${COLS[col]}」欄沒有列 ${w.name}。本工具不外推，請減少同管條數或分管`));
+  else{
+    r.rows=[
+      ['表列安培容量',`${a.listed} A`,own(P,law(`${b.ref}「${COLS[col]}」欄（第 25 條第 ${x.pipe==='pvc'?3:2} 款）`),`amp/${b.table}/${w.id}/${col}`)],
+      ['載流導線數',x.m<4?'不折減':x.m<10?'改查欄位':`× ${coef(a.fc)}`,x.m<10?law(`${x.m} 條，直接查「${COLS[col]}」欄，不另乘係數（表二五～六註 2）`):own(P,law(`${x.m} 條，用「3 條以下」欄乘係數（第 25 條第 5 款、表二五～六）`),`count/${band(x.m)}`)],
+      ['周溫修正',`× ${coef(b.ft)}`,own(P,law(`${x.temp}°C，溫度基準 ${b.t}°C（第 25 條第 7 款、表二五～七）`),`temp/${x.temp}/c${b.t}`)]];
+    r.uses=['branch','outlet','feeder'].map(use=>{
+      const small=w.i<min.i,top=small?null:topBreaker(P,w,a.cap,use,b.metalPvc),next=P.nfb.find(s=>s>(top??0));
+      const why=small?(use==='feeder'?safe(`幹線比照分路，最小用 ${min.name}（第 19 條）`):law(`低於規則第 19 條的分路最小線徑 ${min.name}`)):next==null?null:blocks(P,w,a.cap,next,use,b.metalPvc);
+      if(why?.tag==='估算')why.text+='（第 79 條第 2 項沒有列這個線徑）';
+      const share=use==='feeder'?1/P.rule.contK:P.rule.contLoad/100; // 第 50 條／第 38 條第 4 款
+      return {use,top,why:why&&own(P,why,'nfb','branch','rule/minWire','rule/nextMax',`wires/${w.id}/nfbMax`,`wires/${w.id}/nfbEst`),
+        cont:top==null?null:Math.min(a.cap/P.rule.contK,top*share),rest:top==null?null:Math.min(a.cap,top)};
+    });
+    r.notes=[
+      own(P,law('NFB 上限：一般分路與幹線可用標準額定的高一級（第 79 條第 1 項），插座分路不得超過安全電流（第 39 條第 2 款）'),'nfb','rule/nextMax'),
+      own(P,law(`連續負載：不超過安全電流 ÷ ${P.rule.contK}（第 39、50 條），也不超過 NFB 額定的 ${P.rule.contLoad}%（第 38 條第 4 款）`),'rule/contK','rule/contLoad')];
+    const [u,o]=r.uses;
+    if(u.top==null)r.limits.push(law(`${w.name} 不能當分路導線（最小 ${min.name}，第 19 條），安培容量只供分接導線等用途參考`));
+    else if(u.top<a.cap-EPS)r.limits.push({...u.why,text:`導線可到 ${down(a.cap)} A，但 NFB 最大只能 ${u.top} A，實際負載以 NFB 為準。${u.why.text}`});
+    if(u.top!=null&&o.top==null)r.limits.push({...o.why,text:`這個條件不能用在插座分路。${o.why.text}`});
+  }
+  if(x.ins==='xlpe')r.limits.push(law(x.pipe==='pvc'?'PVC 管只能用 60°C 的表二五～五，XLPE 線也一樣（第 25 條第 3 款、第 341 條）':x.term<90?`XLPE 線耐 90°C，但端子只有 ${x.term}°C，以端子溫度計算（第 23 條第 4 款）`:'開關與設備的端子都要標示 90°C，才能用這個數值（第 23 條第 4 款）'));
+  r.limits.push(law('只適用銅導線；其他材質要另外配合安培容量調整尺寸，附表沒有數值（第 16 條第 1 款）'),scope('只計算單條導線。並聯導線每條要 50 mm² 以上，須另外設計（第 22 條）'),scope('載流導線數不含接地線；中性線只有在單相三線、三相四線有諧波時才計入（第 25 條第 6 款）'));
+  return r;
+}
+// 同一組條件下，全部線徑的 PVC 線與 XLPE 線修正後安培容量；規則未列為 null
+function lookupTable(P,x){
+  const [p,q]=['pvc','xlpe'].map(ins=>basis(P,{...x,ins}));
+  return {pvc:p,xlpe:q,rows:WIRES.map(w=>({wire:w,pvc:ampacity(P,p,w,x.m).cap,xlpe:ampacity(P,q,w,x.m).cap}))};
+}
+function lookupText(P,r){
+  const x=r.x,each=f=>r.uses.map(u=>`${USE[u.use]} ${f(u)}`).join('，');
+  const L=['【線徑查電流】',`線徑：${r.wire.name} ${r.wire.kind}（銅），${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，${PIPES[x.pipe].name}，載流導線 ${x.m} 條，周溫 ${x.temp}°C`];
+  if(r.cap!=null)L.push(...r.rows.map(([k,v,n])=>`${k}：${v}，${n.text}`),`修正後允許載流量：${down(r.cap)} A`,`NFB 上限：${each(u=>u.top==null?'不可用':u.top+' A')}`,`全部是連續負載時最多：${each(u=>u.cont==null?'不可用':down(u.cont)+' A')}`);
+  L.push('限制：',...r.limits.filter(n=>n.tag!=='範圍').map(n=>'・'+n.text));
+  return [...L,lawLine(P)].join('\n');
+}
+
 /* ---- 管內剖面：讓導線依重力落在管底，回傳圓心 ---- */
 function pack(radii,R){
   const p=radii.map((r,i)=>{const a=i*2.4,d=(R-r)*Math.sqrt((i+.5)/radii.length)*.9;return {x:d*Math.cos(a),y:d*Math.sin(a),r}});
@@ -640,7 +690,7 @@ function motorText(P,r){
   return [...L,lawLine(P)].join('\n');
 }
 
-return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,conduit,beyond,pack,indoorText,motorText,amps,coef,sizeName,pipeName};
+return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,lookup,lookupTable,conduit,beyond,pack,indoorText,motorText,lookupText,down,amps,coef,sizeName,pipeName};
 })();
 if(typeof module!=='undefined')module.exports=WireCalc;
 </script>
