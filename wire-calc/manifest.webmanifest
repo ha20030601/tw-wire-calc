@@ -8,14 +8,32 @@
   "display": "standalone",
   "background_color": "#14171a",
   "theme_color": "#14171a",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "馬達壓降", "url": "./#motor", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "速查表", "url": "./#table", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "查電流",
+      "url": "./#lookup",
+      "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192" }
+      ]
+    },
+    {
+      "name": "馬達壓降",
+      "url": "./#motor",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "速查表",
+      "url": "./#table",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
   ]
 }

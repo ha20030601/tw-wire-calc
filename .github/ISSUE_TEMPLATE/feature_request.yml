@@ -1,0 +1,28 @@
+name: 功能建議（Feature Request）
+description: 想新增或改善的功能
+title: "[功能建議] "
+labels: ["enhancement", "待確認"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        已經在網站填好的人，把複製的內容貼到「回報內容」就可以送出。
+        這裡的內容所有人都看得到，請不要寫姓名、電話、地址或客戶資料。
+  - type: textarea
+    id: report
+    attributes:
+      label: 回報內容
+      description: 從網站複製的內容貼在這裡。直接在 GitHub 填寫的人，請寫在什麼情況會用到、現在怎麼做、希望變成怎樣。
+      placeholder: |
+        什麼情況會用到：
+        現在怎麼做：
+        希望變成怎樣：
+    validations:
+      required: true
+  - type: checkboxes
+    id: check
+    attributes:
+      label: 送出前確認
+      options:
+        - label: 內容沒有個人資料
+          required: true

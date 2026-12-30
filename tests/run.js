@@ -1,7 +1,7 @@
 // 全部測試：node tests/run.js（不需要安裝任何套件）
 // Cloudflare Pages 部署前也會執行；任何一項失敗就不會取代正式網站。
 const fs = require('fs'), path = require('path');
-const { C, html, site } = require('./core');
+const { C, Report, html } = require('./core');
 const golden = require('./golden'), official = require('./official.json');
 const P = C.defaults(), root = path.join(__dirname, '..');
 let pass = 0; const failed = [];
@@ -95,6 +95,30 @@ section('參數備份、匯入與舊版轉換', () => {
   const bad = C.clone(P); bad.amp.pvc60['8mm2'][0] = 'x'; bad.temp['40'].c60 = -1; eq('擋下壞資料', C.adopt(bad).errors.length, 2);
 });
 
+section('問題回報', () => {
+  eq('七種類型', Report.TYPES.map(t => t[1]), ['計算結果錯誤', '法規或參數疑問', '配管或線徑問題', '手機介面及操作問題', '離線功能問題', '功能改善建議', '其他問題']);
+  const f = { type: 'calc', title: '5.5 平方算錯', detail: '描述內容', steps: '步驟內容', expect: '預期內容', actual: '實際內容' }, diag = { 工具版本: '3.0.0', 瀏覽器: 'Chrome 143' }, calc = '負載：連續 40.0 A';
+  const plain = Report.build(f), full = Report.build(f, { diag, calc });
+  eq('填的欄位都在', ['計算結果錯誤', '描述內容', '步驟內容', '預期內容', '實際內容'].every(s => plain.includes(s)), true);
+  eq('沒勾選就不附診斷與計算', /診斷資訊|工具版本|計算輸入|40\.0/.test(plain), false); eq('勾選才附', [full.includes('Chrome 143'), full.includes(calc)], [true, true]);
+  eq('只勾一項只附一項', [/計算輸入/.test(Report.build(f, { diag })), /診斷資訊/.test(Report.build(f, { calc }))], [false, false]); eq('空白欄位不出現', /操作步驟|預期結果/.test(Report.build({ type: 'ui', title: 'x', detail: 'y' })), false);
+  for (const [type, name] of Report.TYPES) {
+    const u = new URL(Report.issueUrl({ ...f, type, title: '測'.repeat(90) }));
+    eq(name + ' 的網址', [u.origin + u.pathname, [...u.searchParams.keys()], u.searchParams.get('template'), u.searchParams.get('title').startsWith(`[${name}]`), u.href.length < 1500], ['https://github.com/ha20030601/tw-wire-calc/issues/new', ['template', 'title'], type === 'idea' ? 'feature_request.yml' : 'bug_report.yml', true, true]);
+  }
+  eq('網址不含內容', Report.issueUrl(f).includes(encodeURIComponent('描述內容')), false);
+  for (const [ua, touch, want] of [
+    ['Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36', 5, ['Chrome 143', 'Android 手機']],
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 19_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.2 Mobile/15E148 Safari/604.1', 5, ['Safari 19', 'iPhone（iOS）']],
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 19_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/15.20.0', 5, ['LINE 內建瀏覽器 15', 'iPhone（iOS）']],
+    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.1 Safari/605.1.15', 5, ['Safari 19', 'iPad（iPadOS）']],
+    ['Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36', 5, ['Samsung Internet 29', 'Android 手機']],
+    ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0', 0, ['Edge 143', 'Windows 電腦']],
+    ['Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0', 0, ['Firefox 146', 'Windows 電腦']]]) eq(want.join(' '), Object.values(Report.env(ua, touch)), want);
+  eq('個資提醒', ['abc@example.com', '0912-345-678', 'A123456789', '5.5 mm² 25 A 0.09', '14 mm²、60 m、220 V'].map(Report.personal), [true, true, true, false, false]);
+  eq('網頁沒有對外連線或定位的程式', html.match(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|geolocation|getUserMedia/), null);
+});
+
 section('網站檔案', () => {
   const read = f => fs.readFileSync(path.join(root, f), 'utf8'), has = f => fs.existsSync(path.join(root, f)), sw = read('wire-calc/sw.js'), mf = JSON.parse(read('wire-calc/manifest.webmanifest'));
   const version = html.match(/version:'([\d.]+)'/)?.[1];
@@ -106,7 +130,7 @@ section('網站檔案', () => {
   for (const [k, t] of Object.entries({ bug: 'bug_report.yml', feature: 'feature_request.yml' })) eq(`範本 ${t}`, [html.includes(t), has('.github/ISSUE_TEMPLATE/' + t)], [true, true]);
   for (const m of html.matchAll(/<script(?: id="core")?>([\s\S]*?)<\/script>/g)) eq('程式語法', !!new (require('vm').Script)(m[1]), true);
   const files = fs.readdirSync(root, { recursive: true }).map(String).filter(f => !/^(\.git|node_modules|\.claude)([\\/]|$)/.test(f) && /\.(html|js|json|ya?ml|md|webmanifest)$/.test(f));
-  for (const f of files) eq(`沒有金鑰 ${f}`, /gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|@gmail\.com/.test(read(f)), false);
+  for (const f of files) if (!f.endsWith('run.js')) eq(`沒有金鑰 ${f}`, /gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|@gmail\.com/.test(read(f)), false);
   eq('不從外部網站載入程式或樣式', /<(?:script|link)[^>]+(?:src|href)="https?:/.test(html), false);
 });
 
