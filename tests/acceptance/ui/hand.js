@@ -5,7 +5,7 @@ const DEF={wire:{mode:'amp',ic:'0',ir:'0',pc:'0',pr:'0',unit:'kW',volt:'220',pha
  lookup:{view:'one',wire:'5.5mm2',ins:'pvc',pipe:'pvc',term:'75',temp:'35',m:'3'}};
 const F={wire:'#f1',motor:'#f2',lookup:'#f4'};
 const READ={wire:`(()=>{const t=s=>T.text(s),st=[...document.querySelectorAll('#r1 .stats>div')].map(d=>d.textContent.replace(/\\u00a0/g,' ')),dl=Object.fromEntries([...document.querySelectorAll('#r1 .rows>div')].map(d=>[d.children[0].textContent,d.children[1].textContent.replace(/\\u00a0/g,' ')]));
-  return {st,wire:document.querySelector('#r1 .big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:t('#r1 .plate'),pipe:t('#r1 .pipe .mid'),pct:t('#r1 .pipe b'),dl,all:t('#r1'),bar:t('#bar')}})()`,
+  return {st,wire:document.querySelector('#r1 .big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:t('#r1 .plate'),pipe:t('#r1 .pipe .mid'),pct:[...document.querySelectorAll('#r1 .pipe b')].map(e=>e.textContent).find(s=>s.endsWith('%'))||null,dl,all:t('#r1'),bar:t('#bar')}})()`,
  motor:`(()=>{const P=[...document.querySelectorAll('#r2 .plate')];return {st:[...document.querySelectorAll('#r2 .stats>div')].map(d=>d.textContent.replace(/\\u00a0/g,' ')),mid:P[0]?[...P[0].querySelectorAll('.mid')].map(e=>e.textContent):[],alarm:P[0]?[...P[0].querySelectorAll('.alarm')].map(e=>e.textContent.replace(/\\u00a0/g,' ')).join('；'):'',red:!!P[0]?.querySelector('.alarm.red'),wire:P[1]?.querySelector('.big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:P[1]?.textContent||'',pipe:T.text('#r2 .pipe .mid'),all:T.text('#r2'),bar:T.text('#bar')}})()`,
  lookup:`(()=>({cap:document.querySelector('#r4 .big')?.firstChild.textContent||null,plate:T.text('#r4 .plate'),nfb:[...document.querySelectorAll('#r4 tbody tr')].map(r=>r.children[1].textContent.replace(/\\u00a0/g,' ')),bar:T.text('#bar')}))()`};
 const n=s=>{const m=String(s).match(/-?\d+(\.\d+)?/);return m?+m[0]:null},near=(a,b,t)=>a!=null&&Math.abs(a-b)<=t;
@@ -18,7 +18,7 @@ function judge(c,g){const w=c.want,bad=[],got={},ck=(k,ok,v)=>{got[k]=v;if(!ok)b
     ck('wire',g.wire===w.wire,g.wire);
     if(w.cap!=null)ck('cap',near(n(g.plate.split('安全電流')[1]),w.cap,.051),n(g.plate.split('安全電流')[1]));
     if(w.pipe!=null)ck('pipe',n(g.pipe)===w.pipe,n(g.pipe));if(w.pct!=null)ck('pct',near(n(g.pct),w.pct,.051),n(g.pct));
-    if(w.twin)ck('twin',g.plate.includes('同級 '+w.twin),/同級/.test(g.plate));if(w.twinPipe)ck('twinPipe',+(g.plate.match(/同級.*?配 (\d+) mm/)||[])[1]===w.twinPipe,g.plate.match(/同級.*?mm \(/)?.[0]);if(w.brand)ck('brand',w.brand.test(g.all),g.all.match(/大亞電纜外徑.{0,20}/)?.[0]);if(w.earth)ck('earth',g.dl['接地線']===w.earth,g.dl['接地線']);
+    if(w.twin)ck('twin',g.plate.includes('同級 '+w.twin),/同級/.test(g.plate));if(w.twinPipe)ck('twinPipe',+(g.plate.match(/同級.*?配 (\d+) mm/)||[])[1]===w.twinPipe,g.plate.match(/同級.*?mm \(/)?.[0]);if('guard' in w){const m=g.all.match(/暴露裝設防護用：(?:(\d+) mm|這種管不夠大)/),v=m?m[1]?+m[1]:null:parseInt(g.pipe);ck('guard',v===w.guard,m?.[0]||'和占積率選的相同')}if(w.brand)ck('brand',w.brand.test(g.all),g.all.match(/大亞電纜外徑.{0,20}/)?.[0]);if(w.earth)ck('earth',g.dl['接地線']===w.earth,g.dl['接地線']);
     if(w.noPipe)ck('無管徑',/配管超出範圍/.test(g.all)&&!g.pipe,/配管超出範圍/.test(g.all));if(w.top)ck('top',/這條線的上限/.test(g.st[3]),g.st[3]);
   }else if(c.page==='motor'){
     if(w.I!=null)ck('I',near(n(g.st[0].replace('額定運轉電流 I','')),w.I,.051),n(g.st[0].replace('額定運轉電流 I','')));

@@ -70,6 +70,7 @@
     ok('選擇有存起來', JSON.parse(localStorage.getItem('twc.inputs')).f4.wire === '22mm2'); p.close();
   }
 
+  const C2 = p => (p.all('#r1 .pipe p').map(e => e.textContent.replace(/\u00a0/g, ' ')).find(t => /^暴露裝設/.test(t)) || '').replace(/^暴露裝設防護用：/, '');
   async function cable() {
     const p = await open(), P = p.C.defaults(), { q, set } = p, F = q('#f1'), F2 = q('#f2'); await p.go('wire');
     const base = { mode: 'amp', ic: '0', ir: '36', use: 'branch', term: '75', temp: '35' };
@@ -79,7 +80,8 @@
     for (const pipe of ['pvc', 'emt', 'rsg']) for (const [core, lines, neutral] of [[2, 2, 'none'], [2, 1, 'plain'], [3, 2, 'none'], [3, 3, 'none'], [3, 2, 'harm'], [4, 3, 'none'], [4, 2, 'plain'], [4, 3, 'harm']]) for (const cables of [1, 2, 4]) for (const earth of ['core', 'same', 'table', 'none']) for (const ir of ['20', '88']) {
       set('#f1', { ...base, ir, ins: 'xlpe', pipe, core: String(core), lines: String(lines), cables: String(cables), neutral, cearth: earth });
       const r = p.C.indoor(P, { mode: 'amp', cont: 0, rest: +ir, use: 'branch', ins: 'xlpe', pipe, term: 75, core, cables, n: lines * cables, neutral, nn: cables, earth, temp: '35', short: false }), c = r.pipe, id = `${core} 芯×${cables} ${lines}${neutral} ${earth} ${pipe} ${ir}A`;
-      ok(id + ' 線徑與管徑', q('#r1 .big').textContent.replace(/\u00a0/g, ' ') === `${r.wire.name}${core} 芯` && (c.size ? p.text('#r1 .pipe .mid') === `${c.size.mm} mm (${c.size.inch})` && p.text('#r1 .pipe b') === c.pct.toFixed(1) + '%' : /配管超出範圍/.test(p.text('#r1'))));
+      ok(id + ' 線徑與管徑', q('#r1 .big').textContent.replace(/\u00a0/g, ' ') === `${r.wire.name}${core} 芯` && (c.size ? p.text('#r1 .pipe .mid') === `${c.size.mm} mm (${c.size.inch})` && p.all('#r1 .pipe b').some(e => e.textContent === c.pct.toFixed(1) + '%') : /配管超出範圍/.test(p.text('#r1'))));
+      ok(id + ' 防護用管徑', !c.size || (C2(p) === (c.guard === undefined || c.guard === c.size ? '' : c.guard ? `${c.guard.mm} mm (${c.guard.inch})` : '這種管不夠大')));
       ok(id + ' 剖面圖', !c.size || p.all('#r1 .pipe svg circle').length === 1 + cables * (1 + 2 * core) + (c.earth ? 2 : 0));
       ok(id + ' 地線', /接地線/.test(p.text('#r1 .rows')) === (earth !== 'none') && /用電纜內 1 芯/.test(p.text('#r1 .rows')) === c.cable.inside && /另外穿 1 條/.test(p.text('#r1 .rows')) === !!c.earth); ok(id + ' 沒有異常文字', !/NaN|undefined|Infinity|null/.test(p.text('#r1') + p.text('#bar')));
     }

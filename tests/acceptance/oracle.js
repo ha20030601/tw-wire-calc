@@ -43,10 +43,13 @@ function cableConduit(x,id,earth,od=CABLE_X(id)[x.core-2]){
   const items=Array(k).fill(od);if(earth&&!inside)items.push(AREA_X[earth]);
   const sum=items.reduce((s,d)=>s+Math.round(Math.PI*d*d/4*10)/10,0),share=items.length===1?.53:items.length===2?.31:.40;
   const p=D.pipe[x.pipe].filter(p=>x.pipe!=='emt'||p.mm!==15).find(p=>sum<=p.a40/.4*share+1e-6);
-  return {mm:p?.mm??null,rule:'第 4 款',sum,pct:p?sum/(Math.round(p.a40/.4*10)/10)*100:null,inside,items:items.length};
+  // 第 381 條第 1 款第 3 目：暴露裝設、以導線管防護單條電纜，內徑要超過電纜外徑 1.5 倍。內徑平方＝4×管內截面積÷π
+  const guard=p&&items.length===1?D.pipe[x.pipe].filter(q=>x.pipe!=='emt'||q.mm!==15).find(q=>q.mm>=p.mm&&4*q.a40/.4/Math.PI>(1.5*od)**2)?.mm??null:undefined;
+  return {mm:p?.mm??null,guard,rule:'第 4 款',sum,pct:p?sum/(Math.round(p.a40/.4*10)/10)*100:null,inside,items:items.length};
 }
-// 換成某一家的外徑，管徑不同的才列出
-const byBrand=(x,id,earth,mm)=>['大亞','泰通'].map(b=>[b,K[b].多芯[id]?.[x.core-2]]).filter(([,d])=>d&&d!==CABLE_X(id)[x.core-2]).map(([b,d])=>[b,d,cableConduit(x,id,earth,d).mm]).filter(r=>r[2]!==mm).map(r=>r.join(' ')).join('；');
+// 換成某一家的外徑，管徑不同的才列出。防護用的管徑不同時寫成「28/35」
+const sizes=c=>`${c.mm??''}${c.guard===undefined||c.guard===c.mm?'':'/'+(c.guard??'無')}`;
+const byBrand=(x,id,earth,now)=>['大亞','泰通'].map(b=>[b,K[b].多芯[id]?.[x.core-2]]).filter(([,d])=>d&&d!==CABLE_X(id)[x.core-2]).map(([b,d])=>[b,d,cableConduit(x,id,earth,d)]).filter(r=>r[2].mm!==now.mm||r[2].guard!==now.guard).map(([b,d,c])=>`${b} ${d} ${sizes(c)}`).join('；');
 const TWIN={'2.0mm':'3.5mm2','2.6mm':'5.5mm2'}; // 同級線徑（表三二八～五同一列）
 const areaOf=(ins,id)=>ins==='xlpe'?Math.round(Math.PI/4*AREA_X[id]**2*10)/10:D.area[id];
 function conduit(x,id,n,earth,literal60=true){ // n 為相線＋中性線；回傳管徑 mm 或 null
@@ -77,7 +80,7 @@ function indoor(x){
   const cap=ampacity(x,id,m),top=RATINGS.filter(s=>protects(x,id,cap,s)).pop();
   const earth=x.earth==='none'?null:x.earth!=='table'?id:(D.earth.find(e=>nfb<=e[0])[1]||D.earth.find(e=>nfb<=e[0])[2]);
   const twin=x.ins==='xlpe'&&TWIN[id],twinEarth=x.earth==='table'?earth:earth&&twin;
-  if(many(x)){const pipe=cableConduit(x,id,earth);return {design,nfb,wire:id,cap,top,m,earth,pipe,twinPipe:twin&&cableConduit(x,twin,twinEarth),brands:byBrand(x,id,earth,pipe.mm)}}
+  if(many(x)){const pipe=cableConduit(x,id,earth);return {design,nfb,wire:id,cap,top,m,earth,pipe,twinPipe:twin&&cableConduit(x,twin,twinEarth),brands:byBrand(x,id,earth,pipe)}}
   return {design,nfb,wire:id,cap,top,m,earth,pipe:conduit(x,id,x.n+nn,earth),pipe40:conduit(x,id,x.n+nn,earth,false),twinPipe:twin&&conduit(x,twin,x.n+nn,twinEarth)};
 }
 /* ---- 馬達 ---- */
@@ -99,7 +102,7 @@ function dropPct(x,id,I){ // 壓降：簡化公式（三相 30.8、單相 35.6�
 const KW={.125:.167,.2:.25,.25:.333,.4:.5,.55:.75,.75:1,1.1:1.5,1.5:2,2.2:3,3.7:5,5.5:7.5,7.5:10,11:15,15:20,18.5:25,22:30,30:40,37:50,45:60,55:75,75:100,90:125,110:150,150:200};
 function motorPipes(x,w,n){
   const y={...x,lines:n,neutral:'none',cables:1},go=id=>many(x)?cableConduit(y,id,id):conduit(x,id,n,id),pipe=go(w),twin=x.ins==='xlpe'&&TWIN[w];
-  return {pipe,twinPipe:twin&&go(twin),brands:many(x)?byBrand(y,w,w,pipe.mm):''};
+  return {pipe,twinPipe:twin&&go(twin),brands:many(x)?byBrand(y,w,w,pipe):''};
 }
 function motor(x,full=true){
   const kw=x.unit==='HP'?x.power*.746:x.power,name=x.unit==='HP'?x.power:KW[x.power],near=HP[x.phase].includes(name)?name:null;
@@ -110,4 +113,4 @@ function motor(x,full=true){
   const list=ORDER.slice(2),wire=list.find(id=>okA(id)&&okV(id))??null;
   return {fla,calc,I,need,wire,byAmp:list.find(okA)??null,byDrop:list.find(okV)??null,drop:id=>dropPct(x,id,I),okA,okV,...(wire?motorPipes(x,wire,n):{})};
 }
-module.exports={CABLE_X,cableConduit,byBrand,D,CU,ORDER,RATINGS,HP,KW,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};
+module.exports={CABLE_X,cableConduit,byBrand,sizes,D,CU,ORDER,RATINGS,HP,KW,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};
