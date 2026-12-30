@@ -1,0 +1,4799 @@
+{
+ "params": "bbbcce3f03f211a7c37b4b25e9c0160ccac9d4013e2fb3e5f58acfc769cb9b22",
+ "total": 17352,
+ "groups": {
+  "線徑配管 branch pvc/pvc": {
+   "n": 672,
+   "sha256": "b2d82c34c6b629f0c6255e21c2f99fc49ad92486eb679815ebaf85c4d964df45"
+  },
+  "線徑配管 branch pvc/emt": {
+   "n": 672,
+   "sha256": "58242373317b571c0789adb1b09ac67380469a459bc03264651d0f5954997967"
+  },
+  "線徑配管 branch pvc/rsg": {
+   "n": 672,
+   "sha256": "68b2e8590410ce879873a3533f16a0ea296d1c841ee190d3b499ad7813b563a8"
+  },
+  "線徑配管 branch xlpe/pvc": {
+   "n": 672,
+   "sha256": "79a794530268f755f8bbe7e68293081b0253b2bc63ac0763876ab8ea4ec648d5"
+  },
+  "線徑配管 branch xlpe/rsg": {
+   "n": 1344,
+   "sha256": "35e43d0cd3ec1f0ab85dbd53109ed8be036d0feda37db3a42ad19635740328fc"
+  },
+  "線徑配管 branch xlpe/emt": {
+   "n": 672,
+   "sha256": "982ddaadaa64aeb86a231d971bb5f85b0a1b63496db9e9bdffba492362580704"
+  },
+  "線徑配管 outlet pvc/pvc": {
+   "n": 672,
+   "sha256": "15db6549be21007192891cbd31f96111d330e3774cee9d550e1966b3466ce136"
+  },
+  "線徑配管 outlet pvc/emt": {
+   "n": 672,
+   "sha256": "19ae9d3b1b991feca15c18524060c723d5419a6b3a6319a7b420d85ecada87f8"
+  },
+  "線徑配管 outlet pvc/rsg": {
+   "n": 672,
+   "sha256": "12dbe5d8e20550d7f7310c22796b32a3f98ab8ac64757b10c38df1df508a507b"
+  },
+  "線徑配管 outlet xlpe/pvc": {
+   "n": 672,
+   "sha256": "47ae46aee6f7658a051609ad0f2e5674db05d98dacdba3fc59a5004321cdaf94"
+  },
+  "線徑配管 outlet xlpe/rsg": {
+   "n": 1344,
+   "sha256": "01b3af011c1232d3f6c14b46e8f28c81711ffffcd81767e2e0ba282fb6204bd6"
+  },
+  "線徑配管 outlet xlpe/emt": {
+   "n": 672,
+   "sha256": "e346aed007591806271ac6db0b079618835d811b04ffc2a05e8d88083ad003a8"
+  },
+  "線徑配管 feeder pvc/pvc": {
+   "n": 672,
+   "sha256": "40f00ff9e6efd37077c86640858caa9603f2eedd71501f7ed4902597402942d4"
+  },
+  "線徑配管 feeder pvc/emt": {
+   "n": 672,
+   "sha256": "9871452560f62b065ff782c759421edaaf3d8c86ec7fcc4cd1ed63a722ed17e7"
+  },
+  "線徑配管 feeder pvc/rsg": {
+   "n": 672,
+   "sha256": "c134ee4250a5c25b1b89d2760770234b24756c3b68a8becaad801155ee4c81b4"
+  },
+  "線徑配管 feeder xlpe/pvc": {
+   "n": 672,
+   "sha256": "99e3d80ba2b89d1eb1227d5925c7bf11ad35679c96f97425e48f221e7e9be67e"
+  },
+  "線徑配管 feeder xlpe/rsg": {
+   "n": 1344,
+   "sha256": "954d940c9b89c0e12b2e969e172a3f40d69e42555d12535f55b034d3b3f9b78e"
+  },
+  "線徑配管 feeder xlpe/emt": {
+   "n": 672,
+   "sha256": "f712febea531535dc0bd1cefaa2f50e5765378b29588c1666cab2137aec0b576"
+  },
+  "馬達壓降 3Φ pvc/pvc": {
+   "n": 540,
+   "sha256": "d630209bc6cbbfc5984936afc833ef538c1085c9198dd4b03a061083b54b16ad"
+  },
+  "馬達壓降 3Φ xlpe/emt": {
+   "n": 540,
+   "sha256": "1b274189d180299c5c43855af63061f69d31acf70a8357747e8ce2b9912c0920"
+  },
+  "馬達壓降 3Φ xlpe/rsg": {
+   "n": 540,
+   "sha256": "8b97787f383b7e7403a985b5cd7b7cecba919559aed97015bec3e13aae2d5558"
+  },
+  "馬達壓降 1Φ pvc/pvc": {
+   "n": 540,
+   "sha256": "00be8b598691f0b31562c091eb0a8ee3fdd09e0c51f7f10b4f73531655dc0aec"
+  },
+  "馬達壓降 1Φ xlpe/emt": {
+   "n": 540,
+   "sha256": "7e6100901727b7898132ddf571a7c8c2e58b8647ae0db1a62bafa9c1f2e0c9c8"
+  },
+  "馬達壓降 1Φ xlpe/rsg": {
+   "n": 540,
+   "sha256": "ad39aeb173885c72381b70f1c11821656abbfad5deb1fc1423670e7c539e62fb"
+  }
+ },
+ "samples": {
+  "線徑配管 branch pvc/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     10.2970297
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     88,
+     65,
+     27.23404255
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     60,
+     56.7,
+     65,
+     58.9787234
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     27.5,
+     52,
+     29.95098039
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     17.01,
+     65,
+     51.31914894
+    ]
+   ]
+  ],
+  "線徑配管 branch pvc/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     19,
+     13.16455696
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     63,
+     34.40860215
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     75,
+     41.41809291
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     51,
+     34.37412096
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     75,
+     44.22982885
+    ]
+   ]
+  ],
+  "線徑配管 branch pvc/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     12.38095238
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     70,
+     25.26315789
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     70,
+     44.57894737
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     54,
+     26.59412405
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     70,
+     47.60526316
+    ]
+   ]
+  ],
+  "線徑配管 branch xlpe/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     13.7029703
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     88,
+     65,
+     30.27234043
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     60,
+     56.7,
+     100,
+     28.17064629
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     27.5,
+     52,
+     37.87254902
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     17.01,
+     100,
+     25.40974212
+    ]
+   ]
+  ],
+  "線徑配管 branch xlpe/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     16.47619048
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     70,
+     28.08157895
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     82,
+     35.12135466
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     54,
+     33.62785637
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     82,
+     37.54092192
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     29.12,
+     16,
+     15.14285714
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "325mm2",
+     400,
+     500,
+     422.1,
+     82,
+     38.31984948
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 4,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "125mm2",
+     225,
+     250,
+     248,
+     82,
+     36.90310442
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "38mm2",
+     100,
+     100,
+     93.6,
+     54,
+     33.33188248
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 9,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "30mm2",
+     50,
+     60,
+     58,
+     70,
+     25.06842105
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "14mm2",
+     30,
+     40,
+     33.3,
+     54,
+     32.87486398
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 45,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "8mm2",
+     15,
+     20,
+     17.85,
+     82,
+     30.55126999
+    ]
+   ]
+  ],
+  "線徑配管 branch xlpe/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     19,
+     17.51898734
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "325mm2",
+     400,
+     500,
+     433.54,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "250mm2",
+     225,
+     300,
+     255.17,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "38mm2",
+     100,
+     100,
+     97.52,
+     63,
+     28.71326165
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "30mm2",
+     50,
+     60,
+     56.09,
+     63,
+     34.14336918
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     40,
+     33.39,
+     63,
+     27.69175627
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "8mm2",
+     15,
+     20,
+     16.353,
+     63,
+     34.16129032
+    ]
+   ]
+  ],
+  "線徑配管 outlet pvc/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     10.2970297
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "80mm2",
+     100,
+     100,
+     115.5,
+     65,
+     38.35460993
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     50,
+     56.7,
+     65,
+     58.9787234
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "22mm2",
+     30,
+     30,
+     33,
+     65,
+     25.07801418
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     15,
+     17.01,
+     65,
+     51.31914894
+    ]
+   ]
+  ],
+  "線徑配管 outlet pvc/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     19,
+     13.16455696
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "60mm2",
+     100,
+     100,
+     110,
+     63,
+     39.67741935
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     50,
+     55.44,
+     75,
+     41.41809291
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "22mm2",
+     30,
+     30,
+     35.75,
+     63,
+     31.68458781
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     15,
+     18.4275,
+     75,
+     44.22982885
+    ]
+   ]
+  ],
+  "線徑配管 outlet pvc/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     12.38095238
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "60mm2",
+     100,
+     100,
+     110,
+     70,
+     29.13157895
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     50,
+     55.44,
+     70,
+     44.57894737
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "22mm2",
+     30,
+     30,
+     35.75,
+     54,
+     38.47660501
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     15,
+     18.4275,
+     70,
+     47.60526316
+    ]
+   ]
+  ],
+  "線徑配管 outlet xlpe/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     13.7029703
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "80mm2",
+     100,
+     100,
+     115.5,
+     80,
+     30.50739958
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     50,
+     56.7,
+     100,
+     28.17064629
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "22mm2",
+     30,
+     30,
+     33,
+     65,
+     27.74468085
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     15,
+     17.01,
+     100,
+     25.40974212
+    ]
+   ]
+  ],
+  "線徑配管 outlet xlpe/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     16.47619048
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     225,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "60mm2",
+     100,
+     100,
+     110,
+     70,
+     32.18947368
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     50,
+     55.44,
+     82,
+     35.12135466
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "22mm2",
+     30,
+     30,
+     35.75,
+     70,
+     25.73684211
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     15,
+     18.4275,
+     82,
+     37.54092192
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     29.12,
+     16,
+     15.14285714
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "325mm2",
+     400,
+     400,
+     422.1,
+     82,
+     38.31984948
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 4,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "125mm2",
+     225,
+     225,
+     248,
+     82,
+     36.90310442
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     111.6,
+     70,
+     27.15263158
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 9,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "30mm2",
+     50,
+     50,
+     58,
+     70,
+     25.06842105
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     33.3,
+     54,
+     32.87486398
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 45,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "8mm2",
+     15,
+     15,
+     17.85,
+     82,
+     30.55126999
+    ]
+   ]
+  ],
+  "線徑配管 outlet xlpe/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     19,
+     17.51898734
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "325mm2",
+     400,
+     400,
+     433.54,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "250mm2",
+     225,
+     250,
+     255.17,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     113.42,
+     63,
+     38.24731183
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "30mm2",
+     50,
+     50,
+     56.09,
+     63,
+     34.14336918
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     33.39,
+     63,
+     27.69175627
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "outlet",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "8mm2",
+     15,
+     15,
+     16.353,
+     63,
+     34.16129032
+    ]
+   ]
+  ],
+  "線徑配管 feeder pvc/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     10.2970297
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     250,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     88,
+     65,
+     27.23404255
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     60,
+     56.7,
+     65,
+     58.9787234
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     27.5,
+     52,
+     29.95098039
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "pvc",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     17.01,
+     65,
+     51.31914894
+    ]
+   ]
+  ],
+  "線徑配管 feeder pvc/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     19,
+     13.16455696
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     250,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     63,
+     34.40860215
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     75,
+     41.41809291
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     51,
+     34.37412096
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     75,
+     44.22982885
+    ]
+   ]
+  ],
+  "線徑配管 feeder pvc/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     12.38095238
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     250,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     70,
+     25.26315789
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     70,
+     44.57894737
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     54,
+     26.59412405
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "pvc",
+     "pipe": "rsg",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     70,
+     47.60526316
+    ]
+   ]
+  ],
+  "線徑配管 feeder xlpe/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     13.7029703
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     250,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     88,
+     65,
+     30.27234043
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "80mm2",
+     50,
+     60,
+     56.7,
+     100,
+     28.17064629
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     27.5,
+     52,
+     37.87254902
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     17.01,
+     100,
+     25.40974212
+    ]
+   ]
+  ],
+  "線徑配管 feeder xlpe/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     16.47619048
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     null,
+     400,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     null,
+     250,
+     "325mm2",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "50mm2",
+     100,
+     100,
+     94.6,
+     70,
+     28.08157895
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "60mm2",
+     50,
+     60,
+     55.44,
+     82,
+     35.12135466
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     30,
+     28.6,
+     54,
+     33.62785637
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 60,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "22mm2",
+     15,
+     20,
+     18.4275,
+     82,
+     37.54092192
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     29.12,
+     16,
+     15.14285714
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "325mm2",
+     400,
+     500,
+     422.1,
+     82,
+     38.31984948
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 4,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "125mm2",
+     250,
+     250,
+     248,
+     82,
+     36.90310442
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "38mm2",
+     100,
+     100,
+     93.6,
+     54,
+     33.33188248
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 9,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "30mm2",
+     50,
+     60,
+     58,
+     70,
+     25.06842105
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "none",
+     "temp": "45",
+     "short": false
+    },
+    [
+     "14mm2",
+     30,
+     40,
+     33.3,
+     54,
+     32.87486398
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "n": 45,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "8mm2",
+     15,
+     20,
+     17.85,
+     82,
+     30.55126999
+    ]
+   ]
+  ],
+  "線徑配管 feeder xlpe/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 3,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 1,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     19,
+     17.51898734
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 320,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "325mm2",
+     400,
+     500,
+     433.54,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 150,
+     "rest": 60,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 4,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "250mm2",
+     250,
+     300,
+     255.17,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 88,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 6,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "38mm2",
+     100,
+     100,
+     97.52,
+     63,
+     28.71326165
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 9,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "30mm2",
+     50,
+     60,
+     56.09,
+     63,
+     34.14336918
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 16,
+     "rest": 6,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 12,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "30",
+     "short": true
+    },
+    [
+     "14mm2",
+     30,
+     40,
+     33.39,
+     63,
+     27.69175627
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 12,
+     "rest": 0,
+     "use": "feeder",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "n": 25,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "same",
+     "temp": "50",
+     "short": true
+    },
+    [
+     "8mm2",
+     15,
+     20,
+     16.353,
+     63,
+     34.16129032
+    ]
+   ]
+  ],
+  "馬達壓降 3Φ pvc/pvc": [
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     2,
+     2.5,
+     0.08917197452,
+     16.02,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "100mm2",
+     42,
+     52.5,
+     10.94789758,
+     44.5,
+     65
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     4.545841199,
+     6.25,
+     0.03157283073,
+     191.35,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "2.6mm",
+     14,
+     17.5,
+     2.496815287,
+     16.02,
+     20
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "50mm2",
+     42,
+     79.375,
+     0.2189579516,
+     44.5,
+     52
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     261.7302509,
+     327.1628136,
+     19.62429734,
+     191.35,
+     null
+    ]
+   ]
+  ],
+  "馬達壓降 3Φ xlpe/emt": [
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     2,
+     2.5,
+     0.08929124876,
+     16.02,
+     25
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "100mm2",
+     42,
+     52.5,
+     11.12208578,
+     46.28,
+     63
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     4.545841199,
+     6.25,
+     0.03506562305,
+     195.8,
+     25
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "2.6mm",
+     14,
+     17.5,
+     2.500154965,
+     16.02,
+     25
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "38mm2",
+     42,
+     79.375,
+     0.2224417156,
+     46.28,
+     51
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     261.7302509,
+     327.1628136,
+     21.79526501,
+     195.8,
+     null
+    ]
+   ]
+  ],
+  "馬達壓降 3Φ xlpe/rsg": [
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     2,
+     2.5,
+     0.09823646878,
+     26.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "100mm2",
+     42,
+     52.5,
+     12.17538544,
+     70.3,
+     70
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     4.545841199,
+     6.25,
+     0.03703687779,
+     292.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     14,
+     17.5,
+     2.750621126,
+     26.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "22mm2",
+     42,
+     79.375,
+     0.2435077087,
+     70.3,
+     36
+    ]
+   ],
+   [
+    {
+     "phase": 3,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     261.7302509,
+     327.1628136,
+     23.02051116,
+     292.6,
+     null
+    ]
+   ]
+  ],
+  "馬達壓降 1Φ pvc/pvc": [
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     5.1,
+     6.375,
+     0.2628257093,
+     16.02,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "100mm2",
+     42,
+     52.5,
+     12.64154323,
+     44.5,
+     65
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     7.87362792,
+     9.8420349,
+     0.06314566146,
+     191.35,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "8mm2",
+     22.66650462,
+     28.33313077,
+     4.67242365,
+     16.02,
+     20
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "22mm2",
+     42,
+     52.5,
+     0.2528308646,
+     44.5,
+     35
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "pvc",
+     "ins": "pvc",
+     "term": 75,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     453.3300924,
+     566.6626155,
+     39.24859467,
+     191.35,
+     null
+    ]
+   ]
+  ],
+  "馬達壓降 1Φ xlpe/emt": [
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     5.1,
+     6.375,
+     0.2629168652,
+     16.02,
+     19
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "125mm2",
+     42,
+     52.5,
+     12.84267844,
+     46.28,
+     63
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     7.87362792,
+     9.8420349,
+     0.07013124609,
+     195.8,
+     19
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "8mm2",
+     22.66650462,
+     28.33313077,
+     4.674044187,
+     16.02,
+     25
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "22mm2",
+     42,
+     52.5,
+     0.2568535687,
+     46.28,
+     31
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "emt",
+     "ins": "xlpe",
+     "term": 60,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     453.3300924,
+     566.6626155,
+     43.59053003,
+     195.8,
+     null
+    ]
+   ]
+  ],
+  "馬達壓降 1Φ xlpe/rsg": [
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "3.5mm2",
+     5.1,
+     6.375,
+     0.2892559436,
+     26.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 0.5,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "125mm2",
+     42,
+     52.5,
+     14.05892412,
+     70.3,
+     70
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 380,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     "3.5mm2",
+     7.87362792,
+     9.8420349,
+     0.07407375559,
+     292.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 10,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 80,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "2.0mm"
+    },
+    [
+     "5.5mm2",
+     22.66650462,
+     28.33313077,
+     5.142291123,
+     26.6,
+     16
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 440,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "man",
+     "amps": 42,
+     "dist": 10,
+     "up": 0,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "14mm2"
+    },
+    [
+     "14mm2",
+     42,
+     52.5,
+     0.2811784824,
+     70.3,
+     28
+    ]
+   ],
+   [
+    {
+     "phase": 1,
+     "volt": 110,
+     "power": 50,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "calc",
+     "amps": 42,
+     "dist": 250,
+     "up": 2.6,
+     "pipe": "rsg",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "40",
+     "wire": "150mm2"
+    },
+    [
+     null,
+     453.3300924,
+     566.6626155,
+     46.04102233,
+     292.6,
+     null
+    ]
+   ]
+  ]
+ }
+}

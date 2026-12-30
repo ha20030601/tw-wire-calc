@@ -1,0 +1,46 @@
+name: 問題回報（Bug Report）
+description: 計算結果、法規參數、配管線徑、手機介面、離線功能等問題
+title: "[問題回報] "
+labels: ["bug", "待確認"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        已經在網站填好的人，把複製的內容貼到「回報內容」就可以送出。
+        這裡的內容所有人都看得到，請不要寫姓名、電話、地址或客戶資料。
+  - type: textarea
+    id: report
+    attributes:
+      label: 回報內容
+      description: 從網站複製的內容貼在這裡。直接在 GitHub 填寫的人，請寫問題描述、操作步驟、預期結果、實際結果。
+      placeholder: |
+        問題描述：
+        操作步驟：
+        預期結果：
+        實際結果：
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 問題類型
+      description: 回報內容裡已經寫了就不用選。
+      options:
+        - 計算結果錯誤
+        - 法規或參數疑問
+        - 配管或線徑問題
+        - 手機介面及操作問題
+        - 離線功能問題
+        - 其他問題
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: 寫在網站最下方。回報內容裡已經有就不用填。
+  - type: checkboxes
+    id: check
+    attributes:
+      label: 送出前確認
+      options:
+        - label: 內容沒有個人資料
+          required: true

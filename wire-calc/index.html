@@ -35,8 +35,8 @@ h3{font-size:18px;line-height:1.35}
 small{font-size:14px;font-weight:400}
 
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-block:2px solid var(--rule)}
-nav div{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav a{display:grid;place-items:center;min-height:54px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;text-align:center}
+nav div{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a{display:grid;place-items:center;min-height:54px;color:var(--ink);text-decoration:none;font-weight:600;font-size:clamp(14px,4.2vw,16px);text-align:center}
 nav a[aria-current]{background:#fff;color:#000}
 main{padding-top:24px}
 
@@ -108,7 +108,7 @@ background-image:radial-gradient(circle at 11px 11px,#98a29c 3px,transparent 3.6
 .pass{color:var(--ok);font-weight:600}
 
 #bar{position:fixed;inset:auto 0 0;z-index:30;background:var(--plate);color:var(--pink);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
-#bar a{color:inherit;text-decoration:none;display:block}
+#bar a{color:inherit;text-decoration:none;display:grid;align-content:center;min-height:48px}
 #bar strong{display:block;font:700 23px/1.2 var(--num);font-variant-numeric:tabular-nums}
 #bar span{display:block;font-size:14px;line-height:1.35;color:var(--pink2)}
 #bar span.red{color:var(--badp);font-weight:700}
@@ -188,10 +188,32 @@ body.editing{padding-bottom:110px}
 .plate .hint,.pipe .hint{margin-top:4px}
 .basis{border-top:2px solid var(--rule);padding-top:16px}
 .basis ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:10px}
-.basis li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5}
+.basis li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5}
 .tag{align-self:start;margin-top:1px;border:1.5px solid;border-radius:5px;text-align:center;font-size:14px;line-height:1.5;font-weight:600}
 .tag.safe{color:#9fd6ff}.tag.est{color:var(--warn)}.tag.scope{color:var(--ink2)}
 .sec .fld .hint{margin-top:4px}
+.tag.own{color:var(--bad)}
+.basis .scroll{margin-top:10px}
+.basis table+ul,.basis .scroll+ul{margin-top:14px}
+.fit td span{display:block}
+.fit td .own{color:var(--bad)}
+.fit .sel>*{background:#33404a}
+.fit .link{width:100%;font-family:var(--num);font-size:17px}
+.center{display:block;text-align:center}
+a.btn{text-decoration:none}
+footer .btn{margin-bottom:20px}
+.narrow{max-width:720px;margin-inline:auto}
+.txt{display:block;width:100%;min-height:56px;padding:12px 14px;border:2px solid var(--edge);border-radius:10px;background:var(--well);color:#fff;font:18px/1.55 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+textarea.txt{min-height:112px;resize:vertical}
+textarea.tall-text{min-height:300px;font-size:16px}
+.txt.err{border-color:var(--bad)}
+.txt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tick{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;min-height:48px;cursor:pointer}
+.tick input{width:28px;height:28px;margin:0;accent-color:#fff}
+.tick input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tick small{display:block;color:var(--ink2);font-size:15px;line-height:1.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-radius:10px;padding:12px 14px;font:15px/1.6 inherit;font-family:inherit}
+[aria-disabled=true]{opacity:.5}
 </style>
 </head>
 <body>
@@ -200,7 +222,7 @@ body.editing{padding-bottom:110px}
   <div><h1>電工線徑、安全電流、<wbr>壓降與配管管徑計算器</h1><p class="law" data-law></p></div>
 </header>
 <nav aria-label="功能頁籤"><div>
-  <a href="#wire">線徑配管</a><a href="#motor">馬達壓降</a><a href="#table">速查表</a><a href="#params">法規參數</a>
+  <a href="#wire">線徑配管</a><a href="#lookup">查電流</a><a href="#motor">馬達壓降</a><a href="#table">速查表</a><a href="#params">法規參數</a>
 </div></nav>
 
 <main>
@@ -239,6 +261,22 @@ body.editing{padding-bottom:110px}
     <fieldset class="seg"><legend>管路條件</legend><div class="opts"><label><input type="radio" name="run" value="long" checked><span>一般</span></label><label><input type="radio" name="run" value="short"><span>短管<small>6 m 以下、好抽換</small></span></label></div><p class="hint">短管要同時符合 6 m 以下、沒有明顯彎曲、導線容易更換（規則第 328、343 條）。</p></fieldset>
   </form>
   <div class="out" id="r1"></div>
+  </div>
+</section>
+
+<section id="s-lookup" hidden>
+  <h2>線徑查電流</h2>
+  <div class="split">
+  <form id="f4" autocomplete="off">
+    <fieldset class="seg"><legend>查詢方式</legend><div class="opts"><label><input type="radio" name="view" value="one" checked><span>單一線徑</span></label><label><input type="radio" name="view" value="all"><span>整張速查表</span></label></div></fieldset>
+    <div class="fld" data-when="view=one"><label class="lab" for="f4-wire">電線線徑</label><select id="f4-wire" name="wire"></select><p class="hint">導線材質：銅。規則附表沒有其他材質的數值。</p></div>
+    <fieldset class="seg" data-when="view=one"><legend>絕緣材質</legend><div class="opts"><label><input type="radio" name="ins" value="pvc" checked><span>PVC<small>60°C</small></span></label><label><input type="radio" name="ins" value="xlpe"><span>XLPE<small>90°C</small></span></label></div></fieldset>
+    <fieldset class="seg"><legend>配管材質</legend><div class="opts"><label><input type="radio" name="pipe" value="pvc" checked><span>PVC 塑膠管<small>E 管／厚管</small></span></label><label><input type="radio" name="pipe" value="emt"><span>EMT<small>薄鋼管</small></span></label><label><input type="radio" name="pipe" value="rsg"><span>RSG<small>厚鋼管</small></span></label></div></fieldset>
+    <fieldset class="seg" data-when="pipe!=pvc&amp;ins=xlpe|view=all"><legend>開關、設備端子溫度</legend><div class="opts"><label><input type="radio" name="term" value="60"><span>60°C</span></label><label><input type="radio" name="term" value="75" checked><span>75°C</span></label><label><input type="radio" name="term" value="90"><span>90°C</span></label></div><p class="hint">只影響 XLPE 線。看開關側面的標示，沒標示就選 60°C（規則第 23 條）。</p></fieldset>
+    <div class="fld"><label class="lab" for="f4-m">同一導線管內載流導線數</label><select id="f4-m" name="m"></select><p class="hint">不含接地線。中性線只有在單相三線、三相四線有諧波時才要算進來（規則第 25 條）。</p></div>
+    <div class="fld"><label class="lab" for="f4-temp">環境周溫</label><select id="f4-temp" name="temp"></select></div>
+  </form>
+  <div class="out" id="r4"></div>
   </div>
 </section>
 
@@ -295,11 +333,46 @@ body.editing{padding-bottom:110px}
     <p class="hint">Android：Chrome 選單「加到主畫面」。iPhone：Safari 分享按鈕「加入主畫面」。</p>
   </div>
 </section>
+<section id="s-report" class="narrow" hidden>
+  <h2>問題回報／功能建議</h2>
+  <form id="f5" autocomplete="off">
+    <p class="hint" style="margin:0">填好後會先讓你檢查內容，再複製到 GitHub 送出。這個網站不會自動上傳任何資料。</p>
+    <div class="fld"><label class="lab" for="f5-type">問題類型</label><select id="f5-type" name="type"></select></div>
+    <div class="fld"><label class="lab" for="f5-title">問題標題</label><input class="txt" id="f5-title" name="title" maxlength="80"></div>
+    <div class="fld"><label class="lab" for="f5-detail">問題詳細描述</label><textarea class="txt" id="f5-detail" name="detail"></textarea></div>
+    <div class="fld"><label class="lab" for="f5-steps">操作步驟（可不填）</label><textarea class="txt" id="f5-steps" name="steps"></textarea></div>
+    <div class="fld"><label class="lab" for="f5-expect">預期結果（可不填）</label><textarea class="txt" id="f5-expect" name="expect"></textarea></div>
+    <div class="fld"><label class="lab" for="f5-actual">實際結果（可不填）</label><textarea class="txt" id="f5-actual" name="actual"></textarea></div>
+    <fieldset class="seg"><legend>要附上的資訊（預設都不附）</legend>
+      <label class="tick"><input type="checkbox" name="diag" value="1"><span><b>診斷資訊</b><small id="f5-diag"></small></span></label>
+      <label class="tick"><input type="checkbox" name="calc" value="1"><span><b>計算輸入與結果</b><small>你在計算頁填的數字和算出來的結果</small></span></label>
+      <div class="sub" data-when="calc=1"><div class="fld"><label class="lab" for="f5-from">附上哪一頁</label><select id="f5-from" name="from"></select></div><pre id="f5-calc"></pre></div>
+      <p class="hint">自訂的法規參數和備份檔不會附上。</p>
+    </fieldset>
+    <button class="btn main" id="rp-preview">預覽回報內容</button>
+  </form>
+  <div class="out" id="rp" hidden>
+    <h3>送出前請檢查</h3>
+    <p>標題：<b id="rp-title"></b></p>
+    <div><label class="lab" for="rp-text">回報內容（可以直接修改或刪除）</label><textarea class="txt tall-text" id="rp-text"></textarea></div>
+    <p class="msg" id="rp-warn" hidden>內容看起來有 email、手機號碼或身分證字號。GitHub 上所有人都看得到，請先刪掉。</p>
+    <label class="tick"><input type="checkbox" id="rp-ok"><span><b>我看過內容，裡面沒有個人資料</b><small>送出後會公開在 GitHub</small></span></label>
+    <a class="btn main" id="rp-open" target="_blank" rel="noopener noreferrer">複製內容並開啟 GitHub</a>
+    <button class="btn" id="rp-copy" type="button">只複製內容</button>
+    <button class="btn" id="rp-back" type="button">回去修改</button>
+    <p class="pass" id="rp-done" role="status"></p>
+    <button class="btn quiet" id="rp-new" type="button" hidden>寫另一則回報</button>
+    <p class="hint">GitHub 頁面開啟後，把內容貼到「回報內容」欄再送出，需要 GitHub 帳號。沒有帳號就按「只複製內容」，用 LINE 傳給分享這個網站的人。</p>
+  </div>
+  <p class="hint block"><a class="link" id="rp-list" target="_blank" rel="noopener noreferrer">查看已回報的問題和處理狀態</a></p>
+</section>
 </main>
 
 <footer>
+  <a class="btn" href="#report">問題回報／功能建議</a>
   <p class="law" data-law></p>
   <p class="law">本工具用來查表與試算，不是法規合格證明。施工與送審以主管機關公布條文及電機技師簽證為準。</p>
+  <p class="law">版本 <span id="ver"></span></p>
 </footer>
 <div id="bar" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
@@ -588,6 +661,63 @@ function motor(P,x){
   return r;
 }
 
+/* ---- 線徑查電流：indoor 的反向查詢 ---- */
+// 只查單條導線，數值全部來自 basis、ampacity、topBreaker、blocks，不另立公式。
+// 參數被使用者改過時標成「自訂」，不冒充法規數值。
+const STOCK=defaults();
+const down=v=>String(Math.floor(v*100+1e-6)/100); // 容許值一律無條件捨去，照著輸入「線徑配管」頁一定合格
+const at=(o,p)=>p.split('/').reduce((v,k)=>v?.[k],o);
+const own=(P,item,...paths)=>paths.every(p=>JSON.stringify(at(P,p))===JSON.stringify(at(STOCK,p)))?item:{...item,tag:'自訂',text:item.text+'；數值已由使用者修改'};
+// x：wire 線徑 id、ins、pipe、term、temp；m 管內載流導線數（不含接地線）
+function lookup(P,x){
+  const w=wire(x.wire),b=basis(P,x),a=ampacity(P,b,w,x.m),col=column(x.m),min=wire(P.rule.minWire);
+  const r={x,wire:w,b,a,m:x.m,col,cap:a.cap,rows:[],uses:[],notes:[],limits:[]};
+  if(a.cap==null)r.limits.push(law(`規則${b.ref}的「${COLS[col]}」欄沒有列 ${w.name}。本工具不外推，請減少同管條數或分管`));
+  else{
+    r.rows=[
+      ['表列安培容量',`${a.listed} A`,own(P,law(`${b.ref}「${COLS[col]}」欄（第 25 條第 ${x.pipe==='pvc'?3:2} 款）`),`amp/${b.table}/${w.id}/${col}`)],
+      ['載流導線數',x.m<4?'不折減':x.m<10?'改查欄位':`× ${coef(a.fc)}`,x.m<10?law(`${x.m} 條，直接查「${COLS[col]}」欄，不另乘係數（表二五～六註 2）`):own(P,law(`${x.m} 條，用「3 條以下」欄乘係數（第 25 條第 5 款、表二五～六）`),`count/${band(x.m)}`)],
+      ['周溫修正',`× ${coef(b.ft)}`,own(P,law(`${x.temp}°C，溫度基準 ${b.t}°C（第 25 條第 7 款、表二五～七）`),`temp/${x.temp}/c${b.t}`)]];
+    r.uses=['branch','outlet','feeder'].map(use=>{
+      const small=w.i<min.i,top=small?null:topBreaker(P,w,a.cap,use,b.metalPvc),next=P.nfb.find(s=>s>(top??0));
+      const why=small?(use==='feeder'?safe(`幹線比照分路，最小用 ${min.name}（第 19 條）`):law(`低於規則第 19 條的分路最小線徑 ${min.name}`)):next==null?null:blocks(P,w,a.cap,next,use,b.metalPvc);
+      if(why?.tag==='估算')why.text+='（第 79 條第 2 項沒有列這個線徑）';
+      const share=use==='feeder'?1/P.rule.contK:P.rule.contLoad/100; // 第 50 條／第 38 條第 4 款
+      return {use,top,why:why&&own(P,why,'nfb','branch','rule/minWire','rule/nextMax',`wires/${w.id}/nfbMax`,`wires/${w.id}/nfbEst`),
+        cont:top==null?null:Math.min(a.cap/P.rule.contK,top*share),rest:top==null?null:Math.min(a.cap,top)};
+    });
+    r.notes=[
+      own(P,law('NFB 上限：一般分路與幹線可用標準額定的高一級（第 79 條第 1 項），插座分路不得超過安全電流（第 39 條第 2 款）'),'nfb','rule/nextMax'),
+      own(P,law(`連續負載：不超過安全電流 ÷ ${P.rule.contK}（第 39、50 條），也不超過 NFB 額定的 ${P.rule.contLoad}%（第 38 條第 4 款）`),'rule/contK','rule/contLoad'),
+      law('非連續負載：不超過安全電流（第 39、50 條），也不超過 NFB 額定（第 38 條）')];
+    const [u,o]=r.uses;
+    if(u.top==null)r.limits.push(law(`${w.name} 不能當分路導線（最小 ${min.name}，第 19 條），安培容量只供分接導線等用途參考`));
+    else if(u.top<a.cap-EPS)r.limits.push({...u.why,text:`導線可到 ${down(a.cap)} A，但 NFB 最大只能 ${u.top} A，實際負載以 NFB 為準。${u.why.text}`});
+    if(u.top!=null&&o.top==null)r.limits.push({...o.why,text:`這個條件不能用在插座分路。${o.why.text}`});
+  }
+  if(x.ins==='xlpe')r.limits.push(law(x.pipe==='pvc'?'PVC 管只能用 60°C 的表二五～五，XLPE 線也一樣（第 25 條第 3 款、第 341 條）':x.term<90?`XLPE 線耐 90°C，但端子只有 ${x.term}°C，以端子溫度計算（第 23 條第 4 款）`:'開關與設備的端子都要標示 90°C，才能用這個數值（第 23 條第 4 款）'));
+  r.limits.push(law('只適用銅導線；其他材質要另外配合安培容量調整尺寸，附表沒有數值（第 16 條第 1 款）'),scope('只計算單條導線。並聯導線每條要 50 mm² 以上，須另外設計（第 22 條）'),scope('載流導線數不含接地線；中性線只有在單相三線、三相四線有諧波時才計入（第 25 條第 6 款）'));
+  return r;
+}
+// 同一組條件下的全部線徑，每一格就是一筆單條查詢的結果
+function lookupTable(P,x){
+  const one=(wire,ins)=>lookup(P,{...x,wire,ins});
+  return {x,pvc:basis(P,{...x,ins:'pvc'}),xlpe:basis(P,{...x,ins:'xlpe'}),rows:WIRES.map(w=>({wire:w,pvc:one(w.id,'pvc'),xlpe:one(w.id,'xlpe')}))};
+}
+const isOwn=q=>q.rows.some(r=>r[2].tag==='自訂'); // 這一格有沒有用到使用者改過的數值
+function lookupTableText(P,t){
+  const x=t.x,v=q=>q.cap==null?'規則未列':`${down(q.cap)} A${isOwn(q)?'（自訂）':''}`;
+  return ['【線徑查電流：整張表】',`條件：${PIPES[x.pipe].name}，${x.pipe==='pvc'?'':`XLPE 線端子 ${x.term}°C，`}載流導線 ${x.m} 條，周溫 ${x.temp}°C`,'修正後允許載流量：',...t.rows.map(r=>`${r.wire.name}：PVC 線 ${v(r.pvc)}，XLPE 線 ${v(r.xlpe)}`),
+    `依據：PVC 線查規則${t.pvc.ref}，XLPE 線查規則${t.xlpe.ref}（第 23、25 條）`,lawLine(P)].join('\n');
+}
+function lookupText(P,r){
+  const x=r.x,each=f=>r.uses.map(u=>`${USE[u.use]} ${f(u)}`).join('，');
+  const L=['【線徑查電流】',`線徑：${r.wire.name} ${r.wire.kind}（銅），${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，${PIPES[x.pipe].name}，載流導線 ${x.m} 條，周溫 ${x.temp}°C`];
+  if(r.cap!=null)L.push(...r.rows.map(([k,v,n])=>`${k}：${v}，${n.text}`),`修正後允許載流量：${down(r.cap)} A`,`NFB 上限：${each(u=>u.top==null?'不可用':u.top+' A')}`,`全部是連續負載時最多：${each(u=>u.cont==null?'不可用':down(u.cont)+' A')}`);
+  L.push('限制：',...r.limits.filter(n=>n.tag!=='範圍').map(n=>'・'+n.text));
+  return [...L,lawLine(P)].join('\n');
+}
+
 /* ---- 管內剖面：讓導線依重力落在管底，回傳圓心 ---- */
 function pack(radii,R){
   const p=radii.map((r,i)=>{const a=i*2.4,d=(R-r)*Math.sqrt((i+.5)/radii.length)*.9;return {x:d*Math.cos(a),y:d*Math.sin(a),r}});
@@ -640,9 +770,42 @@ function motorText(P,r){
   return [...L,lawLine(P)].join('\n');
 }
 
-return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,conduit,beyond,pack,indoorText,motorText,amps,coef,sizeName,pipeName};
+return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,lookup,lookupTable,isOwn,conduit,beyond,pack,indoorText,motorText,lookupText,lookupTableText,down,amps,coef,sizeName,pipeName};
 })();
 if(typeof module!=='undefined')module.exports=WireCalc;
+</script>
+
+<script id="report">
+/* 問題回報：只在本機整理文字，不連線、不上傳，也不含任何金鑰。可單獨在 Node 測試。 */
+const Report=(()=>{
+const APP={version:'3.0.0',repo:'ha20030601/tw-wire-calc'};
+const HOME=`https://github.com/${APP.repo}`;
+const TYPES=[['calc','計算結果錯誤'],['law','法規或參數疑問'],['wire','配管或線徑問題'],['ui','手機介面及操作問題'],['offline','離線功能問題'],['idea','功能改善建議'],['other','其他問題']];
+const FIELDS=[['detail','問題描述'],['steps','操作步驟'],['expect','預期結果'],['actual','實際結果']];
+const nameOf=type=>(TYPES.find(t=>t[0]===type)||TYPES[6])[1];
+const template=type=>type==='idea'?'feature_request.yml':'bug_report.yml';
+const heading=f=>`[${nameOf(f.type)}] ${(f.title||'').trim()}`.slice(0,100);
+// diag（診斷資訊）與 calc（計算內容）要使用者勾選才會傳進來；沒傳入就完全不會出現在內容裡
+function build(f,{diag,calc}={}){
+  const out=[`【問題類型】${nameOf(f.type)}`]; // 不用 Markdown，貼到 LINE 也好讀
+  for(const [k,n] of FIELDS){const v=(f[k]||'').trim();if(v)out.push(`【${n}】\n${v}`)}
+  if(diag)out.push('【診斷資訊】\n'+Object.entries(diag).map(([k,v])=>`- ${k}：${v}`).join('\n'));
+  if(calc)out.push('【計算輸入與結果】\n'+calc);
+  return out.join('\n\n');
+}
+// 網址只帶範本與標題，內容走剪貼簿：中文放進網址會變很長，GitHub 會拒絕
+const issueUrl=f=>`${HOME}/issues/new?template=${template(f.type)}&title=${encodeURIComponent(heading(f))}`;
+// 只取瀏覽器名稱、主版本與裝置類型，不附完整 User-Agent
+function env(ua,touch){
+  const hit=(...l)=>{for(const [re,n] of l){const m=ua.match(re);if(m)return n+(m[1]?' '+m[1]:'')}return '無法判斷'};
+  return {
+    browser:hit([/\bLine\/(\d+)/,'LINE 內建瀏覽器'],[/FB(?:AN|AV)\//,'Facebook 內建瀏覽器'],[/Edg(?:e|A|iOS)?\/(\d+)/,'Edge'],[/OPR\/(\d+)/,'Opera'],[/SamsungBrowser\/(\d+)/,'Samsung Internet'],[/(?:Firefox|FxiOS)\/(\d+)/,'Firefox'],[/(?:Chrome|CriOS)\/(\d+)/,'Chrome'],[/Version\/(\d+)[\d.]* .*Safari/,'Safari']),
+    system:/iPhone/.test(ua)?'iPhone（iOS）':/iPad/.test(ua)||/Macintosh/.test(ua)&&touch>1?'iPad（iPadOS）':/Android/.test(ua)?`Android ${/Mobile/.test(ua)?'手機':'平板'}`:/Windows/.test(ua)?'Windows 電腦':/Macintosh/.test(ua)?'Mac 電腦':/CrOS/.test(ua)?'Chromebook':/Linux/.test(ua)?'Linux 電腦':'無法判斷'};
+}
+const personal=t=>/[\w.+-]+@[\w-]+\.[a-z]{2,}|(?:^|\D)09\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)|\b[A-Z][12]\d{8}\b/i.test(t); // email、手機號碼、身分證字號
+return {APP,HOME,TYPES,FIELDS,nameOf,template,heading,build,issueUrl,env,personal};
+})();
+if(typeof module!=='undefined')module.exports=Report;
 </script>
 
 <script>
@@ -670,7 +833,7 @@ const changes=()=>C.diff(C.defaults(),P);
 function commit(next){P=next;saved=store.set(KEY.params,P);refresh()}
 
 /* ---- 表單 ---- */
-const f1=$('#f1'),f2=$('#f2'),f3=$('#f3');
+const f1=$('#f1'),f2=$('#f2'),f3=$('#f3'),f4=$('#f4'),f5=$('#f5');
 const data=f=>Object.fromEntries(new FormData(f));
 const fill=(f,d)=>{for(const [k,v] of Object.entries(d||{})){const e=f.elements[k];if(!e)continue;if(e instanceof RadioNodeList||e.type==='radio'){const o=$$(`input[name="${k}"]`,f).find(i=>i.value===v);if(o)o.checked=true}else if(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v))e.value=v}};
 const drawn=new Map();
@@ -682,23 +845,24 @@ const options=(sel,list,first)=>{ // 內容沒變就不重畫，避免打斷手�
 };
 const upTo=n=>Array.from({length:n},(_,i)=>i+1);
 function selects(){
-  options(f1.elements.n,upTo(60).map(m=>[m,`${m}條 (${m<10?`查「${C.COLS[C.column(m)]}」欄`:mult(P.count[C.band(m)])})`]),'3');
+  for(const e of [f1.elements.n,f4.elements.m])options(e,upTo(60).map(m=>[m,`${m}條 (${m<10?`查「${C.COLS[C.column(m)]}」欄`:mult(P.count[C.band(m)])})`]),'3');
+  options(f4.elements.wire,C.WIRES.map(w=>[w.id,`${w.name} ${w.kind}`]),'5.5mm2');
   options(f1.elements.nn,upTo(12).map(m=>[m,`${m} 條`]),'1');
-  for(const f of [f1,f2]){
+  for(const f of [f1,f2,f4]){
     const d=data(f),c='c'+(d.ins==='xlpe'&&d.pipe!=='pvc'?Math.min(90,+d.term):60);
-    options(f.elements.temp,C.TEMPS.map(t=>[t,`${t}°C (×${P.temp[t][c].toFixed(2)})`]),'35');
+    options(f.elements.temp,C.TEMPS.map(t=>[t,d.view==='all'?`${t}°C`:`${t}°C (×${P.temp[t][c].toFixed(2)})`]),'35');
   }
   options(f2.elements.wire,C.WIRES.slice(1).map(w=>[w.id,`${w.name} ${w.kind}`]),'14mm2');
 }
-function toggles(f){const d=data(f);$$('[data-when]',f).forEach(e=>e.hidden=!e.dataset.when.split('&').every(c=>{const [,k,op,v]=c.match(/^(\w+)(!?=)(.+)$/);return (d[k]===v)===(op==='=')}))}
+function toggles(f){const d=data(f);$$('[data-when]',f).forEach(e=>e.hidden=!e.dataset.when.split('&').every(g=>g.split('|').some(c=>{const [,k,op,v]=c.match(/^(\w+)(!?=)(.+)$/);return (d[k]===v)===(op==='=')})))}
 function reader(f){
   const d=data(f),bad={};
   return {d,bad,n(k,hi,msg,zero){const raw=(d[k]||'').trim(),v=zero&&!raw?0:num(raw);if(!((zero?v>=0:v>0)&&v<=hi))bad[k]=msg;return v}};
 }
 function flag(f,bad){
-  $$('.msg',f).forEach(e=>e.remove());$$('.box',f).forEach(e=>e.classList.remove('err'));
-  for(const k in bad){const i=f.elements[k],b=i.closest('.box');b.classList.add('err');i.setAttribute('aria-invalid','true');b.insertAdjacentHTML('afterend',`<p class="msg">${bad[k]}</p>`)}
-  $$('input[aria-invalid]',f).forEach(i=>{if(!bad[i.name])i.removeAttribute('aria-invalid')});
+  $$('.msg',f).forEach(e=>e.remove());$$('.box,.txt',f).forEach(e=>e.classList.remove('err'));
+  for(const k in bad){const i=f.elements[k],b=i.closest('.box')||i;b.classList.add('err');i.setAttribute('aria-invalid','true');b.insertAdjacentHTML('afterend',`<p class="msg">${bad[k]}</p>`)}
+  $$('[aria-invalid]',f).forEach(i=>{if(!bad[i.name])i.removeAttribute('aria-invalid')});
 }
 function readIndoor(){
   const {d,bad,n}=reader(f1),pow=d.mode==='pow',[a,b]=pow?['pc','pr']:['ic','ir'],msg='請輸入 0 以上的數字';
@@ -730,12 +894,13 @@ function pipeBlock(c,nn=0){
   if(!c.size)return `<div class="check"><h3>配管超出範圍</h3><p>${c.N} 條 ${c.wire.name} 共 ${n1(c.total)} mm²，${name}最大 ${esc(C.sizeName(c.largest))} 也不夠。請分成多支管，或改用較大的管材。</p></div>`;
   return `<div class="pipe">${section(c,nn)}<div><p>配管 ${name}</p><p class="mid">${c.size.mm} mm <small>(${esc(c.size.inch)})</small></p><p>占積率 <b>${c.pct.toFixed(1)}%</b>${c.byTable?'':`，上限 ${c.limit}%`}</p><div class="gauge"><i style="width:${Math.min(c.pct,100)}%"></i>${c.byTable?'':`<b style="left:${c.limit}%"></b>`}</div><p class="hint">${c.wire.name} × ${c.n}${c.earth?`＋地線 ${c.earth.name}`:''}＝${n1(c.total)} mm²，管內 ${n1(c.size.area)} mm²</p><p class="hint">${esc(c.method.split('（')[0])}</p></div></div>`;
 }
-const TAG={法規:'law',保守:'safe',估算:'est',範圍:'scope'};
-const basisBlock=l=>`<section class="basis"><h3>計算依據</h3><ul>${l.map(n=>`<li><b class="tag ${TAG[n.tag]}">${n.tag}</b><span>${esc(n.text)}</span></li>`).join('')}</ul></section>`;
+const TAG={法規:['law','法規明定'],保守:['safe','保守設定'],估算:['est','工程估算'],範圍:['scope','適用範圍'],自訂:['own','自訂參數']};
+const noteList=l=>`<ul>${l.map(n=>`<li><b class="tag ${TAG[n.tag][0]}">${TAG[n.tag][1]}</b><span>${n.head?`<b>${esc(n.head)}</b><br>`:''}${esc(n.text)}</span></li>`).join('')}</ul>`;
+const basisBlock=(l,title='計算依據')=>`<section class="basis"><h3>${title}</h3>${noteList(l)}</section>`;
 const cell=(t,v,s)=>`<div><p>${t}</p><p class="mid">${v}</p>${s?`<p>${s}</p>`:''}</div>`;
 const row=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
-const COPY='<button class="btn main" type="button" data-copy>複製結果</button>';
-let R1=null,R2=null;
+const COPY='<button class="btn main" type="button" data-copy>複製結果</button><a class="link center" href="#report" data-tell>結果有問題？回報</a>';
+let R1=null,R2=null,R4=null;
 
 function drawIndoor(){
   const {x,bad}=readIndoor();flag(f1,bad);
@@ -763,6 +928,43 @@ function drawMotor(){
   const d=w&&r.drop(w);
   const final=w?`<div class="plate"><h3>最終建議線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>壓降 <b>${d.v.toFixed(2)} V，${d.pct.toFixed(2)}%</b>；安全電流 <b>${C.amps(r.amp(w).cap)}</b></p><p class="hint">同時滿足 ${r.K} 倍電流與壓降 ≤ ${r.limit}%</p></div>`:`<div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">單條 325 mm² 仍不能同時滿足電流與壓降。大線徑的壓降主要來自電抗，再加粗也有限；請改並聯導線（每條 50 mm² 以上，規則第 22 條）、提高電壓或縮短距離。</p></div>`;
   $('#r2').innerHTML=nb(`<div class="stats">${cell('額定運轉電流 I',C.amps(r.I),{table:'規則表列值',calc:'公式計算',man:'手動輸入'}[r.src])}${cell(`導線至少 ${r.K} 倍`,C.amps(r.need),r.base>r.I?`以表列 ${r.fla} A 計`:'')}</div>${test}${final}${conds}${w?pipeBlock(r.pipe):''}${basisBlock(r.notes)}${COPY}`);
+}
+
+/* ---- 線徑查電流 ---- */
+const USES={branch:'一般分路',outlet:'插座分路',feeder:'幹線'};
+function drawLookup(){
+  const d=data(f4),x={wire:d.wire,ins:d.ins,pipe:d.pipe,term:+d.term,m:+d.m,temp:d.temp};
+  if(d.view==='all')return drawLookupAll(R4=C.lookupTable(P,x));
+  const r=R4=C.lookup(P,x);
+  const where=`${r.wire.name} ${r.wire.kind}，${x.ins==='xlpe'?'XLPE':'PVC'} 線，${C.PIPES[x.pipe].name}`,cond=`載流導線 ${x.m} 條、周溫 ${x.temp}°C、溫度基準 ${r.b.t}°C`,limits=basisBlock(r.limits,'限制與適用範圍');
+  if(r.cap==null){$('#r4').innerHTML=nb(`<div class="plate"><h3>規則沒有列這個條件</h3><p class="alarm red">${esc(r.limits[0].text)}。</p><p class="hint">${where}；${cond}</p></div>${limits}${COPY}`);return}
+  const A=v=>v==null?'不可用':C.down(v)+' A',why=new Map();
+  for(const u of r.uses)if(u.why){const g=why.get(u.why.text)||{...u.why,who:[]};g.who.push(USES[u.use]);why.set(u.why.text,g)}
+  $('#r4').innerHTML=nb(`<div class="plate"><h3>修正後允許載流量</h3><p class="big">${C.down(r.cap)}<small>A</small></p><p>${where}</p><p class="hint">${cond}</p></div>
+  ${basisBlock(r.rows.map(([k,v,n])=>({...n,head:`${k}：${v}`})),'這個數字怎麼來')}
+  <section class="basis"><h3>NFB 與可接負載</h3><p class="hint">NFB 照實際負載選，不能超過這裡的上限。</p><div class="scroll"><table class="fit"><thead><tr><th>用途</th><th>NFB 上限</th><th>連續負載最多</th><th>非連續負載最多</th></tr></thead><tbody>${r.uses.map(u=>`<tr><th scope="row">${USES[u.use]}</th><td><b>${u.top==null?'不可用':u.top+' A'}</b></td><td><b>${A(u.cont)}</b></td><td><b>${A(u.rest)}</b></td></tr>`).join('')}</tbody></table></div>${noteList([...r.notes,...[...why.values()].map(n=>({...n,text:`${n.who.join('、')}的 NFB 不能更大：${n.text}`}))])}</section>
+  ${limits}${COPY}`);
+}
+function drawLookupAll(t){
+  const x=t.x,seen={};
+  const td=q=>{
+    if(q.cap==null){seen.none=1;return '<td>—</td>'}
+    const u=q.uses[0],low=u.top==null?'small':u.top<q.cap?'nfb':'',est=low&&u.why.tag==='估算',own=C.isOwn(q)||low&&u.why.tag==='自訂';
+    if(low)seen[low]=1;if(est)seen.est=1;if(own)seen.own=1;
+    return `<td><b>${C.down(q.cap)}</b>${{small:'<span>不可作分路</span>',nfb:`<span>NFB 限 ${u.top} A${est?'＊':''}</span>`}[low]||''}${own?'<span class="own">自訂</span>':''}</td>`;
+  };
+  const body=t.rows.map(q=>`<tr${q.wire.id===x.wire?' class="sel"':''}><th scope="row"><button class="link" type="button" data-pick="${q.wire.id}">${q.wire.name}</button></th>${td(q.pvc)}${td(q.xlpe)}</tr>`).join('');
+  const from=(n,b)=>({tag:'法規',text:`${n}：規則${b.ref}，溫度基準 ${b.t}°C，周溫 × ${C.coef(b.ft)}（第 23、25 條、表二五～七）`});
+  const notes=[seen.own&&{tag:'自訂',text:'標示「自訂」的格子用到使用者改過的數值，和規則附表不同'},from('PVC 線',t.pvc),from('XLPE 線',t.xlpe),
+    {tag:'法規',text:x.m<10?`載流導線 ${x.m} 條，直接查「${C.COLS[C.column(x.m)]}」欄，不另乘係數（表二五～六註 2）`:`載流導線 ${x.m} 條，用「3 條以下」欄 × ${P.count[C.band(x.m)]}（第 25 條第 5 款、表二五～六）`},
+    seen.nfb&&{tag:'法規',text:'「NFB 限」：一般分路的 NFB 上限比安培容量低，實際負載以 NFB 為準（第 79 條第 2 項、表四○）'},
+    seen.est&&{tag:'估算',text:'有＊的 NFB 上限：規則沒有明定這個線徑，比照同級線徑推估'},
+    seen.small&&{tag:'法規',text:`「不可作分路」：低於分路最小線徑 ${C.wire(P.rule.minWire).name}，只能作分接導線等用途（第 19 條）`},
+    seen.none&&{tag:'範圍',text:'「—」是規則附表沒有列的條件，本工具不外推'},
+    {tag:'範圍',text:'只計算單條銅導線，載流導線數不含接地線'}].filter(Boolean);
+  $('#r4').innerHTML=nb(`<h3>修正後允許載流量 (A)</h3><p class="hint" style="margin:-8px 0 0">${C.PIPES[x.pipe].name}、載流導線 ${x.m} 條、周溫 ${x.temp}°C。點線徑看 NFB、連續負載與依據。</p>
+  <div class="scroll tall" tabindex="0" role="region" aria-label="全部線徑的允許載流量"><table class="fit"><thead><tr><th>線徑</th><th>PVC 線</th><th>XLPE 線</th></tr></thead><tbody>${body}</tbody></table></div>
+  ${basisBlock(notes)}${COPY}`);
 }
 
 /* ---- 速查表 ---- */
@@ -888,7 +1090,7 @@ async function copy(text){
   let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok;
 }
 async function copyResult(){
-  const text=tab==='motor'?R2&&C.motorText(P,R2):R1&&C.indoorText(P,R1);
+  const text=CALC[tab]?.[1]();
   if(!text)return toast('請先把輸入欄位填好');
   if(await copy(text))toast('已複製結果，可以貼到 LINE');
   else ask('請長按選取後複製',`<textarea readonly>${esc(text)}</textarea>`,[['ok','關閉','main']]);
@@ -958,14 +1160,60 @@ async function discard(){
   lock();
 }
 
+/* ---- 問題回報 ---- */
+const CALC={wire:['線徑配管',()=>R1&&C.indoorText(P,R1)],lookup:['線徑查電流',()=>R4&&(R4.rows[0]?.pvc?C.lookupTableText:C.lookupText)(P,R4)],motor:['馬達壓降',()=>R2&&C.motorText(P,R2)]};
+let last='wire'; // 進回報頁之前用的計算頁
+const diagInfo=()=>{const e=Report.env(navigator.userAgent,navigator.maxTouchPoints);return {工具版本:Report.APP.version,回報日期:today(),瀏覽器:e.browser,系統或裝置:e.system,使用中的功能:CALC[last][0]}};
+// 複製文字的最後一行是參數版本名稱，屬於使用者自訂內容，不附上
+const calcInfo=k=>{const t=CALC[k][1]();return t?`${t.split('\n').slice(0,-1).join('\n')}\n參數：${changes().length?'使用者自訂（內容沒有附上）':'系統預設值'}`:''};
+function drawReport(){
+  options(f5.elements.type,Report.TYPES,'calc');options(f5.elements.from,Object.entries(CALC).map(([k,v])=>[k,v[0]]),last);
+  toggles(f5);
+  $('#f5-diag').textContent=Object.entries(diagInfo()).map(([k,v])=>`${k}：${v}`).join('，');
+  $('#f5-calc').textContent=data(f5).calc?calcInfo(f5.elements.from.value)||'這一頁還沒有算出結果，不會附上任何內容。':'';
+  $('#rp-list').href=Report.HOME+'/issues?q=is%3Aissue';
+}
+let sent=false; // 這一則已經複製過
+// 開始新的一則：清空內容，勾選也要重新來
+function renew(){f5.reset();sent=false;$('#rp-new').hidden=true;f5.elements.from.value=last;drawReport();step(false)}
+const step=on=>{f5.hidden=on;$('#rp').hidden=!on;scrollTo(0,0)};
+const scan=()=>$('#rp-warn').hidden=!Report.personal($('#rp-title').textContent+'\n'+$('#rp-text').value);
+const agree=()=>{const ok=$('#rp-ok').checked;for(const i of ['#rp-open','#rp-copy'])$(i).setAttribute('aria-disabled',String(!ok))};
+function preview(){
+  const d=data(f5),bad={};
+  if(!d.title.trim())bad.title='請寫一個標題';
+  if(!d.detail.trim())bad.detail='請描述發生什麼事，或想改善什麼';
+  flag(f5,bad);const first=Object.keys(bad)[0];if(first)return f5.elements[first].focus();
+  $('#rp-title').textContent=Report.heading(d);$('#rp-open').href=Report.issueUrl(d);
+  $('#rp-text').value=Report.build(d,{diag:d.diag&&diagInfo(),calc:d.calc&&calcInfo(d.from)});
+  $('#rp-ok').checked=false;$('#rp-done').textContent='';agree();scan();step(true);
+}
+// 在點擊當下同步複製；等開了新分頁才複製，有些手機瀏覽器會拒絕
+async function copyReport(){
+  const t=$('#rp-text');t.focus({preventScroll:true});t.setSelectionRange(0,t.value.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  if(ok)t.blur();else ok=await copy(t.value);
+  if(ok){sent=true;$('#rp-new').hidden=false}
+  $('#rp-done').textContent=ok?'已複製。到 GitHub 頁面的「回報內容」欄貼上後送出。':'沒有複製成功，請長按上面的內容，全選後複製。';
+}
+for(const i of ['#rp-open','#rp-copy'])$(i).addEventListener('click',e=>{if(!$('#rp-ok').checked){e.preventDefault();return toast('請先勾選「我看過內容」')}copyReport()});
+$('#rp-ok').onchange=agree;$('#rp-text').oninput=scan;$('#rp-back').onclick=()=>step(false);$('#rp-new').onclick=renew;
+f5.addEventListener('submit',e=>{e.preventDefault();preview()});f5.addEventListener('input',drawReport);
+$('#ver').textContent=Report.APP.version;
+
 /* ---- 底部列與頁籤 ---- */
 let tab='wire';
 const bar=$('#bar');
 function drawBar(){
   document.body.classList.toggle('editing',tab==='params'&&!!draft);
   bar.classList.toggle('edit',tab==='params');
-  bar.hidden=tab==='table'||(tab==='params'&&!draft);
+  bar.hidden=tab==='table'||tab==='report'||(tab==='params'&&!draft)||(tab==='lookup'&&data(f4).view==='all');
+  if(bar.hidden)return;
   if(tab==='params'){if(draft){const n=C.diff(P,draft).length;bar.innerHTML=`<button class="btn quiet" type="button" data-act="discard">放棄</button><button class="btn" type="button" data-act="save">儲存變更（${n}）</button>`}return}
+  if(tab==='lookup'){
+    const r=R4,u=r.uses[0],sub=r.cap==null?'請減少同管條數或分管':u.top==null?'不能當分路導線':`NFB 最大 ${u.top} A・連續負載 ${C.down(u.cont)} A`;
+    bar.innerHTML=nb(`<a href="#r4" data-jump><strong>${r.wire.name}・${r.cap==null?'規則未列':C.down(r.cap)+' A'}</strong><span class="${u?.top==null?'red':''}">${sub}</span></a><button class="btn" type="button" data-copy>複製結果</button>`);return;
+  }
   const r=tab==='motor'?R2:R1,t=r?.test;
   let big='請先填好輸入欄位',sub='',red=false;
   if(r?.wire){
@@ -977,30 +1225,35 @@ function drawBar(){
 }
 function refresh(){
   $$('[data-law]').forEach(e=>e.textContent=C.lawLine(P));
-  selects();toggles(f1);toggles(f2);drawIndoor();drawMotor();
+  selects();toggles(f1);toggles(f2);toggles(f4);drawIndoor();drawLookup();drawMotor();
   if(tab==='table')drawTables();
   if(tab==='params'){drawState();drawSecs()}
+  if(tab==='report')drawReport();
   drawBar();
 }
 function go(id,top=true){
-  tab=['wire','motor','table','params'].includes(id)?id:'wire';
+  if(CALC[tab]){last=tab;if(!f5.elements.calc.checked)f5.elements.from.value=tab}
+  tab=['wire','lookup','motor','table','params','report'].includes(id)?id:'wire';
   $$('main>section').forEach(s=>s.hidden=s.id!=='s-'+tab);
   $$('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('footer .btn').hidden=tab==='report';
   refresh();if(top)scrollTo(0,0);
 }
 
 /* ---- 事件 ---- */
-const inputs=()=>({v:2,f1:data(f1),f2:data(f2),f3:data(f3)});
-for(const f of [f1,f2,f3]){
+const inputs=()=>({v:2,f1:data(f1),f2:data(f2),f3:data(f3),f4:data(f4)}); // 回報表單的內容不存
+for(const [f,draw] of [[f1,drawIndoor],[f2,drawMotor],[f3,drawTables],[f4,drawLookup]]){
   f.addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
   f.addEventListener('input',()=>{
-    if(f===f3)drawTables();else{selects();toggles(f);f===f1?drawIndoor():drawMotor();drawBar()}
+    selects();toggles(f);draw();drawBar();
     store.set(KEY.inputs,inputs());
   });
   f.addEventListener('focusin',e=>{if(e.target.inputMode==='decimal')e.target.select()});
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-copy],[data-jump],[data-act]');if(!b)return;
+  const b=e.target.closest('[data-copy],[data-jump],[data-act],[data-tell],[data-pick]');if(!b)return;
+  if('tell' in b.dataset&&sent)renew();
+  if(b.dataset.pick){fill(f4,{view:'one',wire:b.dataset.pick});f4.dispatchEvent(new Event('input'));scrollTo(0,0)}
   if('copy' in b.dataset)copyResult();
   if('jump' in b.dataset){e.preventDefault();const y=$(b.getAttribute('href')).getBoundingClientRect().top+scrollY-72;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   if(b.dataset.act==='save')saveDraft();
@@ -1034,12 +1287,13 @@ function oldInputs(s){
 }
 function start(hot){
   selects();const s=oldInputs(hot?.inputs||store.get(KEY.inputs));
-  if(s){fill(f1,s.f1);fill(f2,s.f2);fill(f3,s.f3);selects();fill(f1,{temp:s.f1?.temp});fill(f2,{temp:s.f2?.temp})}
+  if(s){fill(f1,s.f1);fill(f2,s.f2);fill(f3,s.f3);fill(f4,s.f4);selects();for(const [f,d] of [[f1,s.f1],[f2,s.f2],[f4,s.f4]])fill(f,{temp:d?.temp})}
+  drawReport();if(hot?.report)fill(f5,hot.report);
   if(hot?.draft)draft=C.adopt(hot.draft).value;
   go(location.hash.slice(1)||hot?.tab||'wire',false);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({tab,draft,inputs:inputs()}));
+hot?.snapshot?.(()=>({tab,draft,inputs:inputs(),report:data(f5)}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
