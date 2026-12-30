@@ -756,7 +756,7 @@ function motor(P,x){
     r.twin=x.ins==='xlpe'?WIRES.find(v=>v.lv===r.wire.lv&&v.i>r.wire.i&&okA(v)&&okV(v))||null:null;r.twinPipe=r.twin&&pipeOf(r.twin);r.brands=brands(P,r.pipe,od=>pipeOf(r.wire,od));
     r.notes.push(own(P,law('選管：'+r.pipe.method),...r.pipe.paths),safe('接地線與相線同級'),...cableNotes(P,r.pipe,b));
   }
-  r.notes.push(scope('適用連續責務的單具電動機、直接起動。Y-△ 起動、多段速、整流器供電、間歇責務另有規定（第 214 條）'));
+  r.notes.push(scope('適用連續責務的單具電動機、直接起動。Y-△ 起動、多段速、整流器供電、間歇責務另有規定（第 214 條）；消防幫浦的壓降也另有規定（第 844 條）'));
   return r;
 }
 

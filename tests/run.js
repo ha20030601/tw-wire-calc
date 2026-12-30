@@ -115,7 +115,7 @@ section('XLPE 多芯電纜與同級線徑', () => {
   eq('馬達管徑：4 芯、3 芯＋地線', [MO({}).pipe.size.mm, MO({ core: 3, earth: 'same' }).pipe.size.mm], [35, 41]);
   eq('馬達壓降：電纜用標準電阻，單芯不變', [MO({}), MO({ core: 1 }), MO({ dist: 70 }), MO({ dist: 70, core: 1 })].map(m => [+m.test.v.toFixed(3), m.test.okV, m.wire.name]), [[5.745, true, '14 mm²'], [5.505, true, '14 mm²'], [6.702, false, '22 mm²'], [6.423, true, '14 mm²']]);
   eq('馬達同級線徑：單芯、電纜都列管徑；自訂後不合格就不列', [1, 4].map(core => (m => [m.wire.name, m.pipe.size.mm, m.twin.name, m.twinPipe.size.mm])(MO({ power: 5, dist: 60, core }))).concat([C.motor((q => (q.amp.pvc60['5.5mm2'] = q.amp.pvc60['5.5mm2'].map(() => 10), q))(C.clone(P)), { ...MO({}).x, power: 5, dist: 60, core: 1 }).twin]), [['2.6 mm', 16, '5.5 mm²', 20], ['2.6 mm', 16, '5.5 mm²', 20], null]);
-  eq('馬達標示工程估算', [tag(MO({}), /CNS 2655 最大導體電阻（14 mm² 為 1\.33 Ω\/km，20°C）/), /壓降為工程估算/.test(C.motorText(P, MO({}))), /壓降為工程估算/.test(C.motorText(P, MO({ core: 1 })))], ['估算', true, true]);
+  eq('馬達標示工程估算', [tag(MO({}), /CNS 2655 最大導體電阻（14 mm² 為 1\.33 Ω\/km，20°C）/), /壓降為工程估算/.test(C.motorText(P, MO({}))), /壓降為工程估算/.test(C.motorText(P, MO({ core: 1 }))), tag(MO({}), /消防幫浦的壓降也另有規定（第 844 條）/), /第 [^條]*844/.test(C.motorText(P, MO({})))], ['估算', true, true, '範圍', false]);
   for (const x of [{ rest: 26 }, { cont: 40 }, { rest: 84, use: 'outlet' }, { rest: 24, use: 'feeder', n: 6 }]) for (const pipe of ['pvc', 'emt']) { const a = IN({ ins: 'xlpe', pipe, ...x }), b = IN({ ins: 'xlpe', pipe, ...x, core: 1, cables: 3 }); eq('單芯線不受電纜欄位影響', [C.indoorText(P, a), a.notes], [C.indoorText(P, b), b.notes]); }
 });
 section('雙向一致：查電流的容許值，反推回去必須合格；多一點就不合格', () => {
