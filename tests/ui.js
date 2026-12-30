@@ -78,7 +78,7 @@
       ['超過 3%', { dist: '100' }, /^估算壓降 4\.17% 超過 3%，線徑太小。$/, /^檢核的 14 mm² 估算壓降 4\.17%$/], ['加上游超過 5%', { up: '2.6' }, /^估算壓降加上游 2\.6% 合計 5\.10%，超過 5%。$/, /^檢核的 14 mm² 估算壓降 2\.50%$/],
       ['電流不足', { dist: '10', wire: '5.5mm2' }, /^電流不足：/, /^檢核的 5\.5 mm² 電流不足$/], ['單條線徑不夠', { dist: '3000' }, /^估算壓降 [\d.]+% 超過 3%/, /^請改並聯或分管$/]]) {
       p.set('#f2', { ...base, ...x }); const t = p.text('#r2'), b = p.text('#bar span'), v = { ...base, ...x }, r = p.C.motor(P, { ...v, phase: 3, volt: 220, power: 15, pf: .85, eff: .88, amps: 0, dist: +v.dist, up: v.up === '' ? null : +v.up, term: 75 });
-      ok(name + ' 說明', says.test(p.text('#r2 .alarm'))); ok(name + ' 底部列', bar.test(b)); ok(name + ' 欄名', p.all('#r2 .pair p:first-child').map(e => e.textContent).join() === '估算電壓降,估算百分比' && /壓降是工程估算，不保證符合法規。/.test(p.text('#r2 .plate')) && /估算壓降 ≤ 3%/.test(t));
+      ok(name + ' 說明', says.test(p.text('#r2 .alarm'))); ok(name + ' 底部列', bar.test(b)); ok(name + ' 欄名', p.all('#r2 .pair p:first-child').map(e => e.textContent).join() === '估算電壓降,估算百分比' && /壓降是工程估算，不保證符合法規。/.test(p.text('#r2 .plate')) && /估算壓降 ≤\u00a03%/.test(p.q('#r2 .rows').textContent));
       ok(name + ' 數字', p.all('#r2 .pair .mid').map(e => e.textContent.replace(/\u00a0/g, ' ')).join() === `${r.test.v.toFixed(2)} V,${r.test.pct.toFixed(2)}%`); ok(name + ' 不寫合格、壓降數字都標估算', !/合格|超標|(?<!估算電?|上游)壓降 ?[\d≤]/.test(t + b));
     }
     p.set('#f2', { ...base, up: '' }); p.q('#bar [data-copy]').click(); await wait(20); ok('複製的文字相同標示', /估算壓降 5\.51 V（2\.50%）本段沒有超過上限/.test(p.log.copied.at(-1)) && !/合格/.test(p.log.copied.at(-1))); p.close();

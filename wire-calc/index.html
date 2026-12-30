@@ -854,7 +854,7 @@ const num=s=>{
   if(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t))t=t.replace(/,/g,'');else if(/^(\d*,\d{0,2}|0?,\d+)$/.test(t))t=t.replace(',','.');
   return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN;
 };
-const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
+const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/≤ (?=\d)/g,'≤\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
 const n1=v=>v.toLocaleString('en-US',{maximumFractionDigits:1}),mult=f=>'×'+(Number.isInteger(C.round(f*10,6))?f.toFixed(1):f.toFixed(2));
 
 /* ---- 參數讀寫 ---- */
