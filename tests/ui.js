@@ -70,6 +70,25 @@
     ok('選擇有存起來', JSON.parse(localStorage.getItem('twc.inputs')).f4.wire === '22mm2'); p.close();
   }
 
+  async function cable() {
+    const p = await open(), P = p.C.defaults(), { q, set } = p, F = q('#f1'), F2 = q('#f2'); await p.go('wire');
+    const base = { mode: 'amp', ic: '0', ir: '36', use: 'branch', term: '75', temp: '35' };
+    ok('PVC 線沒有電纜欄位', !p.shown('#f1 [name=core][value="4"] + span') && !p.shown('#f1-lines') && p.shown('#f1-n')); set('#f1', { ...base, ins: 'xlpe', core: '1' }); ok('單芯線用原本的條數欄位', p.shown('#f1 [name=core][value="4"] + span') && !p.shown('#f1-lines') && p.shown('#f1-n'));
+    // 使用者點芯數時帶入常用的相線數
+    for (const [core, neutral, want] of [['4', 'none', '3'], ['2', 'none', '2'], ['3', 'none', '3'], ['3', 'plain', '2'], ['4', 'plain', '3']]) { F.elements.neutral.value = neutral; const r = q(`#f1 [name=core][value="${core}"]`); r.checked = true; r.dispatchEvent(new p.w.Event('input', { bubbles: true })); ok(`點 ${core} 芯（中性線 ${neutral}）`, F.elements.lines.value === want && p.shown('#f1-lines') && !p.shown('#f1-n') && !!q('#r1 .big')); }
+    for (const pipe of ['pvc', 'emt', 'rsg']) for (const [core, lines, neutral] of [[2, 2, 'none'], [2, 1, 'plain'], [3, 2, 'none'], [3, 3, 'none'], [3, 2, 'harm'], [4, 3, 'none'], [4, 2, 'plain'], [4, 3, 'harm']]) for (const cables of [1, 2, 4]) for (const earth of ['same', 'table', 'none']) for (const ir of ['20', '88']) {
+      set('#f1', { ...base, ir, ins: 'xlpe', pipe, core: String(core), lines: String(lines), cables: String(cables), neutral, earth });
+      const r = p.C.indoor(P, { mode: 'amp', cont: 0, rest: +ir, use: 'branch', ins: 'xlpe', pipe, term: 75, core, cables, n: lines * cables, neutral, nn: cables, earth, temp: '35', short: false }), c = r.pipe, id = `${core} 芯×${cables} ${lines}${neutral} ${earth} ${pipe} ${ir}A`;
+      ok(id + ' 線徑與管徑', q('#r1 .big').textContent.replace(/\u00a0/g, ' ') === `${r.wire.name}${core} 芯` && (c.size ? p.text('#r1 .pipe .mid') === `${c.size.mm} mm (${c.size.inch})` && p.text('#r1 .pipe b') === c.pct.toFixed(1) + '%' : /配管超出範圍/.test(p.text('#r1'))));
+      ok(id + ' 剖面圖', !c.size || p.all('#r1 .pipe svg circle').length === 1 + cables * (1 + 2 * core) + (c.earth ? 2 : 0));
+      ok(id + ' 地線', /接地線/.test(p.text('#r1 .rows')) === (earth !== 'none') && /用電纜內 1 芯/.test(p.text('#r1 .rows')) === c.cable.inside && /另外穿 1 條/.test(p.text('#r1 .rows')) === !!c.earth); ok(id + ' 沒有異常文字', !/NaN|undefined|Infinity|null/.test(p.text('#r1') + p.text('#bar')));
+    }
+    set('#f1', { ...base, ins: 'xlpe', core: '3', lines: '3', cables: '1', neutral: 'plain' }); ok('芯數不夠要說明、不給結果', /3 芯電纜放不下 3 芯相線加中性線/.test(p.text('#f1 .msg')) && !q('#r1 .big')); set('#f1', { ins: 'pvc', neutral: 'none', n: '3' }); ok('改回 PVC 線就恢復', !!q('#r1 .big') && !q('#f1 .msg') && !/芯電纜/.test(p.text('#r1')));
+    await p.go('motor'); set('#f2', { ins: 'xlpe', phase: '1', core: '2' }); ok('單相馬達可選 2 芯', F2.elements.core.value === '2' && /2 芯/.test(p.text('#r2 .pipe'))); set('#f2', { phase: '3' }); ok('三相馬達沒有 2 芯', F2.elements.core.value === '3' && !p.shown('#f2 [name=core][value="2"] + span') && /3 芯/.test(p.text('#r2 .pipe')));
+    set('#f2', { core: '4', dist: '70', wire: '14mm2' }); ok('馬達接近上限時提醒', p.all('#r2 .plate').every(e => /實際壓降可能超過上限/.test(e.textContent))); set('#f2', { core: '1' }); ok('單芯不提醒', !/多芯電纜/.test(p.text('#r2'))); set('#f2', { core: '4' });
+    p.close(); const again = await open(); ok('選擇有存起來', again.q('#f2').elements.core.value === '4' && again.q('#f1').elements.core.value === '3'); again.close();
+  }
+
   async function report() {
     const p = await open(), { q, set, log, shown } = p, F = q('#f5');
     set('#f1', { ic: '43.21' }); set('#f2', { dist: '77.7' }); set('#f4', { wire: '38mm2', ins: 'xlpe', pipe: 'emt', m: '6' }); // 特殊數字，用來找有沒有偷偷附上
@@ -120,13 +139,15 @@
       };
       for (const t of ['wire', 'lookup', 'motor', 'table', 'params', 'report']) { await p.go(t); check(t); }
       await p.go('lookup'); for (const x of [{ wire: '325mm2', ins: 'xlpe', pipe: 'rsg', m: '5' }, { wire: '1.6mm' }, { view: 'all', pipe: 'emt', term: '90', m: '9' }]) { p.set('#f4', x); check('查電流 ' + Object.values(x).join(' ')); }
+      await p.go('wire'); for (const x of [{ ir: '36', ins: 'xlpe', core: '4', neutral: 'harm' }, { lines: '4' }, { core: '3', lines: '2', cables: '15', neutral: 'none', pipe: 'emt' }, { core: '4', cables: '1', lines: '3', ir: '300', use: 'feeder', pipe: 'rsg' }]) { p.set('#f1', x); check('多芯電纜 ' + Object.values(x).join(' ')); }
+      await p.go('motor'); p.set('#f2', { ins: 'xlpe', core: '4', dist: '70' }); check('馬達多芯電纜');
       await p.go('report'); p.set('#f5', { title: '很長的標題'.repeat(16), detail: '長內容'.repeat(60), diag: true, calc: true }); check('回報勾選'); q('#rp-preview').click(); q('#rp-ok').click(); q('#rp-copy').click(); await wait(20); check('回報預覽');
       await p.go('params'); q('#b-unlock').click(); await wait(20); all('#secs details').forEach(x => x.open = true); await wait(60); check('參數編輯'); p.close();
     }
   }
 
   const lines = [], out = document.querySelector('#out');
-  for (const [name, run] of [['查電流', lookup], ['問題回報', report], ['參數與備份', params], ['排版', layout]]) {
+  for (const [name, run] of [['查電流', lookup], ['多芯電纜', cable], ['問題回報', report], ['參數與備份', params], ['排版', layout]]) {
     localStorage.clear(); where = name; const n = count, b = bad.length, t = performance.now();
     try { await run(); } catch (e) { bad.push(`${name}：${e.message}`); }
     lines.push(`${bad.length === b ? '✓' : '✗'} ${name}（${count - n} 項，${Math.round(performance.now() - t)} ms）`); out.textContent = lines.join('\n'); await wait(0);

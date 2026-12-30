@@ -34,6 +34,16 @@ function protects(x,id,cap,s){
 }
 /* ---- 選管 ---- */
 const AREA_X={'1.6mm':4.3,'2.0mm':4.7,'3.5mm2':5.1,'2.6mm':5.3,'5.5mm2':5.7,'8mm2':6.7,'14mm2':8.6,'22mm2':9.7,'30mm2':10.5,'38mm2':11.8,'50mm2':13.7,'60mm2':14.7,'80mm2':16,'100mm2':17.4,'125mm2':20.4,'150mm2':22,'200mm2':23.9,'250mm2':26.2,'325mm2':29.4}; // XLPE 線外徑 mm（型錄值）
+const CABLE_X=require('../catalog.json').多芯; // 多芯電纜外徑 mm，由型錄 PDF 直接讀出
+// 第 328、343 條第 4 款與表三二八～八註 3：多芯電纜不論幾芯都是 1 條；註 2：另外穿的地線也要算 1 條。
+// 每條電纜先放相線、再放中性線，還有空位才放地線（第 290 條：同回路導線與地線同管或同電纜）
+function cableConduit(x,id,earth){
+  const used=x.lines+(x.neutral&&x.neutral!=='none'?1:0),room=x.core-used,inside=!!earth&&room>=1,k=x.cables??1;
+  const items=Array(k).fill(CABLE_X[id][x.core-2]);if(earth&&!inside)items.push(AREA_X[earth]);
+  const sum=items.reduce((s,d)=>s+Math.round(Math.PI*d*d/4*10)/10,0),share=items.length===1?.53:items.length===2?.31:.40;
+  const p=D.pipe[x.pipe].filter(p=>x.pipe!=='emt'||p.mm!==15).find(p=>sum<=p.a40/.4*share+1e-6);
+  return {mm:p?.mm??null,rule:'第 4 款',sum,pct:p?sum/(Math.round(p.a40/.4*10)/10)*100:null,inside,items:items.length};
+}
 const areaOf=(ins,id)=>ins==='xlpe'?Math.round(Math.PI/4*AREA_X[id]**2*10)/10:D.area[id];
 function conduit(x,id,n,earth,literal60=true){ // n 為相線＋中性線；回傳管徑 mm 或 null
   const k=x.pipe,sizes=D.pipe[k].filter(p=>k!=='emt'||p.mm!==15); // 程式沒有 EMT 15 mm，官方有；差異另外列
@@ -62,6 +72,7 @@ function indoor(x){
   if(!id)return {design,nfb,wire:null,m};
   const cap=ampacity(x,id,m),top=RATINGS.filter(s=>protects(x,id,cap,s)).pop();
   const earth=x.earth==='none'?null:x.earth==='same'?id:(D.earth.find(e=>nfb<=e[0])[1]||D.earth.find(e=>nfb<=e[0])[2]);
+  if(x.ins==='xlpe'&&x.core>1){const twin={'2.0mm':'3.5mm2','2.6mm':'5.5mm2'}[id];return {design,nfb,wire:id,cap,top,m,earth,pipe:cableConduit(x,id,earth),twinPipe:twin&&cableConduit(x,twin,x.earth==='same'?twin:earth)}}
   return {design,nfb,wire:id,cap,top,m,earth,pipe:conduit(x,id,x.n+nn,earth),pipe40:conduit(x,id,x.n+nn,earth,false)};
 }
 /* ---- 馬達 ---- */
@@ -88,6 +99,6 @@ function motor(x,full=true){
   const I=x.src==='man'?x.amps:x.src==='table'&&fla!=null?fla:calc,need=1.25*Math.max(I,fla??0),n=x.phase===3?3:2; // 第 214 條
   const okA=id=>{const c=ampacity(x,id,n);return c!=null&&c>=need-tol},okV=id=>{const p=dropPct(x,id,I).pct;return p<=3+tol&&p+(x.up??0)<=5+tol}; // 第 7 條
   const list=ORDER.slice(2),wire=list.find(id=>okA(id)&&okV(id))??null;
-  return {fla,calc,I,need,wire,byAmp:list.find(okA)??null,byDrop:list.find(okV)??null,drop:id=>dropPct(x,id,I),okA,okV,pipe:wire&&conduit(x,wire,n,wire)};
+  return {fla,calc,I,need,wire,byAmp:list.find(okA)??null,byDrop:list.find(okV)??null,drop:id=>dropPct(x,id,I),okA,okV,pipe:wire&&(x.ins==='xlpe'&&x.core>1?cableConduit({...x,lines:n,neutral:'none',cables:1},wire,wire):conduit(x,wire,n,wire))};
 }
-module.exports={D,CU,ORDER,RATINGS,HP,KW,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};
+module.exports={CABLE_X,cableConduit,D,CU,ORDER,RATINGS,HP,KW,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};

@@ -1,6 +1,6 @@
 {
- "params": "b2711ccc3d697ba4b0c7ae5ae560e9cd448c598db566f5250da130192e3e9716",
- "total": 17352,
+ "params": "ef59847638ece3b07b49073075b4bb6d79c53715241ccf00a9c926069177c6ca",
+ "total": 18522,
  "groups": {
   "線徑配管 branch pvc/pvc": {
    "n": 672,
@@ -74,6 +74,42 @@
    "n": 672,
    "sha256": "0f31befec22a9c8d738437ec1a5608e51852e6e359970f572833dbb181552139"
   },
+  "多芯電纜 2 芯/pvc": {
+   "n": 90,
+   "sha256": "7ce3026054615ca238ba5c1e9568295e1d036834eaaa4a56d6221fb339e80b8a"
+  },
+  "多芯電纜 3 芯/pvc": {
+   "n": 135,
+   "sha256": "1126335a02cd071c7282680e8e7c3107fff9c374581cf4acd30e85e3604bbcb4"
+  },
+  "多芯電纜 4 芯/pvc": {
+   "n": 135,
+   "sha256": "6e1791598c9ab3d554f1fc49f233fb1dd93e3cabeb40f85bb5c2253d1d7c35e6"
+  },
+  "多芯電纜 2 芯/emt": {
+   "n": 90,
+   "sha256": "c7cb4d438a53bfed292bf6fa76c4c9de430d3089a5e65419cd3d831e7e16e505"
+  },
+  "多芯電纜 3 芯/emt": {
+   "n": 135,
+   "sha256": "3666ddecd1b548099fa8f1357123ab40d31d432e814cd93667bafb23cf9a6312"
+  },
+  "多芯電纜 4 芯/emt": {
+   "n": 135,
+   "sha256": "096771be483fdbfc301b9be4563f06e4e9b0c5512d2bc72e25228a4ba32117bc"
+  },
+  "多芯電纜 2 芯/rsg": {
+   "n": 90,
+   "sha256": "8ce73b9a28dee52fbcae5a998779bca736331e6084989f8cbd023745f363a649"
+  },
+  "多芯電纜 3 芯/rsg": {
+   "n": 135,
+   "sha256": "2c4c49c0fc1dac6d4c8c0a979eb237154815e1459fa6b40c9bb3c0d79d7651d6"
+  },
+  "多芯電纜 4 芯/rsg": {
+   "n": 135,
+   "sha256": "b7b141742715dc5971988a1515afe8244c67c7fa625c8a27201e452ee9f39ae0"
+  },
   "馬達壓降 3Φ pvc/pvc": {
    "n": 540,
    "sha256": "7db3e638790fe3b3fcb2bac48bcf087fabcf8ff20105a4d7bf6ab40dcbe3d41a"
@@ -97,6 +133,10 @@
   "馬達壓降 1Φ xlpe/rsg": {
    "n": 540,
    "sha256": "ad39aeb173885c72381b70f1c11821656abbfad5deb1fc1423670e7c539e62fb"
+  },
+  "馬達 多芯電纜": {
+   "n": 90,
+   "sha256": "48d1b0b076ecc46e7885a663dd2a3c352603b2d9b823b57e347e25bf66405f45"
   }
  },
  "samples": {
@@ -3811,6 +3851,429 @@
     ]
    ]
   ],
+  "多芯電纜 2 芯/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "core": 2,
+     "cables": 1,
+     "n": 1,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     20,
+     24.81578947
+    ]
+   ]
+  ],
+  "多芯電纜 3 芯/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "core": 3,
+     "cables": 1,
+     "n": 2,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     34.2970297
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "core": 3,
+     "cables": 1,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "14mm2",
+     50,
+     50,
+     50,
+     35,
+     29.76041667
+    ]
+   ]
+  ],
+  "多芯電纜 4 芯/pvc": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "core": 4,
+     "cables": 1,
+     "n": 2,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     18,
+     16,
+     40.43564356
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "pvc",
+     "term": 90,
+     "core": 4,
+     "cables": 1,
+     "n": 3,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "22mm2",
+     50,
+     60,
+     55,
+     52,
+     22.69117647
+    ]
+   ]
+  ],
+  "多芯電纜 2 芯/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "core": 2,
+     "cables": 1,
+     "n": 1,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     25,
+     24.49350649
+    ]
+   ]
+  ],
+  "多芯電纜 3 芯/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "core": 3,
+     "cables": 1,
+     "n": 2,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     19,
+     43.84810127
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "core": 3,
+     "cables": 1,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "14mm2",
+     50,
+     75,
+     63,
+     39,
+     29.91623037
+    ]
+   ]
+  ],
+  "多芯電纜 4 芯/emt": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "core": 4,
+     "cables": 1,
+     "n": 2,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     23,
+     19,
+     51.69620253
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "emt",
+     "term": 75,
+     "core": 4,
+     "cables": 1,
+     "n": 3,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "14mm2",
+     50,
+     60,
+     57,
+     51,
+     19.11111111
+    ]
+   ]
+  ],
+  "多芯電纜 2 芯/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "core": 2,
+     "cables": 1,
+     "n": 1,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     28,
+     22,
+     25.14666667
+    ]
+   ]
+  ],
+  "多芯電纜 3 芯/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "core": 3,
+     "cables": 1,
+     "n": 2,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     28,
+     16,
+     41.23809524
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "core": 3,
+     "cables": 1,
+     "n": 3,
+     "neutral": "none",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "8mm2",
+     50,
+     60,
+     51,
+     36,
+     20.29039813
+    ]
+   ]
+  ],
+  "多芯電纜 4 芯/rsg": [
+   [
+    {
+     "mode": "amp",
+     "cont": 0,
+     "rest": 12,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "core": 4,
+     "cables": 1,
+     "n": 2,
+     "neutral": "plain",
+     "nn": 1,
+     "earth": "same",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "2.0mm",
+     15,
+     15,
+     28,
+     16,
+     48.61904762
+    ]
+   ],
+   [
+    {
+     "mode": "amp",
+     "cont": 40,
+     "rest": 0,
+     "use": "branch",
+     "ins": "xlpe",
+     "pipe": "rsg",
+     "term": 90,
+     "core": 4,
+     "cables": 1,
+     "n": 3,
+     "neutral": "harm",
+     "nn": 1,
+     "earth": "table",
+     "temp": "35",
+     "short": false
+    },
+    [
+     "14mm2",
+     50,
+     75,
+     67,
+     42,
+     23.67247387
+    ]
+   ]
+  ],
   "馬達壓降 3Φ pvc/pvc": [
    [
     {
@@ -4792,6 +5255,34 @@
      46.04102233,
      292.6,
      null
+    ]
+   ]
+  ],
+  "馬達 多芯電纜": [
+   [
+    {
+     "phase": 1,
+     "volt": 220,
+     "power": 3,
+     "unit": "HP",
+     "pf": 0.85,
+     "eff": 0.88,
+     "src": "table",
+     "amps": 42,
+     "dist": 10,
+     "up": null,
+     "pipe": "pvc",
+     "ins": "xlpe",
+     "term": 90,
+     "temp": "35",
+     "wire": "14mm2",
+     "core": 2
+    },
+    [
+     "2.6mm",
+     0.2167121696,
+     28,
+     "【馬達拉線與電壓降】\n馬達：3 HP，1Φ 220 V，功因 0.85\n滿載電流：18.0 A（規則表列），導線至少 22.5 A\n條件：單趟 10 m，PVC 管，XLPE 90°C 2 芯電纜，周溫 35°C，上游壓降沒有填\n檢核 14 mm²：壓降 0.48 V（0.22%）本段合格，簡化公式為 0.46 V（0.21%）；安全電流 50.0 A 足夠\n滿足 1.25 倍電流：2.6 mm\n滿足壓降 ≤ 3%：3.5 mm²\n最終建議線徑：2.6 mm（壓降 0.55%），同級 5.5 mm² 也可（配 28 mm）\n配管：PVC 管 28 mm (1\")，占積率 19.3%，2 芯電纜 1 條（外徑 11.1 mm，每條相線 2 芯），另穿地線 2.6 mm\n注意：上游壓降沒有填，要在 4.44% 以內，合計才不超過 5%\n依據：規則第 7、19、25、214、341、343 條；壓降取簡化公式與阻抗法較大者\n適用法規：用戶用電設備裝置規則（自訂版）／最後更新日期：2026-12-30"
     ]
    ]
   ]
