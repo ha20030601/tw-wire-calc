@@ -19,8 +19,9 @@ self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url), plain = url.origin + url.pathname, own = OWN.has(plain);
   if (request.method !== 'GET' || !(own || request.mode === 'navigate')) return; // 其他請求照瀏覽器原本的方式處理
   const stored = key => caches.open(VERSION).then(c => c.match(key));
-  const network = fetch(request, { cache: 'no-cache' }).then(async res => {
-    if (own && res.ok && !res.redirected && !url.search) await (await caches.open(VERSION)).put(request, res.clone());
+  // 自己的檔案用網址抓，不沿用 request：這支程式剛被喚醒時，Chrome 會讓開頁的下載和快取賽跑，快取先到就取消下載，新版會存不進來
+  const network = fetch(own ? plain : request, { cache: 'no-cache' }).then(async res => {
+    if (own && res.ok && !res.redirected) await (await caches.open(VERSION)).put(plain, res.clone());
     return res;
   });
   if (!own) return e.respondWith(network.catch(() => stored('./'))); // 打錯的網址：有網路顯示 404 頁，離線時開計算器
