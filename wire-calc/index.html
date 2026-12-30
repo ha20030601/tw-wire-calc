@@ -1012,8 +1012,9 @@ function section(c,nn=0){
 }
 function pipeBlock(c,nn=0,brands=[]){
   const name=C.PIPES[c.pipe].name,q=c.cable,wire=q?`${q.core} 芯 ${c.wire.name} 電纜`:c.wire.name;
-  if(!c.size)return `<div class="check"><h3>配管超出範圍</h3><p>${q?`${q.count} 條 ${wire}${c.earth?'加 1 條地線':''}`:`${c.N} 條 ${wire}`} 共 ${n1(c.total)} mm²，${name}最大 ${esc(C.sizeName(c.largest))} 也不夠。請分成多支管，或改用較大的管材。</p></div>`;
-  return `<div class="pipe">${section(c,nn)}<div><p>配管 ${name}</p><p class="mid">${c.size.mm} mm <small>(${esc(c.size.inch)})</small></p><p>占積率 <b>${c.pct.toFixed(1)}%</b>${c.byTable?'':`，上限 ${c.limit}%`}</p><div class="gauge"><i style="width:${Math.min(c.pct,100)}%"></i>${c.byTable?'':`<b style="left:${c.limit}%"></b>`}</div><p class="hint">${wire} × ${c.n}${c.earth?`＋地線 ${c.earth.name}`:''}＝${n1(c.total)} mm²，管內 ${n1(c.size.area)} mm²</p>${q?`<p class="hint">電纜外徑 ${q.od} mm，每條${C.coreUse(q).replace(/ /g,'\u00a0')}</p>${brands.map(b=>`<p class="hint">${b.name}電纜外徑 ${b.od} mm，配 ${b.size?esc(C.sizeName(b.size)):'管超出範圍'}</p>`).join('')}`:''}<p class="hint">${esc(c.method.split('（')[0])}</p></div></div>`;
+  const other=brands.map(b=>`<p class="hint">${b.name}電纜外徑 ${b.od} mm，配 ${b.size?esc(C.sizeName(b.size)):'管超出範圍'}</p>`).join('');
+  if(!c.size)return `<div class="check"><h3>配管超出範圍</h3><p>${q?`${q.count} 條 ${wire}${c.earth?'加 1 條地線':''}`:`${c.N} 條 ${wire}`} 共 ${n1(c.total)} mm²，${name}最大 ${esc(C.sizeName(c.largest))} 也不夠。請分成多支管，或改用較大的管材。</p>${other}</div>`;
+  return `<div class="pipe">${section(c,nn)}<div><p>配管 ${name}</p><p class="mid">${c.size.mm} mm <small>(${esc(c.size.inch)})</small></p><p>占積率 <b>${c.pct.toFixed(1)}%</b>${c.byTable?'':`，上限 ${c.limit}%`}</p><div class="gauge"><i style="width:${Math.min(c.pct,100)}%"></i>${c.byTable?'':`<b style="left:${c.limit}%"></b>`}</div><p class="hint">${wire} × ${c.n}${c.earth?`＋地線 ${c.earth.name}`:''}＝${n1(c.total)} mm²，管內 ${n1(c.size.area)} mm²</p>${q?`<p class="hint">電纜外徑 ${q.od} mm，每條${C.coreUse(q).replace(/ /g,'\u00a0')}</p>${other}`:''}<p class="hint">${esc(c.method.split('（')[0])}</p></div></div>`;
 }
 const TAG={法規:['law','法規明定'],保守:['safe','保守設定'],估算:['est','工程估算'],範圍:['scope','適用範圍'],自訂:['own','自訂參數']};
 const noteList=l=>`<ul>${l.map(n=>`<li><b class="tag ${TAG[n.tag][0]}">${TAG[n.tag][1]}</b><span>${n.head?`<b>${esc(n.head)}</b><br>`:''}${esc(n.text)}</span></li>`).join('')}</ul>`;
