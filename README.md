@@ -14,13 +14,15 @@
 | `wire-calc/` | 網站本體，沒有建置步驟。`index.html` 內含計算核心（`WireCalc`）、回報模組（`Report`）與畫面 |
 | `wire-calc/sw.js` | 離線快取 |
 | `tests/` | 測試，不需安裝套件 |
+| `tests/acceptance/` | 驗收測試、各版測試報告與截圖 |
 | `.github/ISSUE_TEMPLATE/` | 回報範本 |
 
 ## 修改與上線
 
 ```
-node tests/serve.js    # 本機預覽 http://localhost:8765
-node tests/run.js      # 計算、法規附表、回報內容的測試
+node tests/serve.js            # 本機預覽 http://localhost:8765
+node tests/run.js              # 計算、法規附表、回報內容的測試
+node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與 Edge
 ```
 
 畫面測試：啟動本機預覽後開 http://localhost:8765/__test ，約 30 秒。

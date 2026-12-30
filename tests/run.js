@@ -23,6 +23,7 @@ section('預設參數與官方附表相符', () => {
   for (const t in official.temp) eq(`周溫 ${t}`, [P.temp[t].c60, P.temp[t].c75, P.temp[t].c90], official.temp[t]);
   for (const k in P.count) eq(`條數 ${k}`, P.count[k], official.count[k]);
   for (const k in P.pipes) for (const p of P.pipes[k]) eq(`${k} ${p.mm} 的 40%`, Math.floor(p.area * .4 + 1e-6), official.pipe40[k][p.mm]);
+  for (const k in P.pipes) for (const p of P.pipes[k]) eq(`${k} ${p.mm} 的 60%`, p.a60, official.pipe60[k][p.mm]);
   for (const k in official.same) official.same[k].forEach(([, row], i) => eq(`同線徑 ${k} 第 ${i + 1} 列`, listed(P.same[k][i]), row));
   for (const kind of ['many', 'short']) for (const k in official[kind]) for (const mm in official[kind][k]) eq(`${kind} ${k} ${mm}`, listed(P[kind][k].map(r => r[P.pipes[k].findIndex(p => p.mm == mm)])), official[kind][k][mm]);
   eq('三相馬達', P.motor3.map(m => m.slice(1)), official.motor3); eq('單相馬達', P.motor1.map(m => m.slice(1)), official.motor1);
@@ -40,6 +41,9 @@ section('線徑配管：法規案例', () => {
   r = IN({ rest: 24, use: 'outlet' }); eq('插座分路不能用高一級', r.wire.name, '8 mm²');
   r = IN({ rest: 25, pipe: 'emt' }); eq('EMT 25 A 依表四○', r.wire.name, '8 mm²');
   eq('XLPE 穿 PVC 管用 60°C 表', IN({ ins: 'xlpe', term: 90 }).b.table, 'pvc60');
+  const short = (id, n, earth) => C.conduit(P, { pipe: 'pvc', ins: 'pvc', wire: C.wire(id), n, earth: earth && C.wire(earth), short: true }).size.mm;
+  eq('PVC 80 mm 短管照官方 60% 欄 2,808 mm²', [short('22mm2', 41), short('22mm2', 42), short('80mm2', 14), short('80mm2', 14, '80mm2')], [80, 100, 80, 100]);
+  eq('說明沒有計入壓降', [IN({}).notes.some(n => /沒有計入電壓降/.test(n.text)), /沒有計入壓降/.test(C.indoorText(P, IN({})))], [true, true]);
   eq('中性線無諧波不計、有諧波要計', [IN({ neutral: 'plain' }).m, IN({ neutral: 'harm' }).m], [3, 4]);
 });
 section('馬達壓降：法規案例', () => {
@@ -47,6 +51,16 @@ section('馬達壓降：法規案例', () => {
   let r = MO({}); eq('15 HP', [r.I, r.need, r.wire.name], [40, 50, '14 mm²']); eq('簡化公式', r.test.simple, 30.8 * 40 * 60 / 14000, 1e-9);
   r = MO({ power: 100, dist: 200, wire: '250mm2' }); eq('大線徑要看阻抗法', [r.test.simple / 220 < .03, r.test.okV, r.wire], [true, false, null]);
   eq('1 HP 至少 3.5 mm²', MO({ power: 1 }).wire.name, '3.5 mm²');
+  const FL = o => { const r = MO({ dist: 10, ...o }); return [r.src, +r.I.toFixed(2), r.wire?.name]; };
+  eq('200、208、115 V 用官方欄位', [FL({ volt: 200, power: 5 }), FL({ volt: 200, power: 20 }), FL({ phase: 1, volt: 208, power: 10 }), FL({ volt: 115, power: 2 })], [['table', 15.4, '2.6 mm'], ['table', 60.5, '38 mm²'], ['table', 55, '30 mm²'], ['table', 11.9, '3.5 mm²']]);
+  eq('表裡沒有的不冒充表列', [FL({ volt: 115, power: 3 })[0], FL({ power: 4, unit: 'kW' })[0], FL({ power: 160, unit: 'kW', volt: 380 })[0]], ['calc', 'calc', 'calc']);
+  eq('慣用對應 0.2 kW＝1/4 HP、0.4 kW＝1/2 HP', [FL({ phase: 1, power: .2, unit: 'kW' })[1], FL({ power: .4, unit: 'kW' })[1]], [3, 2]);
+  r = MO({ power: 90, unit: 'kW' }); eq('比表列小一點的採用大一級並說明', [r.fla, r.notes.some(n => n.tag === '保守' && /大一級 125 HP 的 297 A/.test(n.text)), /214/.test(C.motorText(P, r).match(/依據：.*/)[0])], [297, true, true]);
+  // 舊寫法在 V8 14.6 連續計算幾百次後，表外電壓會把馬力數當成電流（tests/acceptance/engine.js）
+  for (let i = 0; i < 50; i++) MO({ volt: [220, 380, 440][i % 3], power: [1, 5, 15, 50][i % 4] }); for (let i = 0; i < 1000; i++) MO({ phase: 1, volt: [110, 120, 220, 240][i % 4], power: [.5, 1, 3, 10, .25][i % 5] });
+  eq('連續計算上千次後結果不變', FL({ volt: 400, power: 50 }), ['calc', 71.98, '50 mm²']);
+  r = MO({ up: null }); eq('上游壓降不知道時要說明', [/檢核 14 mm²：.*本段合格/.test(C.motorText(P, r)), /要在 2\.49% 以內，合計才不超過 5%/.test(C.motorText(P, r)), r.notes.some(n => /還沒確認/.test(n.text))], [true, true, true]);
+  eq('上游填 0 就照 0 計算', /上游/.test(C.motorText(P, MO({}))), false);
 });
 
 const LK = o => C.lookup(P, { wire: '5.5mm2', ins: 'pvc', pipe: 'pvc', term: 75, temp: '35', m: 3, ...o });
@@ -72,6 +86,14 @@ section('線徑查電流：自訂參數不冒充法規', () => {
   eq('改過的數值標成自訂', [q.rows[0][2].tag, q.rows[1][2].tag, q.rows[2][2].tag, q.uses[0].why.tag], ['自訂', '法規', '自訂', '自訂']); eq('沒改過的仍是法規', LK({}).rows.map(x => x[2].tag), ['法規', '法規', '法規']);
   const t = C.lookupTable(Q, { pipe: 'pvc', term: 75, temp: '35', m: 3 }), own = t.rows.filter(r => C.isOwn(r.pvc)).map(r => r.wire.id);
   eq('整張表只標改過的那一格', own, ['5.5mm2']); eq('複製文字也標示', C.lookupTableText(Q, t).match(/（自訂）/g).length, 2);
+});
+section('線徑配管與馬達：自訂參數不冒充法規', () => {
+  const Q = C.clone(P), has = (r, re) => r.notes.find(n => re.test(n.text))?.tag; Q.amp.pvc60['5.5mm2'][0] = 27; Q.motor3[9][1] = 41; Q.rule.vdLimit = 4; Q.wires['5.5mm2'].nfbMax = 40;
+  let r = C.indoor(Q, { ...base, rest: 26, earth: 'none' }); eq('線徑配管', [r.wire.name, has(r, /^安全電流/), has(r, /^NFB 上限/), has(r, /^設計電流/), /使用者修改過/.test(C.indoorText(Q, r))], ['5.5 mm²', '自訂', '自訂', '法規', true]);
+  const m = { phase: 3, volt: 220, power: 15, unit: 'HP', pf: .85, eff: .88, src: 'table', amps: 0, dist: 60, up: 0, pipe: 'pvc', ins: 'pvc', term: 75, temp: '35', wire: '14mm2' };
+  r = C.motor(Q, m); eq('馬達', [has(r, /滿載電流的/), has(r, /本段不超過/), has(r, /^小型電動機/), r.ampOwn], ['自訂', '自訂', '保守', false]);
+  Q.amp.pvc60['14mm2'][0] = 55; eq('選線用到改過的安全電流', C.motor(Q, m).ampOwn, true); Q.pipes.pvc[2].area = 700; eq('選管', has(C.indoor(Q, { ...base, cont: 40, rest: 0, earth: 'table' }), /^選管/), '自訂');
+  for (const x of [{ rest: 26 }, { cont: 40 }, { rest: 84, use: 'outlet' }, { rest: 24, use: 'feeder', short: true }]) eq('沒改過就沒有自訂', [...IN(x).notes, ...C.motor(P, m).notes].some(n => n.tag === '自訂'), false);
 });
 section('雙向一致：查電流的容許值，反推回去必須合格；多一點就不合格', () => {
   const lvOk = (r, w) => r.wire && r.wire.i <= w.i;
@@ -102,6 +124,9 @@ section('參數備份、匯入與舊版轉換', () => {
   const a = C.adopt(JSON.parse(JSON.stringify(P))); eq('原樣匯入', [a.errors.length, a.missing.length, C.diff(P, a.value).length], [0, 0, 0]); eq('預設值合理性', C.sanity(P), []);
   const old = C.clone(P); old.schema = 1; old.wires['2.6mm'].nfbMax = 30; delete old.wires['2.6mm'].nfbEst; old.count = { 2: 1, 4: .8, '10-20': .5 }; old.amp.pvc60['5.5mm2'][0] = 27; delete old.amp.metal75; delete old.many;
   const u = C.adopt(old); eq('第 1 版設定檔', [u.errors, u.value.schema, u.value.amp.pvc60['5.5mm2'][0], u.value.wires['2.6mm'].nfbMax, u.value.wires['2.6mm'].nfbEst, u.value.count['41+']], [[], 2, 27, null, 30, .35]);
+  // 3.0 匯出的檔案沒有馬達的 115／200／208 V 欄與 60% 欄
+  const v30 = C.clone(P); v30.rev = 2; v30.motor3 = v30.motor3.map(m => m.slice(0, 4)); v30.motor1 = v30.motor1.map(m => m.slice(0, 3)); for (const k in v30.pipes) v30.pipes[k].forEach(p => delete p.a60); v30.pipes.pvc[7].area = 5000; v30.motor3[9][1] = 41;
+  const w = C.adopt(v30); eq('3.0 設定檔', [w.errors, w.value.motor3[9], w.value.motor1[9], w.value.pipes.pvc[7], w.value.pipes.pvc[6].a60, C.diff(P, w.value).length], [[], [15, 41, 23.2, 20, null, 44, 42.3], [5, 56, 29, 32.2, 30.8], { mm: 80, inch: '3"', area: 5000, a60: 3000 }, 2115, 3]);
   const bad = C.clone(P); bad.amp.pvc60['8mm2'][0] = 'x'; bad.temp['40'].c60 = -1; eq('擋下壞資料', C.adopt(bad).errors.length, 2);
 });
 
@@ -142,6 +167,7 @@ section('網站檔案', () => {
   const files = fs.readdirSync(root, { recursive: true }).map(String).filter(f => !/^(\.git|node_modules|\.claude)([\\/]|$)/.test(f) && /\.(html|js|json|ya?ml|md|webmanifest)$/.test(f));
   for (const f of files) if (!f.endsWith('run.js')) eq(`沒有金鑰 ${f}`, /gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|@gmail\.com/.test(read(f)), false);
   eq('找不到頁面時有自己的說明頁', /<a href="\/">/.test(read('wire-calc/404.html')), true); eq('網頁不被中途改寫', /^ {2}Cache-Control: .*no-transform$/m.test(read('wire-calc/_headers')), true);
+  eq('停用 JavaScript 時有說明', /<noscript><p[^>]*>[^<]*JavaScript/.test(html), true);
   eq('不從外部網站載入程式或樣式', /<(?:script|link)[^>]+(?:src|href)="https?:/.test(html), false);
 });
 

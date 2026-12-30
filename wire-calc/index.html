@@ -214,7 +214,13 @@ textarea.tall-text{min-height:300px;font-size:16px}
 .tick small{display:block;color:var(--ink2);font-size:15px;line-height:1.5}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-radius:10px;padding:12px 14px;font:15px/1.6 inherit;font-family:inherit}
 [aria-disabled=true]{opacity:.5}
+td .own{display:block;font-size:13px;line-height:1.2;color:var(--bad)}
+.plate .todo{color:#6b4300;font-weight:700}
+.box input::placeholder{color:var(--ink2);font-size:18px;opacity:1}
+#rp-title{overflow-wrap:anywhere}
+.nojs{max-width:1120px;margin:32px auto;padding-inline:16px;font-size:18px}
 </style>
+<noscript><style>nav,main,footer .btn,footer p:last-child{display:none}</style></noscript>
 </head>
 <body>
 <header>
@@ -225,6 +231,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-ra
   <a href="#wire">線徑配管</a><a href="#lookup">查電流</a><a href="#motor">馬達壓降</a><a href="#table">速查表</a><a href="#params">法規參數</a>
 </div></nav>
 
+<noscript><p class="nojs">這個網站要開啟 JavaScript 才能計算。請到瀏覽器設定裡開啟，或換一個瀏覽器再試。</p></noscript>
 <main>
 <section id="s-wire">
   <h2>室內配線、安全電流與配管</h2>
@@ -257,7 +264,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-ra
       <div class="sub" data-when="neutral!=none"><div class="fld"><label class="lab" for="f1-nn">中性線條數</label><select id="f1-nn" name="nn"></select></div></div>
       <p class="hint">中性線一般不算載流導線；單相三線、三相四線有諧波時才要算（規則第 25 條）。兩種都會占管內空間。</p></fieldset>
     <fieldset class="seg"><legend>接地線（E 線）</legend><div class="opts"><label><input type="radio" name="earth" value="same" checked><span>1 條<small>與相線同級</small></span></label><label><input type="radio" name="earth" value="table"><span>1 條<small>依規則表</small></span></label><label><input type="radio" name="earth" value="none"><span>無地線</span></label></div></fieldset>
-    <div class="fld"><label class="lab" for="f1-temp">環境周溫</label><select id="f1-temp" name="temp"></select></div>
+    <div class="fld"><label class="lab" for="f1-temp">環境周溫</label><select id="f1-temp" name="temp"></select><p class="hint">選不低於現場的溫度，例如 37°C 選 40°C。超過 50°C 這裡不適用，PVC 管原則上也不能用（規則第 341 條）。</p></div>
     <fieldset class="seg"><legend>管路條件</legend><div class="opts"><label><input type="radio" name="run" value="long" checked><span>一般</span></label><label><input type="radio" name="run" value="short"><span>短管<small>6 m 以下、好抽換</small></span></label></div><p class="hint">短管要同時符合 6 m 以下、沒有明顯彎曲、導線容易更換（規則第 328、343 條）。</p></fieldset>
   </form>
   <div class="out" id="r1"></div>
@@ -274,7 +281,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-ra
     <fieldset class="seg"><legend>配管材質</legend><div class="opts"><label><input type="radio" name="pipe" value="pvc" checked><span>PVC 塑膠管<small>E 管／厚管</small></span></label><label><input type="radio" name="pipe" value="emt"><span>EMT<small>薄鋼管</small></span></label><label><input type="radio" name="pipe" value="rsg"><span>RSG<small>厚鋼管</small></span></label></div></fieldset>
     <fieldset class="seg" data-when="pipe!=pvc&amp;ins=xlpe|view=all"><legend>開關、設備端子溫度</legend><div class="opts"><label><input type="radio" name="term" value="60"><span>60°C</span></label><label><input type="radio" name="term" value="75" checked><span>75°C</span></label><label><input type="radio" name="term" value="90"><span>90°C</span></label></div><p class="hint">只影響 XLPE 線。看開關側面的標示，沒標示就選 60°C（規則第 23 條）。</p></fieldset>
     <div class="fld"><label class="lab" for="f4-m">同一導線管內載流導線數</label><select id="f4-m" name="m"></select><p class="hint">不含接地線。中性線只有在單相三線、三相四線有諧波時才要算進來（規則第 25 條）。</p></div>
-    <div class="fld"><label class="lab" for="f4-temp">環境周溫</label><select id="f4-temp" name="temp"></select></div>
+    <div class="fld"><label class="lab" for="f4-temp">環境周溫</label><select id="f4-temp" name="temp"></select><p class="hint">選不低於現場的溫度，例如 37°C 選 40°C。超過 50°C 這裡不適用，PVC 管原則上也不能用（規則第 341 條）。</p></div>
   </form>
   <div class="out" id="r4"></div>
   </div>
@@ -296,11 +303,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--well);border-ra
       <div class="sub" data-when="src=man"><div class="fld"><label class="lab" for="f2-amps">銘牌額定電流</label><div class="box"><input id="f2-amps" name="amps" inputmode="decimal" value="40"><b>A</b></div></div></div>
       <p class="hint" id="f2-src"></p></fieldset>
     <div class="fld"><label class="lab" for="f2-dist">單趟拉線距離</label><div class="box"><input id="f2-dist" name="dist" inputmode="decimal" value="60"><b>m</b></div></div>
-    <div class="fld"><label class="lab" for="f2-up">上游幹線已有的壓降</label><div class="box"><input id="f2-up" name="up" inputmode="decimal" value="0"><b>%</b></div><p class="hint">規則第 7 條：本段不超過 3%，加上游合計不超過 5%。不知道就填 0。</p></div>
+    <div class="fld"><label class="lab" for="f2-up">上游幹線已有的壓降</label><div class="box"><input id="f2-up" name="up" inputmode="decimal" placeholder="不知道就留白"><b>%</b></div><p class="hint">規則第 7 條：本段不超過 3%，加上游合計不超過 5%。直接從變壓器或總開關接出、沒有上游幹線才填 0。</p></div>
     <fieldset class="seg"><legend>配管材質</legend><div class="opts"><label><input type="radio" name="pipe" value="pvc" checked><span>PVC 管</span></label><label><input type="radio" name="pipe" value="emt"><span>EMT 管</span></label><label><input type="radio" name="pipe" value="rsg"><span>RSG 管</span></label></div></fieldset>
     <fieldset class="seg"><legend>絕緣材質</legend><div class="opts"><label><input type="radio" name="ins" value="pvc" checked><span>PVC<small>60°C</small></span></label><label><input type="radio" name="ins" value="xlpe"><span>XLPE<small>90°C</small></span></label></div></fieldset>
     <fieldset class="seg" data-when="ins=xlpe&amp;pipe!=pvc"><legend>開關、設備端子溫度</legend><div class="opts"><label><input type="radio" name="term" value="60"><span>60°C</span></label><label><input type="radio" name="term" value="75" checked><span>75°C</span></label><label><input type="radio" name="term" value="90"><span>90°C</span></label></div><p class="hint">看開關側面的標示，沒標示就選 60°C（規則第 23 條）。</p></fieldset>
-    <div class="fld"><label class="lab" for="f2-temp">環境周溫</label><select id="f2-temp" name="temp"></select></div>
+    <div class="fld"><label class="lab" for="f2-temp">環境周溫</label><select id="f2-temp" name="temp"></select><p class="hint">選不低於現場的溫度，例如 37°C 選 40°C。超過 50°C 這裡不適用，PVC 管原則上也不能用（規則第 341 條）。</p></div>
     <div class="fld"><label class="lab" for="f2-wire">要檢核的線徑</label><select id="f2-wire" name="wire"></select></div>
   </form>
   <div class="out" id="r2"></div>
@@ -423,11 +430,12 @@ const TEMPS=['30','35','40','45','50'];
 const column=m=>m<4?0:m<5?1:m<7?2:m<10?3:0;
 const band=m=>m<10?null:m<21?'10-20':m<31?'21-30':m<41?'31-40':'41+';
 
-// 管內截面積＝規則附表「截面積之 40 %」欄 ÷ 0.4
+// 每格是管徑 mm、英吋、規則附表「截面積之 40 %」欄、「截面積之 60 %」欄。管內截面積＝40% 欄 ÷ 0.4；
+// 60% 欄照官方數字，有幾格和 40% 欄的 1.5 倍不同（例如 PVC 80 mm 是 2,808，不是 2,838）
 const PIPE={
-pvc:[[16,'1/2"',101],[20,'3/4"',152],[28,'1"',246],[35,'1-1/4"',384],[41,'1-1/2"',502],[52,'2"',816],[65,'2-1/2"',1410],[80,'3"',1892],[100,'4"',3141],[125,'5"',4908],[150,'6"',6881]],
-emt:[[19,'1/2"',79],[25,'3/4"',154],[31,'1"',256],[39,'1-1/4"',382],[51,'1-1/2"',711],[63,'2"',1116],[75,'2-1/2"',1636]],
-rsg:[[16,'1/2"',84],[22,'3/4"',150],[28,'1"',251],[36,'1-1/4"',427],[42,'1-1/2"',574],[54,'2"',919],[70,'2-1/2"',1520],[82,'3"',2126],[92,'3-1/2"',2756],[104,'4"',3554]]};
+pvc:[[16,'1/2"',101,152],[20,'3/4"',152,228],[28,'1"',246,369],[35,'1-1/4"',384,577],[41,'1-1/2"',502,753],[52,'2"',816,1225],[65,'2-1/2"',1410,2115],[80,'3"',1892,2808],[100,'4"',3141,4712],[125,'5"',4908,7362],[150,'6"',6881,10321]],
+emt:[[19,'1/2"',79,118],[25,'3/4"',154,231],[31,'1"',256,385],[39,'1-1/4"',382,573],[51,'1-1/2"',711,1066],[63,'2"',1116,1667],[75,'2-1/2"',1636,2455]],
+rsg:[[16,'1/2"',84,126],[22,'3/4"',150,225],[28,'1"',251,376],[36,'1-1/4"',427,640],[42,'1-1/2"',574,862],[54,'2"',919,1373],[70,'2-1/2"',1520,2281],[82,'3"',2126,3190],[92,'3-1/2"',2756,4135],[104,'4"',3554,5331]]};
 const PIPES={
 pvc:{name:'PVC 管',art:343,same:'表三四三～一',many:'表三四三～二',short:'表三四三～三',area:'表三四三～四',from:1},
 emt:{name:'EMT 管',art:328,same:'表三二八～二',many:'表三二八～三',short:'表三二八～四',area:'表三二八～七',from:2},
@@ -448,24 +456,25 @@ const SHORT={pvc:[[10,15],[7,11],[5,7],[2,4]],emt:[[9,15],[6,11],[4,7],[2,4]],rs
 
 function defaults(){
   const by=(rows,fn)=>Object.fromEntries(WIRES.map((w,i)=>[w.id,fn(rows[i])]));
-  return {schema:2,rev:2,custom:false,label:'自訂版',updatedAt:'2026-12-30',
+  return {schema:2,rev:3,custom:false,label:'自訂版',updatedAt:'2026-12-30',
     amp:Object.fromEntries(Object.entries(AMP).map(([k,rows])=>[k,by(rows,clone)])),
     wires:by(ROWS,r=>({cu:r[4],pvcOd:r[5],pvcArea:r[6],xlpeOd:r[7],xlpeArea:round(circle(r[7])),nfbMax:r[8],nfbEst:r[9]})),
     count:{'10-20':.5,'21-30':.45,'31-40':.4,'41+':.35},
     temp:{'30':{c60:1.1,c75:1.06,c90:1.04},'35':{c60:1,c75:1,c90:1},'40':{c60:.89,c75:.94,c90:.95},'45':{c60:.77,c75:.87,c90:.9},'50':{c60:.63,c75:.79,c90:.85}},
-    pipes:Object.fromEntries(Object.entries(PIPE).map(([k,l])=>[k,l.map(([mm,inch,a40])=>({mm,inch,area:round(a40/.4)}))])),
+    pipes:Object.fromEntries(Object.entries(PIPE).map(([k,l])=>[k,l.map(([mm,inch,a40,a60])=>({mm,inch,area:round(a40/.4),a60}))])),
     fill:{one:53,two:31,more:40,mixed:40,short:60},
     same:clone(SAME),many:clone(MANY),short:clone(SHORT),
     earth:[[20,'1.6mm'],[30,'2.0mm'],[60,'5.5mm2'],[100,'8mm2'],[200,'14mm2'],[400,'22mm2'],[600,'38mm2'],[800,'50mm2']],
     branch:[[15,'2.0mm'],[20,'5.5mm2'],[30,'8mm2'],[40,'14mm2'],[50,'14mm2']],
     nfb:[15,20,30,40,50,60,75,100,125,150,175,200,225,250,300,350,400,500,600,700,800],
-    motor3:[[.5,2,1.2,1],[.75,2.7,1.6,1.4],[1,3.5,2,1.8],[1.5,4.7,2.7,2.4],[2,6.2,3.6,3.1],[3,8.6,5,4.3],[5,14,8.1,7],[7.5,21,12.2,10.5],[10,27,16.2,14],[15,40,23.2,20],[20,55,31.8,27.5],[25,66,38.2,33],[30,77,44.6,38.5],[40,105,60.8,52.5],[50,127,73.5,63.5],[60,151,87.4,75.5],[75,184,106.5,92],[100,238,137.8,119],[125,297,171.9,148.5],[150,353,204.4,176.5],[200,462,267.5,231]],
-    motor1:[[.167,4.4,2.3],[.25,5.8,3],[.333,7.2,3.8],[.5,9.8,5.1],[.75,13.8,7.2],[1,16,8],[1.5,20,10],[2,24,13],[3,34,18],[5,56,29],[7.5,80,42],[10,100,52]],
+    // 馬力，三相依序 220、380、440、115、200、208 V；單相依序 115、220、200、208 V
+    motor3:[[.5,2,1.2,1,3.8,2.2,2.1],[.75,2.7,1.6,1.4,5.2,3,2.9],[1,3.5,2,1.8,6.7,3.9,3.7],[1.5,4.7,2.7,2.4,9,5.2,5],[2,6.2,3.6,3.1,11.9,6.8,6.6],[3,8.6,5,4.3,_,9.5,9.1],[5,14,8.1,7,_,15.4,14.8],[7.5,21,12.2,10.5,_,23.1,22.2],[10,27,16.2,14,_,30.8,29.6],[15,40,23.2,20,_,44,42.3],[20,55,31.8,27.5,_,60.5,58.2],[25,66,38.2,33,_,72.6,69.8],[30,77,44.6,38.5,_,84.7,81.4],[40,105,60.8,52.5,_,115.5,111.1],[50,127,73.5,63.5,_,139.7,134.3],[60,151,87.4,75.5,_,166.1,159.7],[75,184,106.5,92,_,202.4,194.6],[100,238,137.8,119,_,261.8,251.7],[125,297,171.9,148.5,_,326.7,314.1],[150,353,204.4,176.5,_,388.3,373.4],[200,462,267.5,231,_,508.2,488.7]],
+    motor1:[[.167,4.4,2.3,2.5,2.4],[.25,5.8,3,3.3,3.2],[.333,7.2,3.8,4.1,4],[.5,9.8,5.1,5.6,5.4],[.75,13.8,7.2,7.9,7.6],[1,16,8,9.2,8.8],[1.5,20,10,11.5,11],[2,24,13,13.8,13.2],[3,34,18,19.6,18.7],[5,56,29,32.2,30.8],[7.5,80,42,46,44],[10,100,52,57.5,55]],
     rule:{minWire:'2.0mm',motorMinWire:'3.5mm2',contK:1.25,contLoad:80,nextMax:800,motorK:1.25,vdLimit:3,vdTotal:5,k1:35.6,k3:30.8,xPvc:.14,xSteel:.18,hpKw:.746}};
 }
 
 /* ---- 參數檢查、比較、舊版轉換 ---- */
-const nullable=p=>/^amp\/\w+\/[^/]+\/[123]$/.test(p)||/^(same|many|short)\//.test(p)||/\/nfb(Max|Est)$/.test(p);
+const nullable=p=>/^amp\/\w+\/[^/]+\/[123]$/.test(p)||/^motor3\/\d+\/4$/.test(p)||/^(same|many|short)\//.test(p)||/\/nfb(Max|Est)$/.test(p);
 const isWire=p=>/^(earth|branch)\/\d+\/1$/.test(p)||/^rule\/\w*[wW]ire$/.test(p);
 function limits(p){
   if(/^(count|temp)\//.test(p))return [0,2];
@@ -476,16 +485,19 @@ function limits(p){
 }
 const okNumber=(p,v)=>{const [lo,hi]=limits(p);return typeof v==='number'&&Number.isFinite(v)&&v>lo&&v<=hi};
 // 第 1 版設定檔：1.6、2.6 mm 的 NFB 上限改列工程推估；4～9 條改為直接查表，折減係數只留 10 條以上
-function upgrade(p){
-  if(!p||typeof p!=='object'||p.schema!==1)return p;
+// 3.0 以前沒有 60% 欄：管內面積改過的照 60% 換算，沒改過的由 adopt 補官方數字
+function upgrade(p,base){
+  if(!p||typeof p!=='object')return p;
   const q=clone(p);
+  for(const k in base.pipes)base.pipes[k].forEach((t,i)=>{const c=q.pipes?.[k]?.[i];if(c&&c.a60===undefined&&okNumber('',c.area)&&c.area!==t.area)c.a60=Math.round(c.area*.6)});
+  if(p.schema!==1)return q;
   for(const id of ['1.6mm','2.6mm']){const w=q.wires?.[id];if(w&&typeof w==='object'){w.nfbEst=w.nfbMax??null;w.nfbMax=null}}
   if(q.count&&typeof q.count==='object')q.count={'10-20':q.count['10-20']};
   return q;
 }
 // 以預設值的形狀為準收下外來資料：缺的補預設（列入 missing），型別或範圍不對的列入 errors
 function adopt(raw,base=defaults()){
-  const input=upgrade(raw),errors=[],missing=[];
+  const input=upgrade(raw,base),errors=[],missing=[];
   const walk=(t,c,p)=>{
     if(c===undefined){missing.push(p);return clone(t)}
     if(p==='nfb'){const l=Array.isArray(c)?[...new Set(c)].sort((a,b)=>a-b):[];if(!l.length||!l.every(v=>okNumber(p,v)))errors.push(p);return l}
@@ -525,6 +537,13 @@ const lawLine=P=>`適用法規：用戶用電設備裝置規則（${P.label}）�
 
 /* ---- 安培容量與 NFB ---- */
 const law=text=>({tag:'法規',text}),safe=text=>({tag:'保守',text}),est=text=>({tag:'估算',text}),scope=text=>({tag:'範圍',text});
+// 參數被使用者改過時標成「自訂」，不冒充法規數值。paths 是這項說明用到的參數位置
+const STOCK=defaults(),at=(o,p)=>p.split('/').reduce((v,k)=>v?.[k],o);
+const sameValue=(a,b)=>a===b||typeof a==='object'&&JSON.stringify(a)===JSON.stringify(b);
+const changed=(P,...paths)=>paths.some(p=>p&&!sameValue(at(P,p),at(STOCK,p)));
+const own=(P,item,...paths)=>changed(P,...paths)?{...item,tag:'自訂',text:item.text+'；數值已由使用者修改'}:item;
+const ampPaths=(b,w,m,x)=>[`amp/${b.table}/${w.id}/${column(m)}`,m>9&&`count/${band(m)}`,`temp/${x.temp}/c${b.t}`],nfbPaths=(w,metal)=>['nfb',metal&&'branch','rule/minWire','rule/nextMax',`wires/${w.id}/nfbMax`,`wires/${w.id}/nfbEst`];
+const noDrop=P=>own(P,scope(`沒有計入電壓降。距離長的要另外檢查：本段不超過 ${P.rule.vdLimit}%，加上游合計不超過 ${P.rule.vdTotal}%（第 7、19 條）`),'rule/vdLimit','rule/vdTotal');
 // 溫度基準取導線絕緣、導線管、接線端子最低者（規則第 23 條第 4 款）；PVC 管指定用表二五～五（第 25 條第 3 款）
 function basis(P,x){
   const t=x.pipe==='pvc'||x.ins==='pvc'?60:Math.min(90,x.term),table=x.pipe==='pvc'?'pvc60':'metal'+t;
@@ -553,23 +572,26 @@ const pipeName=(k,s)=>`${PIPES[k].name} ${sizeName(s)}`;
 function conduit(P,{pipe,ins,wire:w,n,earth,short}){
   const key=ins==='xlpe'?'xlpeArea':'pvcArea',a=P.wires[w.id][key],e=earth?P.wires[earth.id][key]:0;
   const N=n+(earth?1:0),total=a*n+e,list=P.pipes[pipe],m=PIPES[pipe],common=N<2?P.fill.one:N===2?P.fill.two:P.fill.more;
-  const fill=(l,from=0)=>list.findIndex((p,i)=>i>=from&&total<=p.area*l/100+1e-6);
-  let i=-1,limit=common,method,byTable=false;
+  const fill=(l,from=0)=>list.findIndex((p,i)=>i>=from&&total<=p.area*l/100+1e-6),fill60=(l,from=0)=>list.findIndex((p,i)=>i>=from&&total<=p.a60*l/60+1e-6);
+  const usual=`fill/${N<2?'one':N===2?'two':'more'}`;
+  let i=-1,limit=common,method,byTable=false,from=usual; // from：決定管徑的表或占積率在參數裡的位置
   if(ins==='xlpe'){i=fill(common);method=`單芯電纜，依占積率（規則第 ${m.art} 條第 4 款、表三二八～八）`}
-  else if(earth&&earth.lv!==w.lv){limit=P.fill.mixed;i=fill(limit);method=`線徑不同，占積率 ${limit}%（規則第 ${m.art} 條第 3 款）`}
+  else if(earth&&earth.lv!==w.lv){from='fill/mixed';limit=P.fill.mixed;i=fill(limit);method=`線徑不同，占積率 ${limit}%（規則第 ${m.art} 條第 3 款）`}
   else if(short){
     const t=P.short[pipe][w.lv];limit=P.fill.short;
     i=t?t.findIndex(v=>v!=null&&v>=N):-1;method=`6 m 以下短管（規則第 ${m.art} 條第 2 款、${m.short}）`;
-    byTable=i>=0;
-    if(i<0){i=fill(limit,t?t.length:0);method=`6 m 以下短管，占積率 ${limit}%（規則第 ${m.art} 條第 2 款）`}
+    byTable=i>=0;from=byTable?`short/${pipe}/${w.lv}`:'fill/short';
+    if(i<0){i=fill60(limit,t?t.length:0);method=`6 m 以下短管，占積率 ${limit}%（規則第 ${m.art} 條第 2 款）`}
   }else if(N<=9&&N>=m.from){
-    byTable=true;const mm=P.same[pipe][w.lv][N-m.from];i=mm==null?-1:list.findIndex(p=>p.mm>=mm);method=`同線徑選定表（規則第 ${m.art} 條第 1 款、${m.same}）`;
+    byTable=true;from=`same/${pipe}/${w.lv}/${N-m.from}`;const mm=P.same[pipe][w.lv][N-m.from];i=mm==null?-1:list.findIndex(p=>p.mm>=mm);method=`同線徑選定表（規則第 ${m.art} 條第 1 款、${m.same}）`;
   }else if(N>9&&P.many[pipe][w.lv]){
-    byTable=true;i=P.many[pipe][w.lv].findIndex(v=>v!=null&&v>=N);method=`同線徑超過 9 條（規則第 ${m.art} 條第 1 款、${m.many}）`;
+    byTable=true;from=`many/${pipe}/${w.lv}`;i=P.many[pipe][w.lv].findIndex(v=>v!=null&&v>=N);method=`同線徑超過 9 條（規則第 ${m.art} 條第 1 款、${m.many}）`;
   }else{i=fill(common);method=`選定表未列此線徑與條數，依占積率（規則第 ${m.art} 條第 4 款、表三二八～八）`}
   // 表三四三～一註 2：PVC 管超過 100 mm 時依表三二八～八計算
-  if(i<0&&pipe==='pvc'){i=fill(common,list.findIndex(p=>p.mm>=100));limit=common;byTable=false;method='管徑 100 mm 以上，依占積率（規則表三四三～一註 2、表三二八～八）'}
-  return {pipe,wire:w,earth,n,N,a,e,total,limit,byTable,method,i,size:i<0?null:list[i],pct:i<0?null:total/list[i].area*100,largest:list[list.length-1]};
+  if(i<0&&pipe==='pvc'){from=usual;i=fill(common,list.findIndex(p=>p.mm>=100));limit=common;byTable=false;method='管徑 100 mm 以上，依占積率（規則表三四三～一註 2、表三二八～八）'}
+  const area=[`wires/${w.id}/${key}`,earth&&`wires/${earth.id}/${key}`,...(i<0?[`pipes/${pipe}`]:list.slice(0,i+1).map((_,j)=>`pipes/${pipe}/${j}`))];
+  const paths=byTable?[from]:[...area,from];
+  return {pipe,wire:w,earth,n,N,a,e,total,limit,byTable,method,paths,i,size:i<0?null:list[i],pct:i<0?null:total/list[i].area*100,largest:list[list.length-1]};
 }
 const earthLimit=(P,R)=>wire((P.earth.find(e=>R!=null&&R<=e[0])||P.earth[P.earth.length-1])[1]);
 
@@ -595,42 +617,48 @@ function indoor(P,x){
   const w=r.wire,a=r.a=amp(w),earthOf=w=>x.earth==='none'?null:x.earth==='same'?w:earthLimit(P,R);
   const pipeOf=w=>conduit(P,{pipe:x.pipe,ins:x.ins,wire:w,n:x.n+nn,earth:earthOf(w),short:x.short});
   r.twin=WIRES.find(v=>v.lv===w.lv&&v.i>w.i&&!why(v))||null;
-  r.prev=w.i?{wire:WIRES[w.i-1],why:why(WIRES[w.i-1])}:null;
+  const pv=w.i?WIRES[w.i-1]:null,pw=pv&&why(pv);
+  r.prev=pv?{wire:pv,why:pw&&own(P,pw,...ampPaths(b,pv,m,x),...nfbPaths(pv,b.metalPvc))}:null;
   r.next=WIRES.filter(v=>v.lv===w.lv+1&&!why(v)).pop()||null;
   r.pipe=pipeOf(w);if(r.next)r.nextPipe=pipeOf(r.next);
   r.top=topBreaker(P,w,a.cap,x.use,b.metalPvc);
   const after=P.nfb.find(s=>s>r.top),f=x.use==='feeder';
   r.notes=[
-    law(`設計電流＝${[cont&&`連續 ${amps(cont)} × ${P.rule.contK}`,rest&&`非連續 ${amps(rest)}`].filter(Boolean).join('＋')}（第 ${f?50:39} 條）`),
-    law(`安全電流：${b.ref}「${COLS[col]}」欄 ${a.listed} A${a.fc<1?` × ${m} 條折減 ${a.fc}（表二五～六）`:''} × 周溫 ${coef(b.ft)}（第 25 條）`),
+    own(P,law(`設計電流＝${[cont&&`連續 ${amps(cont)} × ${P.rule.contK}`,rest&&`非連續 ${amps(rest)}`].filter(Boolean).join('＋')}（第 ${f?50:39} 條）`),cont>0&&'rule/contK'),
+    own(P,law(`安全電流：${b.ref}「${COLS[col]}」欄 ${a.listed} A${a.fc<1?` × ${m} 條折減 ${a.fc}（表二五～六）`:''} × 周溫 ${coef(b.ft)}（第 25 條）`),...ampPaths(b,w,m,x)),
     cont>0&&a.k<1&&safe('連續負載的 1.25 倍和條數、周溫修正同時計入'),
     x.neutral==='plain'&&law(`中性線 ${nn} 條不計入載流條數，但計入管內面積（第 25 條、表三二八～八）`),
     x.neutral==='harm'&&law(`中性線 ${nn} 條有諧波，計入載流條數，共 ${m} 條（第 25 條）`),
     x.ins==='xlpe'&&(x.pipe==='pvc'?law('PVC 管只能用 60°C 的表二五～五，XLPE 線也一樣（第 25 條第 3 款、第 341 條）'):law(`溫度基準 ${b.t}°C：取導線、導線管、端子最低者（第 23 條第 4 款）`)),
-    f?law('NFB 下限：不小於設計電流（第 50 條）'):law(`NFB 下限：負載不超過額定，連續負載不超過額定 ${P.rule.contLoad}%（第 38 條）`),
-    after!=null&&{tag:blocks(P,w,a.cap,after,x.use,b.metalPvc).tag,text:`NFB 上限 ${r.top} A：${blocks(P,w,a.cap,after,x.use,b.metalPvc).text}`},
-    R>a.cap+EPS&&law(`${R} A 是安全電流 ${amps(a.cap)} 的高一級：800 A 以下、非供電給兩個以上插座時可用（第 79 條第 1 項）`),
-    law('選管：'+r.pipe.method),
-    x.earth==='table'&&law(`接地線依 NFB ${R} A 查表九三～二；配更大的 NFB 時要重查`),
-    x.earth==='same'&&safe(`接地線與相線同級；NFB ${R} A 時規則下限是 ${earthLimit(P,R).name}（表九三～二）`),
-    x.ins==='xlpe'&&est('XLPE 線外徑取自大亞型錄，其他廠牌請到「法規參數」改成實際外徑'),
+    f?own(P,law('NFB 下限：不小於設計電流（第 50 條）'),'nfb','rule/contK'):own(P,law(`NFB 下限：負載不超過額定，連續負載不超過額定 ${P.rule.contLoad}%（第 38 條）`),'nfb','rule/contLoad'),
+    after!=null&&own(P,{tag:blocks(P,w,a.cap,after,x.use,b.metalPvc).tag,text:`NFB 上限 ${r.top} A：${blocks(P,w,a.cap,after,x.use,b.metalPvc).text}`},...nfbPaths(w,b.metalPvc)),
+    R>a.cap+EPS&&own(P,law(`${R} A 是安全電流 ${amps(a.cap)} 的高一級：${P.rule.nextMax} A 以下、非供電給兩個以上插座時可用（第 79 條第 1 項）`),'nfb','rule/nextMax'),
+    own(P,law('選管：'+r.pipe.method),...r.pipe.paths),
+    x.earth==='table'&&own(P,law(`接地線依 NFB ${R} A 查表九三～二；配更大的 NFB 時要重查`),'earth'),
+    x.earth==='same'&&own(P,safe(`接地線與相線同級；NFB ${R} A 時規則下限是 ${earthLimit(P,R).name}（表九三～二）`),'earth'),
+    x.ins==='xlpe'&&(changed(P,`wires/${w.id}/xlpeArea`)?{tag:'自訂',text:'XLPE 線外徑用使用者填的數值'}:est('XLPE 線外徑取自大亞型錄，其他廠牌請到「法規參數」改成實際外徑')),
     x.use==='outlet'&&scope('插座負載要先依第 37 條估算，每一出線口至少 180 VA'),
     f&&scope('幹線負載要先依第 36、37、51 條加總並乘上需量因數，再輸入這裡'),
+    noDrop(P),
   ].filter(Boolean);
   return r;
 }
 
 /* ---- 頁籤 2：馬達與電壓降 ---- */
-function fullLoad(P,phase,volt,hp){ // 規則表二五八～二、三；表列馬力 8% 以內視為同級（0.4 kW＝1/2 HP），其他回傳 null
-  const v=(a,b)=>volt>=a&&volt<=b;
-  const c=phase===3?(v(220,240)?1:v(380,380)?2:v(440,480)?3:0):(v(110,120)?1:v(220,240)?2:0);
-  const m=c&&(phase===3?P.motor3:P.motor1).find(m=>Math.abs(hp-m[0])<=m[0]*.08);
-  return m?m[c]:null;
+// 規則表二五八～二、三。表列馬力 2% 以內視為同級，再小的採用大一級（up）；表裡沒有就回傳 null
+function fullLoad(P,phase,volt,hp){
+  const v=(a,b)=>volt>=a&&volt<=b,key=phase===3?'motor3':'motor1';
+  const c=phase===3?(v(220,240)?1:v(380,380)?2:v(440,480)?3:v(110,120)?4:v(200,200)?5:v(208,208)?6:0):(v(110,120)?1:v(220,240)?2:v(200,200)?3:v(208,208)?4:0);
+  if(c===0)return null; // 要單獨成一行：併成「c&&…」時，V8 14.6 最佳化後會把馬力數當成電流
+  const i=P[key].findIndex(m=>hp>=m[0]*.92&&hp<=m[0]*1.02),amps=i<0?null:P[key][i][c];
+  return amps==null?null:{amps,path:`${key}/${i}/${c}`,hp:P[key][i][0],up:hp<P[key][i][0]*.98};
 }
-// x：src table|calc|man 額定電流來源；up 上游幹線已有壓降 %
+const hpName=v=>({.167:'1/6',.25:'1/4',.333:'1/3',.5:'1/2',.75:'3/4'}[v]||String(v));
+const KW_HP={.2:.25,.4:.5}; // 慣用對應，換算後比表列馬力大 7%，其他規格都在 2% 以內
+// x：src table|calc|man 額定電流來源；up 上游幹線已有壓降 %，null 代表不知道
 function motor(P,x){
   const three=x.phase===3,kw=x.unit==='HP'?x.power*P.rule.hpKw:x.power,n=three?3:2;
-  const calc=kw*1000/((three?Math.sqrt(3):1)*x.volt*x.pf*x.eff),fla=fullLoad(P,x.phase,x.volt,kw/P.rule.hpKw);
+  const calc=kw*1000/((three?Math.sqrt(3):1)*x.volt*x.pf*x.eff),listed=fullLoad(P,x.phase,x.volt,x.unit==='HP'?x.power:KW_HP[x.power]??kw/P.rule.hpKw),fla=listed?listed.amps:null;
   const src=x.src==='table'&&fla==null?'calc':x.src,I=src==='man'?x.amps:src==='table'?fla:calc;
   const base=Math.max(I,fla??0),need=base*P.rule.motorK; // 規則以表列值為準；實際電流更大時取大者
   const b=basis(P,x),amp=w=>ampacity(P,b,w,n),small=wire(P.rule.motorMinWire);
@@ -639,35 +667,37 @@ function motor(P,x){
   const drop=w=>{
     const cu=P.wires[w.id].cu,simple=(three?P.rule.k3:P.rule.k1)*I*x.dist/(1000*cu);
     const z=(three?Math.sqrt(3):2)*I*x.dist/1000*(P.rule.k1/2/cu*heat*x.pf+X*sin),v=Math.max(simple,z);
-    return {simple,z,v,pct:v/x.volt*100,total:v/x.volt*100+x.up,byZ:z>simple};
+    return {simple,z,v,pct:v/x.volt*100,total:v/x.volt*100+(x.up??0),byZ:z>simple};
   };
   const okA=w=>{const {cap}=amp(w);return cap!=null&&cap>=need-EPS};
   const okV=w=>{const d=drop(w);return d.pct<=P.rule.vdLimit+EPS&&d.total<=P.rule.vdTotal+EPS};
   const list=WIRES.filter(w=>w.i>=small.i),pick=wire(x.wire);
-  const r={x,calc,fla,src,I,base,need,b,n,amp,drop,small,list,limit:P.rule.vdLimit,limitAll:P.rule.vdTotal,K:P.rule.motorK,X,top:LAST,
+  const r={x,calc,listed,fla,src,I,base,need,b,n,amp,drop,small,list,limit:P.rule.vdLimit,limitAll:P.rule.vdTotal,K:P.rule.motorK,X,top:LAST,
     test:{wire:pick,cap:amp(pick).cap,...drop(pick),okA:okA(pick),okV:okV(pick),okMin:pick.i>=small.i},
     byAmp:list.find(okA)||null,byDrop:list.find(okV)||null,wire:list.find(w=>okA(w)&&okV(w))||null};
   const page=three?'表二五八～三':'表二五八～二';
+  // 畫面上列出的線徑被改過，或改過之後會讓其他線徑變成合格、不合格，都算用到自訂值
+  const stock=basis(STOCK,x),stockOk=w=>{const {cap}=ampacity(STOCK,stock,w,n);return cap!=null&&cap>=need-EPS};
+  r.ampOwn=changed(P,...[pick,r.wire,r.byAmp].filter(Boolean).flatMap(w=>ampPaths(b,w,n,x)))||list.some(w=>okA(w)!==stockOk(w));r.flaOwn=!!listed&&changed(P,listed.path);
   r.notes=[
-    fla?law(`導線安全電流不小於滿載電流的 ${P.rule.motorK} 倍，滿載電流以${page}的 ${fla} A 為準（第 214 條）`):est(`${page}沒有這個馬力或電壓，滿載電流改用公式估算；規則仍要求 ${P.rule.motorK} 倍（第 214 條）`),
+    listed?own(P,law(`導線安全電流不小於滿載電流的 ${P.rule.motorK} 倍${listed.up?'':`，滿載電流以${page}的 ${fla} A 為準`}（第 214 條）`),listed.path,'rule/motorK'):own(P,est(`${page}沒有這個馬力或電壓，滿載電流改用公式估算；規則仍要求 ${P.rule.motorK} 倍（第 214 條）`),'rule/motorK'),
+    listed?.up&&own(P,safe(`${page}沒有這個馬力，滿載電流採用大一級 ${hpName(listed.hp)} HP 的 ${fla} A`),listed.path),
+    r.ampOwn&&{tag:'自訂',text:`選線用到使用者修改過的安全電流或周溫係數（${b.ref}、表二五～七）`},
     fla&&I>fla+EPS&&safe(`採用的電流 ${amps(I)} 比表列 ${fla} A 大，取較大者`),
-    law(`電壓降：本段不超過 ${P.rule.vdLimit}%，加上游幹線不超過 ${P.rule.vdTotal}%（第 7 條）`),
-    est(`壓降取簡化公式與阻抗法的較大者；阻抗法用導體 ${b.t}°C、電抗 ${X} Ω/km、功因 ${x.pf}`),
+    own(P,law(`電壓降：本段不超過 ${P.rule.vdLimit}%，加上游幹線不超過 ${P.rule.vdTotal}%（第 7 條）`),'rule/vdLimit','rule/vdTotal'),
+    x.up==null&&scope(`上游壓降沒有填，合計 ${P.rule.vdTotal}% 還沒確認（第 7 條）`),
+    own(P,est(`壓降取簡化公式與阻抗法的較大者；阻抗法用導體 ${b.t}°C、電抗 ${X} Ω/km、功因 ${x.pf}`),three?'rule/k3':'rule/k1','rule/k1',x.pipe==='pvc'?'rule/xPvc':'rule/xSteel',`wires/${pick.id}/cu`,r.wire&&`wires/${r.wire.id}/cu`),
     x.ins==='xlpe'&&(x.pipe==='pvc'?law('PVC 管只能用 60°C 的表二五～五，XLPE 線也一樣（第 25 條第 3 款、第 341 條）'):law(`溫度基準 ${b.t}°C：取導線、導線管、端子最低者（第 23 條第 4 款）`)),
-    safe(`小型電動機分路一律以 ${small.name} 起算；裝在封閉箱體內可用更細線徑的例外沒有納入（第 214 條第 6 款）`),
+    own(P,safe(`小型電動機分路一律以 ${small.name} 起算；裝在封閉箱體內可用更細線徑的例外沒有納入（第 214 條第 6 款）`),'rule/motorMinWire'),
   ].filter(Boolean);
-  if(r.wire){r.pipe=conduit(P,{pipe:x.pipe,ins:x.ins,wire:r.wire,n,earth:r.wire});r.notes.push(law('選管：'+r.pipe.method),safe('接地線與相線同級'))}
+  if(r.wire){r.pipe=conduit(P,{pipe:x.pipe,ins:x.ins,wire:r.wire,n,earth:r.wire});r.notes.push(own(P,law('選管：'+r.pipe.method),...r.pipe.paths),safe('接地線與相線同級'))}
   r.notes.push(scope('適用連續責務的單具電動機、直接起動。Y-△ 起動、多段速、整流器供電、間歇責務另有規定（第 214 條）'));
   return r;
 }
 
 /* ---- 線徑查電流：indoor 的反向查詢 ---- */
 // 只查單條導線，數值全部來自 basis、ampacity、topBreaker、blocks，不另立公式。
-// 參數被使用者改過時標成「自訂」，不冒充法規數值。
-const STOCK=defaults();
 const down=v=>String(Math.floor(v*100+1e-6)/100); // 容許值一律無條件捨去，照著輸入「線徑配管」頁一定合格
-const at=(o,p)=>p.split('/').reduce((v,k)=>v?.[k],o);
-const own=(P,item,...paths)=>paths.every(p=>JSON.stringify(at(P,p))===JSON.stringify(at(STOCK,p)))?item:{...item,tag:'自訂',text:item.text+'；數值已由使用者修改'};
 // x：wire 線徑 id、ins、pipe、term、temp；m 管內載流導線數（不含接地線）
 function lookup(P,x){
   const w=wire(x.wire),b=basis(P,x),a=ampacity(P,b,w,x.m),col=column(x.m),min=wire(P.rule.minWire);
@@ -696,7 +726,7 @@ function lookup(P,x){
     if(u.top!=null&&o.top==null)r.limits.push({...o.why,text:`這個條件不能用在插座分路。${o.why.text}`});
   }
   if(x.ins==='xlpe')r.limits.push(law(x.pipe==='pvc'?'PVC 管只能用 60°C 的表二五～五，XLPE 線也一樣（第 25 條第 3 款、第 341 條）':x.term<90?`XLPE 線耐 90°C，但端子只有 ${x.term}°C，以端子溫度計算（第 23 條第 4 款）`:'開關與設備的端子都要標示 90°C，才能用這個數值（第 23 條第 4 款）'));
-  r.limits.push(law('只適用銅導線；其他材質要另外配合安培容量調整尺寸，附表沒有數值（第 16 條第 1 款）'),scope('只計算單條導線。並聯導線每條要 50 mm² 以上，須另外設計（第 22 條）'),scope('載流導線數不含接地線；中性線只有在單相三線、三相四線有諧波時才計入（第 25 條第 6 款）'));
+  r.limits.push(law('只適用銅導線；其他材質要另外配合安培容量調整尺寸，附表沒有數值（第 16 條第 1 款）'),scope('只計算單條導線。並聯導線每條要 50 mm² 以上，須另外設計（第 22 條）'),scope('載流導線數不含接地線；中性線只有在單相三線、三相四線有諧波時才計入（第 25 條第 6 款）'),noDrop(P));
   return r;
 }
 // 同一組條件下的全部線徑，每一格就是一筆單條查詢的結果
@@ -707,14 +737,14 @@ function lookupTable(P,x){
 const isOwn=q=>q.rows.some(r=>r[2].tag==='自訂'); // 這一格有沒有用到使用者改過的數值
 function lookupTableText(P,t){
   const x=t.x,v=q=>q.cap==null?'規則未列':`${down(q.cap)} A${isOwn(q)?'（自訂）':''}`;
-  return ['【線徑查電流：整張表】',`條件：${PIPES[x.pipe].name}，${x.pipe==='pvc'?'':`XLPE 線端子 ${x.term}°C，`}載流導線 ${x.m} 條，周溫 ${x.temp}°C`,'修正後允許載流量：',...t.rows.map(r=>`${r.wire.name}：PVC 線 ${v(r.pvc)}，XLPE 線 ${v(r.xlpe)}`),
+  return ['【線徑查電流：整張表】',`條件：${PIPES[x.pipe].name}，${x.pipe==='pvc'?'':`XLPE 線端子 ${x.term}°C，`}載流導線 ${x.m} 條，周溫 ${x.temp}°C`,'修正後允許載流量（沒有計入壓降）：',...t.rows.map(r=>`${r.wire.name}：PVC 線 ${v(r.pvc)}，XLPE 線 ${v(r.xlpe)}`),
     `依據：PVC 線查規則${t.pvc.ref}，XLPE 線查規則${t.xlpe.ref}（第 23、25 條）`,lawLine(P)].join('\n');
 }
 function lookupText(P,r){
   const x=r.x,each=f=>r.uses.map(u=>`${USE[u.use]} ${f(u)}`).join('，');
   const L=['【線徑查電流】',`線徑：${r.wire.name} ${r.wire.kind}（銅），${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，${PIPES[x.pipe].name}，載流導線 ${x.m} 條，周溫 ${x.temp}°C`];
   if(r.cap!=null)L.push(...r.rows.map(([k,v,n])=>`${k}：${v}，${n.text}`),`修正後允許載流量：${down(r.cap)} A`,`NFB 上限：${each(u=>u.top==null?'不可用':u.top+' A')}`,`全部是連續負載時最多：${each(u=>u.cont==null?'不可用':down(u.cont)+' A')}`);
-  L.push('限制：',...r.limits.filter(n=>n.tag!=='範圍').map(n=>'・'+n.text));
+  L.push('限制：',...r.limits.filter(n=>n.tag!=='範圍').map(n=>'・'+n.text),'・'+NO_DROP);
   return [...L,lawLine(P)].join('\n');
 }
 
@@ -737,6 +767,7 @@ function pack(radii,R){
 
 /* ---- 複製用文字 ---- */
 const INS={pvc:'PVC 60°C',xlpe:'XLPE 90°C'},USE={branch:'一般分路',outlet:'插座分路',feeder:'幹線'},f2=v=>v.toFixed(2);
+const NO_DROP='沒有計入壓降，距離長的要另外檢查（第 7、19 條）',OWN='注意：用到使用者修改過的參數',hasOwn=r=>r.notes?.some(n=>n.tag==='自訂');
 const articles=(notes,...more)=>'依據：規則第 '+[...new Set([...more,...notes.filter(n=>n.tag==='法規').flatMap(n=>[...n.text.matchAll(/第 (\d+)(?:、(\d+))? 條/g)].flatMap(m=>[m[1],m[2]].filter(Boolean).map(Number)))])].sort((a,b)=>a-b).join('、')+' 條';
 const pipeText=(x,c)=>c.size?`配管：${pipeName(x.pipe,c.size)}，占積率 ${c.pct.toFixed(1)}%`:`配管：超過 ${pipeName(x.pipe,c.largest)}，請分管`;
 // 找不到單條導線時的說明
@@ -754,23 +785,25 @@ function indoorText(P,r){
   else{
     L.push(`綜合修正係數：${coef(r.a.k)}`,`最小合格線徑：${r.wire.name}（安全電流 ${amps(r.a.cap)}）${r.twin?`，同級 ${r.twin.name} 也可`:''}`,`NFB：${r.R} A${r.top>r.R?`（最大可用 ${r.top} A）`:''}`,`${pipeText(x,r.pipe)}${r.pipe.earth?`，含地線 ${r.pipe.earth.name}`:'，無地線'}`);
     if(r.next)L.push(`大一級備選：${r.next.name}（${amps(r.amp(r.next).cap)}）`);
-    L.push(articles(r.notes,19,25,79,PIPES[x.pipe].art));
+    L.push('注意：'+NO_DROP,...(hasOwn(r)?[OWN]:[]),articles(r.notes,19,25,79,PIPES[x.pipe].art));
   }
   return [...L,lawLine(P)].join('\n');
 }
+// 上游壓降不知道時，說明上游還能有多少（無條件捨去，不高估）
+const upstream=(r,pct)=>`上游壓降沒有填，要在 ${down(r.limitAll-pct)}% 以內，合計才不超過 ${r.limitAll}%`;
 function motorText(P,r){
   const x=r.x,t=r.test,src={table:'規則表列',calc:'公式計算',man:'手動輸入'}[r.src];
   const L=['【馬達拉線與電壓降】',`馬達：${x.power} ${x.unit}，${x.phase}Φ ${x.volt} V，功因 ${x.pf}`,`滿載電流：${amps(r.I)}（${src}），導線至少 ${amps(r.need)}`,
-    `條件：單趟 ${x.dist} m，${PIPES[x.pipe].name}，${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，周溫 ${x.temp}°C${x.up?`，上游壓降 ${x.up}%`:''}`,
-    `檢核 ${t.wire.name}：壓降 ${f2(t.v)} V（${f2(t.pct)}%）${t.okV?'合格':'超標'}${t.byZ?`，簡化公式為 ${f2(t.simple)} V（${f2(t.simple/x.volt*100)}%）`:''}；安全電流 ${t.cap==null?'未列':amps(t.cap)} ${t.okA?'足夠':'不足'}`,
+    `條件：單趟 ${x.dist} m，${PIPES[x.pipe].name}，${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，周溫 ${x.temp}°C${x.up==null?'，上游壓降沒有填':x.up?`，上游壓降 ${x.up}%`:''}`,
+    `檢核 ${t.wire.name}：壓降 ${f2(t.v)} V（${f2(t.pct)}%）${t.okV?(x.up==null?'本段合格':'合格'):'超標'}${t.byZ?`，簡化公式為 ${f2(t.simple)} V（${f2(t.simple/x.volt*100)}%）`:''}；安全電流 ${t.cap==null?'未列':amps(t.cap)} ${t.okA?'足夠':'不足'}`,
     `滿足 ${r.K} 倍電流：${r.byAmp?r.byAmp.name:'超過 325 mm²'}`,`滿足壓降 ≤ ${r.limit}%：${r.byDrop?r.byDrop.name:'超過 325 mm²'}`];
-  if(r.wire){const d=r.drop(r.wire);L.push(`最終建議線徑：${r.wire.name}（壓降 ${f2(d.pct)}%）`,`${pipeText(x,r.pipe)}，${r.n} 條＋地線 1 條`)}
+  if(r.wire){const d=r.drop(r.wire);L.push(`最終建議線徑：${r.wire.name}（壓降 ${f2(d.pct)}%）`,`${pipeText(x,r.pipe)}，${r.n} 條＋地線 1 條`);if(x.up==null)L.push('注意：'+upstream(r,d.pct))}
   else L.push('最終建議：單條 325 mm² 仍不合格，請改並聯、升壓或縮短距離');
-  L.push(articles(r.notes,19,25,PIPES[x.pipe].art)+'；壓降取簡化公式與阻抗法較大者');
+  L.push(...(hasOwn(r)?[OWN]:[]),articles(r.notes,19,25,PIPES[x.pipe].art)+'；壓降取簡化公式與阻抗法較大者');
   return [...L,lawLine(P)].join('\n');
 }
 
-return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,lookup,lookupTable,isOwn,conduit,beyond,pack,indoorText,motorText,lookupText,lookupTableText,down,amps,coef,sizeName,pipeName};
+return {WIRES,LEVELS,TABLES,COLS,BANDS,PIPES,INCH,TEMPS,MANY,SHORT,wire,round,circle,clone,column,band,defaults,adopt,diff,sanity,okNumber,nullable,lawLine,basis,ampacity,topBreaker,blocks,indoor,motor,lookup,lookupTable,isOwn,changed,upstream,hpName,conduit,beyond,pack,indoorText,motorText,lookupText,lookupTableText,down,amps,coef,sizeName,pipeName};
 })();
 if(typeof module!=='undefined')module.exports=WireCalc;
 </script>
@@ -778,7 +811,7 @@ if(typeof module!=='undefined')module.exports=WireCalc;
 <script id="report">
 /* 問題回報：只在本機整理文字，不連線、不上傳，也不含任何金鑰。可單獨在 Node 測試。 */
 const Report=(()=>{
-const APP={version:'3.0.1',repo:'ha20030601/tw-wire-calc'};
+const APP={version:'3.1.0',repo:'ha20030601/tw-wire-calc'};
 const HOME=`https://github.com/${APP.repo}`;
 const TYPES=[['calc','計算結果錯誤'],['law','法規或參數疑問'],['wire','配管或線徑問題'],['ui','手機介面及操作問題'],['offline','離線功能問題'],['idea','功能改善建議'],['other','其他問題']];
 const FIELDS=[['detail','問題描述'],['steps','操作步驟'],['expect','預期結果'],['actual','實際結果']];
@@ -815,8 +848,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const KEY={params:'twc.params',inputs:'twc.inputs'};
 const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-// 接受全形數字、逗號；不是數字回傳 NaN
-const num=s=>{const t=String(s??'').replace(/[０-９．]/g,c=>c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,\s，]/g,'');return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN};
+// 接受全形數字。逗號：「1,000」是千分位，「1,5」是小數（有些手機的數字鍵盤只有逗號），其他寫法不接受。不是數字回傳 NaN
+const num=s=>{
+  let t=String(s??'').trim().replace(/[０-９．，]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+  if(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t))t=t.replace(/,/g,'');else if(/^(\d*,\d{0,2}|0?,\d+)$/.test(t))t=t.replace(',','.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN;
+};
 const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
 const n1=v=>v.toLocaleString('en-US',{maximumFractionDigits:1}),mult=f=>'×'+(Number.isInteger(C.round(f*10,6))?f.toFixed(1):f.toFixed(2));
 
@@ -876,7 +913,7 @@ function readMotor(){
   const {d,bad,n}=reader(f2),x={phase:+d.phase,unit:d.unit,pipe:d.pipe,ins:d.ins,term:+d.term,temp:d.temp,wire:d.wire,src:d.src};
   x.volt=d.volt==='x'?n('voltx',1000,'請輸入 1000 V 以下的電壓'):+d.volt;
   x.power=n('power',1e5,'請輸入大於 0 的功率');x.pf=n('pf',1,'要大於 0、不超過 1');x.eff=n('eff',1,'要大於 0、不超過 1');x.dist=n('dist',1e5,'請輸入大於 0 的距離');
-  x.up=n('up',100,'請輸入 0 到 100',true);
+  x.up=(d.up||'').trim()?n('up',100,'請輸入 0 到 100，不知道就留白',true):null;
   if(x.src==='man')x.amps=n('amps',1e5,'請輸入大於 0 的電流');
   return {x,bad};
 }
@@ -910,7 +947,7 @@ function drawIndoor(){
   if(!w){$('#r1').innerHTML=nb(`<div class="stats">${load}</div><div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">${esc(C.beyond(r))}</p></div>${COPY}`);return}
   const a=r.a,ratio=a.fc<1?`折減 ${C.coef(a.fc)}`:`${C.COLS[r.col]} ${C.coef(a.listed/P.amp[r.b.table][w.id][0])}`;
   $('#r1').innerHTML=nb(`<div class="stats">${load}${cell('綜合修正係數',C.coef(a.k),`${ratio} × 周溫 ${C.coef(r.b.ft)}`)}${cell('NFB',r.R+' A',r.top>r.R?`最大可用 ${r.top} A`:'這條線的上限')}</div>
-  <div class="plate"><h3>最小合格線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>安全電流 <b>${C.amps(a.cap)}</b>，設計電流 ${C.amps(r.design)}</p><p class="hint">規則${r.b.ref}「${C.COLS[r.col]}」欄 ${a.listed} A × ${C.coef(a.fc*r.b.ft)}</p>${r.twin?`<p>同級 <b>${r.twin.name} ${r.twin.kind}</b>也合格，${C.amps(r.amp(r.twin).cap)}</p>`:''}</div>
+  <div class="plate"><h3>最小合格線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>安全電流 <b>${C.amps(a.cap)}</b>，設計電流 ${C.amps(r.design)}</p><p class="hint">規則${r.b.ref}「${C.COLS[r.col]}」欄 ${a.listed} A${C.changed(P,`amp/${r.b.table}/${w.id}/${r.col}`)?'（自訂）':''} × ${C.coef(a.fc*r.b.ft)}</p>${r.twin?`<p>同級 <b>${r.twin.name} ${r.twin.kind}</b>也合格，${C.amps(r.amp(r.twin).cap)}</p>`:''}<p class="todo">沒有計入壓降，距離長的要另外檢查。</p></div>
   ${pipeBlock(r.pipe,r.nn)}
   <dl class="rows">${r.prev?.why?row('小一級不行',`${r.prev.wire.name}：${esc(r.prev.why.text)}`):''}${r.next?row('大一級備選',`${r.next.name}，${C.amps(r.amp(r.next).cap)}${r.nextPipe.size?`，配 ${esc(C.sizeName(r.nextPipe.size))}`:''}`):''}${r.pipe.earth?row('接地線',r.pipe.earth.name):''}</dl>
   ${basisBlock(r.notes)}${COPY}`);
@@ -919,15 +956,15 @@ function drawMotor(){
   const {x,bad}=readMotor();flag(f2,bad);
   if(Object.keys(bad).length){R2=null;for(const i of ['#f2-fla','#f2-calc','#f2-src'])$(i).textContent='';$('#r2').innerHTML='<p class="hint">填好馬達與距離後會顯示壓降與建議線徑。</p>';return}
   const r=R2=C.motor(P,x),t=r.test,w=r.wire,pc=v=>(v/x.volt*100).toFixed(2)+'%';
-  $('#f2-fla').textContent=r.fla?C.amps(r.fla):'表未列';$('#f2-calc').textContent=C.amps(r.calc);
+  $('#f2-fla').textContent=r.fla?C.amps(r.fla)+(r.flaOwn?'（自訂）':''):'表未列';$('#f2-calc').textContent=C.amps(r.calc);
   $('#f2-src').textContent=x.src==='table'&&!r.fla?'這個馬力或電壓不在規則表列，改用公式計算。':r.fla?`規則第 214 條以表列值選線；壓降用這裡選的電流計算。`:'';
   const red=ok=>ok?'':' red',capText=t.cap==null?'規則未列':C.amps(t.cap);
   const alarms=[t.pct>r.limit+1e-9&&`壓降 ${t.pct.toFixed(2)}% 超過 ${r.limit}%，線徑太小。`,t.pct<=r.limit+1e-9&&!t.okV&&`加上游 ${x.up}% 合計 ${t.total.toFixed(2)}%，超過 ${r.limitAll}%。`,!t.okA&&`電流不足：安全電流 ${capText}，需要 ${C.amps(r.need)}。`,!t.okMin&&`小型電動機分路至少要 ${r.small.name}。`].filter(Boolean);
-  const test=`<div class="plate"><h3>檢核 ${t.wire.name} ${t.wire.kind}</h3><div class="pair"><div><p>電壓降</p><p class="mid${red(t.okV)}">${t.v.toFixed(2)} V</p></div><div><p>壓降百分比</p><p class="mid${red(t.okV)}">${t.pct.toFixed(2)}%</p></div></div>${alarms.length?alarms.map(a=>`<p class="alarm red">${a}</p>`).join(''):`<p class="alarm">合格：安全電流 ${capText}，壓降在 ${r.limit}% 以內。</p>`}<p class="hint">簡化公式 ${t.simple.toFixed(2)} V（${pc(t.simple)}），阻抗法 ${t.z.toFixed(2)} V（${pc(t.z)}），取較大者</p></div>`;
+  const test=`<div class="plate"><h3>檢核 ${t.wire.name} ${t.wire.kind}</h3><div class="pair"><div><p>電壓降</p><p class="mid${red(t.okV)}">${t.v.toFixed(2)} V</p></div><div><p>壓降百分比</p><p class="mid${red(t.okV)}">${t.pct.toFixed(2)}%</p></div></div>${alarms.length?alarms.map(a=>`<p class="alarm red">${a}</p>`).join(''):`<p class="alarm">${x.up==null?'本段合格':'合格'}：安全電流 ${capText}，壓降在 ${r.limit}% 以內。</p>${x.up==null?`<p class="todo">${C.upstream(r,t.pct)}。</p>`:''}`}<p class="hint">簡化公式 ${t.simple.toFixed(2)} V（${pc(t.simple)}），阻抗法 ${t.z.toFixed(2)} V（${pc(t.z)}），取較大者</p></div>`;
   const conds=`<dl class="rows">${row(`${r.K} 倍電流`,r.byAmp?`${r.byAmp.name}，${C.amps(r.amp(r.byAmp).cap)}`:'超過 325 mm²')}${row(`壓降 ≤ ${r.limit}%`,r.byDrop?`${r.byDrop.name}，${r.drop(r.byDrop).pct.toFixed(2)}%`:'超過 325 mm²')}</dl>`;
   const d=w&&r.drop(w);
-  const final=w?`<div class="plate"><h3>最終建議線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>壓降 <b>${d.v.toFixed(2)} V，${d.pct.toFixed(2)}%</b>；安全電流 <b>${C.amps(r.amp(w).cap)}</b></p><p class="hint">同時滿足 ${r.K} 倍電流與壓降 ≤ ${r.limit}%</p></div>`:`<div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">單條 325 mm² 仍不能同時滿足電流與壓降。大線徑的壓降主要來自電抗，再加粗也有限；請改並聯導線（每條 50 mm² 以上，規則第 22 條）、提高電壓或縮短距離。</p></div>`;
-  $('#r2').innerHTML=nb(`<div class="stats">${cell('額定運轉電流 I',C.amps(r.I),{table:'規則表列值',calc:'公式計算',man:'手動輸入'}[r.src])}${cell(`導線至少 ${r.K} 倍`,C.amps(r.need),r.base>r.I?`以表列 ${r.fla} A 計`:'')}</div>${test}${final}${conds}${w?pipeBlock(r.pipe):''}${basisBlock(r.notes)}${COPY}`);
+  const final=w?`<div class="plate"><h3>最終建議線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>壓降 <b>${d.v.toFixed(2)} V，${d.pct.toFixed(2)}%</b>；安全電流 <b>${C.amps(r.amp(w).cap)}</b></p><p class="hint">${x.up==null?'本段':''}同時滿足 ${r.K} 倍電流與壓降 ≤ ${r.limit}%</p>${x.up==null?`<p class="todo">${C.upstream(r,d.pct)}。</p>`:''}</div>`:`<div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">單條 325 mm² 仍不能同時滿足電流與壓降。大線徑的壓降主要來自電抗，再加粗也有限；請改並聯導線（每條 50 mm² 以上，規則第 22 條）、提高電壓或縮短距離。</p></div>`;
+  $('#r2').innerHTML=nb(`<div class="stats">${cell('額定運轉電流 I',C.amps(r.I),{table:r.listed?.up?`以大一級 ${C.hpName(r.listed.hp)} HP 計`:r.flaOwn?'表列值（自訂）':'規則表列值',calc:'公式計算',man:'手動輸入'}[r.src])}${cell(`導線至少 ${r.K} 倍`,C.amps(r.need),r.base>r.I?`以表列 ${r.fla} A 計`:'')}</div>${test}${final}${conds}${w?pipeBlock(r.pipe):''}${basisBlock(r.notes)}${COPY}`);
 }
 
 /* ---- 線徑查電流 ---- */
@@ -940,7 +977,7 @@ function drawLookup(){
   if(r.cap==null){$('#r4').innerHTML=nb(`<div class="plate"><h3>規則沒有列這個條件</h3><p class="alarm red">${esc(r.limits[0].text)}。</p><p class="hint">${where}；${cond}</p></div>${limits}${COPY}`);return}
   const A=v=>v==null?'不可用':C.down(v)+' A',why=new Map();
   for(const u of r.uses)if(u.why){const g=why.get(u.why.text)||{...u.why,who:[]};g.who.push(USES[u.use]);why.set(u.why.text,g)}
-  $('#r4').innerHTML=nb(`<div class="plate"><h3>修正後允許載流量</h3><p class="big">${C.down(r.cap)}<small>A</small></p><p>${where}</p><p class="hint">${cond}</p></div>
+  $('#r4').innerHTML=nb(`<div class="plate"><h3>修正後允許載流量</h3><p class="big">${C.down(r.cap)}<small>A</small></p><p>${where}</p><p class="hint">${cond}</p><p class="todo">沒有計入壓降，距離長的要另外檢查。</p></div>
   ${basisBlock(r.rows.map(([k,v,n])=>({...n,head:`${k}：${v}`})),'這個數字怎麼來')}
   <section class="basis"><h3>NFB 與可接負載</h3><p class="hint">NFB 照實際負載選，不能超過這裡的上限。</p><div class="scroll"><table class="fit"><thead><tr><th>用途</th><th>NFB 上限</th><th>連續負載最多</th><th>非連續負載最多</th></tr></thead><tbody>${r.uses.map(u=>`<tr><th scope="row">${USES[u.use]}</th><td><b>${u.top==null?'不可用':u.top+' A'}</b></td><td><b>${A(u.cont)}</b></td><td><b>${A(u.rest)}</b></td></tr>`).join('')}</tbody></table></div>${noteList([...r.notes,...[...why.values()].map(n=>({...n,text:`${n.who.join('、')}的 NFB 不能更大：${n.text}`}))])}</section>
   ${limits}${COPY}`);
@@ -961,7 +998,7 @@ function drawLookupAll(t){
     seen.est&&{tag:'估算',text:'有＊的 NFB 上限：規則沒有明定這個線徑，比照同級線徑推估'},
     seen.small&&{tag:'法規',text:`「不可作分路」：低於分路最小線徑 ${C.wire(P.rule.minWire).name}，只能作分接導線等用途（第 19 條）`},
     seen.none&&{tag:'範圍',text:'「—」是規則附表沒有列的條件，本工具不外推'},
-    {tag:'範圍',text:'只計算單條銅導線，載流導線數不含接地線'}].filter(Boolean);
+    {tag:'範圍',text:'只計算單條銅導線，載流導線數不含接地線；沒有計入電壓降，距離長的要另外檢查（第 7、19 條）'}].filter(Boolean);
   $('#r4').innerHTML=nb(`<h3>修正後允許載流量 (A)</h3><p class="hint" style="margin:-8px 0 0">${C.PIPES[x.pipe].name}、載流導線 ${x.m} 條、周溫 ${x.temp}°C。點線徑看 NFB、連續負載與依據。</p>
   <div class="scroll tall" tabindex="0" role="region" aria-label="全部線徑的允許載流量"><table class="fit"><thead><tr><th>線徑</th><th>PVC 線</th><th>XLPE 線</th></tr></thead><tbody>${body}</tbody></table></div>
   ${basisBlock(notes)}${COPY}`);
@@ -971,13 +1008,15 @@ function drawLookupAll(t){
 function drawTables(){
   const k=data(f3).tbl,t=C.TABLES[k],metal=k==='metal60';
   $('#t-use').textContent=`${t.use}（規則${t.ref}）。`;
-  const nfb=(w,use)=>{const cap=P.amp[k][w.id][0],top=C.topBreaker(P,w,cap,use,metal);if(top==null)return '—';const up=P.nfb.find(s=>s>top);return top+(up!=null&&C.blocks(P,w,cap,up,use,metal)?.tag==='估算'?'＊':'')};
-  const rows=C.WIRES.map(w=>{const q=P.wires[w.id];return `<tr><th class="name" scope="row">${w.name}</th>${P.amp[k][w.id].map(v=>`<td>${v??'—'}</td>`).join('')}<td class="g">${nfb(w,'branch')}</td><td>${nfb(w,'outlet')}</td><td class="g">${q.cu}</td><td class="g">${q.pvcOd}</td><td>${n1(q.pvcArea)}</td><td class="g">${q.xlpeOd}</td><td>${n1(q.xlpeArea)}</td></tr>`}).join('');
+  const mine=(...p)=>C.changed(P,...p)?'<span class="own">自訂</span>':'',min=C.wire(P.rule.minWire).i;
+  const nfb=(w,use)=>{if(w.i<min)return '—';const cap=P.amp[k][w.id][0],top=C.topBreaker(P,w,cap,use,metal);if(top==null)return '—';const up=P.nfb.find(s=>s>top);return top+(up!=null&&C.blocks(P,w,cap,up,use,metal)?.tag==='估算'?'＊':'')};
+  const own=(w,key)=>mine(`wires/${w.id}/${key}`),top=w=>w.i<min?'':mine(`amp/${k}/${w.id}/0`,'nfb',metal&&'branch','rule/nextMax','rule/minWire',`wires/${w.id}/nfbMax`,`wires/${w.id}/nfbEst`);
+  const rows=C.WIRES.map(w=>{const q=P.wires[w.id];return `<tr><th class="name" scope="row">${w.name}</th>${P.amp[k][w.id].map((v,i)=>`<td>${v??'—'}${mine(`amp/${k}/${w.id}/${i}`)}</td>`).join('')}<td class="g">${nfb(w,'branch')}${top(w)}</td><td>${nfb(w,'outlet')}${top(w)}</td><td class="g">${q.cu}${own(w,'cu')}</td><td class="g">${q.pvcOd}${own(w,'pvcOd')}</td><td>${n1(q.pvcArea)}${own(w,'pvcArea')}</td><td class="g">${q.xlpeOd}${own(w,'xlpeOd')}</td><td>${n1(q.xlpeArea)}${own(w,'xlpeArea')}</td></tr>`}).join('');
   $('#t1').innerHTML=`<div class="scroll tall" tabindex="0" role="region" aria-label="線徑安全電流表，可左右滑動"><table><thead><tr><th class="name" rowspan="2">線徑</th><th colspan="4">安全電流 A（管內載流條數）</th><th class="g" colspan="2">NFB 上限 A</th><th class="g" rowspan="2">導體<br>mm²</th><th class="g" colspan="2">PVC 線</th><th class="g" colspan="2">XLPE 線</th></tr><tr>${C.COLS.map(c=>`<th>${c}</th>`).join('')}<th class="g">一般</th><th>插座</th><th class="g">外徑 mm</th><th>總面積 mm²</th><th class="g">外徑 mm</th><th>總面積 mm²</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">安全電流以周溫 35°C 為準，其他溫度再乘周溫係數。10 條以上用「3 條以下」欄乘 ${C.BANDS.map(([b,n])=>`${n} ${P.count[b]}`).join('、')}。</p>
+  ${rows.includes('class="own"')?'<p class="note"><b style="color:var(--bad)">自訂</b>：使用者改過的數值，和規則附表不同。</p>':''}<p class="note">安全電流以周溫 35°C 為準，其他溫度再乘周溫係數，沒有計入壓降。10 條以上用「3 條以下」欄乘 ${C.BANDS.map(([b,n])=>`${n} ${P.count[b]}`).join('、')}。</p>
   <p class="note">NFB 上限以管內 3 條以下計。「一般」含規則第 79 條第 1 項容許的高一級，條件是 ${P.rule.nextMax} A 以下、標準額定無法配合、且不是供電給兩個以上插座；「插座」不得超過安全電流。${metal?'50 A 以下另依表四○。':''}</p>
-  <p class="note">2.0 mm、3.5 mm²、5.5 mm² 的 15、20、30 A 是第 79 條第 2 項明定；＊是規則未明定、比照同級的工程推估。1.6 mm 低於分路最小線徑（第 19 條），只能作分接導線等用途。</p>`;
-  const size=(k,inch)=>{const p=P.pipes[k].find(p=>p.inch===inch);return p?`<td><b>${p.mm} mm</b><span>${n1(Math.floor(p.area*P.fill.more/100+1e-6))}</span></td>`:'<td>—</td>'};
+  <p class="note">2.0 mm、3.5 mm²、5.5 mm² 的 15、20、30 A 是第 79 條第 2 項明定；＊是規則未明定、比照同級的工程推估。1.6 mm 低於分路最小線徑（第 19 條），只能作分接導線等用途，所以不列 NFB 上限。</p>`;
+  const size=(k,inch)=>{const i=P.pipes[k].findIndex(p=>p.inch===inch),p=P.pipes[k][i];return p?`<td><b>${p.mm} mm</b><span>${n1(Math.floor(p.area*P.fill.more/100+1e-6))}</span>${mine(`pipes/${k}/${i}/area`,'fill/more')}</td>`:'<td>—</td>'};
   $('#t2').innerHTML=`<h3>各管徑 ${P.fill.more}% 容許穿線面積 (mm²)</h3><div class="scroll"><table class="fit"><thead><tr><th>英吋</th><th>PVC<br>塑膠管</th><th>EMT<br>薄鋼管</th><th>RSG<br>厚鋼管</th></tr></thead><tbody>${C.INCH.map(i=>`<tr><th scope="row">${esc(i)}</th>${size('pvc',i)}${size('emt',i)}${size('rsg',i)}</tr>`).join('')}</tbody></table></div>
   <p class="note">管內全部同線徑時要查同線徑選定表，不是只看占積率（規則第 328、343 條第 1 款）；線徑不同時用 ${P.fill.mixed}%；電纜用 1 條 ${P.fill.one}%、2 條 ${P.fill.two}%、3 條以上 ${P.fill.more}%（表三二八～八）。「線徑配管」頁會自動選方法。</p>
   <p class="note">預設值來源：規則表二五～二至七、表三二八～一至八、表三四三～一至四；PVC 線外徑為 CNS 679 概算值，XLPE 線外徑取自大亞 CNS 2655 單芯型錄。</p>`;
@@ -997,9 +1036,9 @@ const SECS=[
  tabs:[{h:'接地線線徑（規則表九三～二）',rows:P=>P.earth.map((e,i)=>[i,`NFB ${e[0]} A 以下`]),cols:[{t:'接地線',k:1,wire:1}],p:(r,c)=>`earth/${r}/${c}`},
  {h:'金屬管穿 PVC 線的分路最小線徑（規則表四○）',rows:P=>P.branch.map((e,i)=>[i,`${e[0]} A 分路`]),cols:[{t:'最小線徑',k:1,wire:1}],p:(r,c)=>`branch/${r}/${c}`}]},
 {t:'馬達與電壓降',free:[['rule/motorK','馬達分路電流倍數（規則第 214 條）'],['rule/motorMinWire','小型電動機分路最小線徑','wire'],['rule/vdLimit','本段壓降上限 %（規則第 7 條）'],['rule/vdTotal','幹線加分路壓降上限 %（規則第 7 條）'],['rule/k3','三相簡化公式係數'],['rule/k1','單相簡化公式係數'],['rule/xPvc','電抗估算值 Ω/km，PVC 管'],['rule/xSteel','電抗估算值 Ω/km，鋼管'],['rule/hpKw','1 HP 等於幾 kW']],
- tabs:[{h:'三相滿載電流 A（規則表二五八～三）',rows:P=>P.motor3.map((m,i)=>[i,m[0]+' HP']),cols:cols([['220 V',1],['380 V',2],['440 V',3]]),p:(r,c)=>`motor3/${r}/${c}`},
- {h:'單相滿載電流 A（規則表二五八～二）',rows:P=>P.motor1.map((m,i)=>[i,({.167:'1/6',.25:'1/4',.333:'1/3'}[m[0]]||m[0])+' HP']),cols:cols([['110 V',1],['220 V',2]]),p:(r,c)=>`motor1/${r}/${c}`}]},
-{t:'導線管管內截面積',d:'改管內徑會自動換算截面積。',tabs:each((k,v)=>({h:`${v.name}（規則${v.area}）`,rows:P=>P.pipes[k].map((p,i)=>[i,C.sizeName(p)]),cols:cols([['管內徑 mm','@d'],['截面積 mm²','area'],['可穿線面積 mm²','@fill']]),p:(r,c)=>`pipes/${k}/${r}/${c}`}))},
+ tabs:[{h:'三相滿載電流 A（規則表二五八～三）',rows:P=>P.motor3.map((m,i)=>[i,C.hpName(m[0])+' HP']),cols:cols([['115 V',4],['200 V',5],['208 V',6],['220 V',1],['380 V',2],['440 V',3]]),p:(r,c)=>`motor3/${r}/${c}`},
+ {h:'單相滿載電流 A（規則表二五八～二）',rows:P=>P.motor1.map((m,i)=>[i,C.hpName(m[0])+' HP']),cols:cols([['115 V',1],['200 V',3],['208 V',4],['220 V',2]]),p:(r,c)=>`motor1/${r}/${c}`}]},
+{t:'導線管管內截面積',d:'改管內徑會自動換算截面積，也會重算短管用的 60% 面積。預設的 60% 面積照規則附表，和截面積的 60% 有幾格不同。',tabs:each((k,v)=>({h:`${v.name}（規則${v.area}）`,rows:P=>P.pipes[k].map((p,i)=>[i,C.sizeName(p)]),cols:cols([['管內徑 mm','@d'],['截面積 mm²','area'],['可穿線面積 mm²','@fill'],['短管 60% mm²','a60']]),p:(r,c)=>`pipes/${k}/${r}/${c}`}))},
 {t:'占積率門檻（%）',tabs:[{h:'規則表三二八～八，第 328、343 條',rows:[['one','電纜 1 條'],['two','電纜 2 條'],['more','電纜 3 條以上'],['mixed','線徑不同'],['short','6 m 以下短管']],cols:cols([['上限 %','']]),p:r=>`fill/${r}`}]},
 {t:'同線徑選定表：9 條以下（mm）',d:'數字是最小管徑，橫列為導線總條數，含中性線與地線。',tabs:each((k,v)=>({h:`${v.name}（規則${v.same}）`,rows:C.LEVELS.map((l,i)=>[i,l]),cols:cols(upTo(10-v.from).map(i=>[`${i+v.from-1} 條`,i-1])),p:(r,c)=>`same/${k}/${r}/${c}`}))},
 {t:'同線徑選定表：超過 9 條與短管（條數）',d:'數字是該管徑最多可穿的條數。',tabs:[...each((k,v)=>({h:`${v.name}，超過 9 條（規則${v.many}）`,rows:C.MANY[k].map((_,i)=>[i,C.LEVELS[i]]),cols:cols(C.MANY[k][0].map((_,i)=>[P.pipes[k][i].mm+' mm',i])),p:(r,c)=>`many/${k}/${r}/${c}`})),...each((k,v)=>({h:`${v.name}，6 m 以下短管（規則${v.short}）`,rows:C.SHORT[k].map((_,i)=>[i,C.LEVELS[i]]),cols:cols(C.SHORT[k][0].map((_,i)=>[P.pipes[k][i].mm+' mm',i])),p:(r,c)=>`short/${k}/${r}/${c}`}))]}
@@ -1048,10 +1087,11 @@ function edit(e){
   if(!ok){wrong[key]=1;e.setAttribute('aria-invalid','true');drawBar();return}
   delete wrong[key];
   const twin=(q,val)=>{put(draft,q,val);delete wrong[q];const t=$(`#secs [data-p="${CSS.escape(q)}"]`);if(t)t.value=val};
-  if(p.endsWith('/@d'))twin(key,C.round(C.circle(v)));
+  const sixty=a=>twin(key.replace(/area$/,'a60'),Math.round(a*.6)); // 改過管內面積，60% 欄就不再是官方數字
+  if(p.endsWith('/@d')){const a=C.round(C.circle(v));twin(key,a);sixty(a)}
   else{
     put(draft,p,v);
-    if(p.endsWith('/area')){const q=p.replace('/area','/@d'),d=$(`#secs [data-p="${CSS.escape(q)}"]`);if(d)d.value=valueOf(q)}
+    if(p.endsWith('/area')){const q=p.replace('/area','/@d'),d=$(`#secs [data-p="${CSS.escape(q)}"]`);if(d)d.value=valueOf(q);sixty(v)}
     if(/Od$/.test(p))twin(p.replace(/Od$/,'Area'),C.round(C.circle(v)));
     if(/Area$/.test(p))twin(p.replace(/Area$/,'Od'),C.round(Math.sqrt(v*4/Math.PI)));
   }
@@ -1219,7 +1259,7 @@ function drawBar(){
   if(r?.wire){
     big=`${r.wire.name}・${r.pipe.size?`${r.x.pipe.toUpperCase()} ${r.pipe.size.mm} mm`:'請分管'}`;
     if(t&&!(t.okA&&t.okV&&t.okMin)){sub=`檢核的 ${t.wire.name} ${[!t.okV&&`壓降 ${t.pct.toFixed(2)}%`,!t.okA&&'電流不足',t.okA&&t.okV&&'低於最小線徑'].filter(Boolean).join('，')}`;red=true}
-    else sub=[t?`壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
+    else sub=[t?`壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,t&&r.x.up==null?'上游未填':r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
   }else if(r){big='超出單條導線範圍';sub='請改並聯或分管';red=true}
   bar.innerHTML=nb(`<a href="${tab==='motor'?'#r2':'#r1'}" data-jump><strong>${esc(big)}</strong><span class="${red?'red':''}">${esc(sub)}</span></a><button class="btn" type="button" data-copy>複製結果</button>`);
 }
@@ -1241,7 +1281,7 @@ function go(id,top=true){
 }
 
 /* ---- 事件 ---- */
-const inputs=()=>({v:2,f1:data(f1),f2:data(f2),f3:data(f3),f4:data(f4)}); // 回報表單的內容不存
+const inputs=()=>({v:3,f1:data(f1),f2:data(f2),f3:data(f3),f4:data(f4)}); // 回報表單的內容不存
 for(const [f,draw] of [[f1,drawIndoor],[f2,drawMotor],[f3,drawTables],[f4,drawLookup]]){
   f.addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
   f.addEventListener('input',()=>{
@@ -1279,7 +1319,9 @@ else if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost
 // 第 1 版沒有區分連續負載，舊的輸入值一律放進非連續負載
 function oldInputs(s){
   const a=s?.f1,b=s?.f2;
-  if(!s||s.v===2||!a)return s;
+  if(!s||s.v===3)return s;
+  if(b?.up==='0')b.up=''; // 第 2 版預設填 0，分不出是真的 0 還是不知道，改當作不知道
+  if(s.v===2||!a)return s;
   if(a.mode==='pow'){a.pr=a.power;a.pc='0'}else{a.ir=a.amps;a.ic='0'}
   a.n=a.cnt?.includes('-')?a.n:a.cnt;
   if(b)b.src=b.imode==='man'?'man':'table';
