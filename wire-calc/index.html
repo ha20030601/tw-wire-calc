@@ -787,10 +787,10 @@ const template=type=>type==='idea'?'feature_request.yml':'bug_report.yml';
 const heading=f=>`[${nameOf(f.type)}] ${(f.title||'').trim()}`.slice(0,100);
 // diag（診斷資訊）與 calc（計算內容）要使用者勾選才會傳進來；沒傳入就完全不會出現在內容裡
 function build(f,{diag,calc}={}){
-  const out=[`**問題類型**：${nameOf(f.type)}`];
-  for(const [k,n] of FIELDS){const v=(f[k]||'').trim();if(v)out.push(`**${n}**\n${v}`)}
-  if(diag)out.push('**診斷資訊**\n'+Object.entries(diag).map(([k,v])=>`- ${k}：${v}`).join('\n'));
-  if(calc)out.push('**計算輸入與結果**\n```\n'+calc.replace(/```/g,"'''")+'\n```');
+  const out=[`【問題類型】${nameOf(f.type)}`]; // 不用 Markdown，貼到 LINE 也好讀
+  for(const [k,n] of FIELDS){const v=(f[k]||'').trim();if(v)out.push(`【${n}】\n${v}`)}
+  if(diag)out.push('【診斷資訊】\n'+Object.entries(diag).map(([k,v])=>`- ${k}：${v}`).join('\n'));
+  if(calc)out.push('【計算輸入與結果】\n'+calc);
   return out.join('\n\n');
 }
 // 網址只帶範本與標題，內容走剪貼簿：中文放進網址會變很長，GitHub 會拒絕
