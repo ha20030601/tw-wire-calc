@@ -20,8 +20,10 @@
 
 ```
 node tests/serve.js    # 本機預覽 http://localhost:8765
-node tests/run.js      # 全部測試
+node tests/run.js      # 計算、法規附表、回報內容的測試
 ```
+
+畫面測試：啟動本機預覽後開 http://localhost:8765/__test ，約 30 秒。
 
 1. 開新分支修改，改 `index.html` 的 `APP.version`、`sw.js` 的 `VERSION`、`CHANGELOG.md`。
 2. 推上 GitHub 並開 Pull Request，Cloudflare Pages 會產生預覽網址，不影響正式網站。
