@@ -14,7 +14,7 @@
 | `wire-calc/` | 網站本體，沒有建置步驟。`index.html` 內含計算核心（`WireCalc`）、回報模組（`Report`）與畫面 |
 | `wire-calc/sw.js` | 離線快取 |
 | `tests/` | 測試，不需安裝套件 |
-| `tests/acceptance/` | 驗收測試、各版測試報告與截圖 |
+| `tests/acceptance/` | 驗收測試、各版測試報告與截圖、請電機技師填的複核單 |
 | `.github/ISSUE_TEMPLATE/` | 回報範本 |
 
 ## 修改與上線
@@ -22,7 +22,7 @@
 ```
 node tests/serve.js            # 本機預覽 http://localhost:8765
 node tests/run.js              # 計算、法規附表、回報內容的測試
-node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與 Edge
+node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與 Edge。加 --preview 會連目前分支的預覽站一起測
 ```
 
 畫面測試：啟動本機預覽後開 http://localhost:8765/__test ，約 30 秒。
@@ -31,7 +31,7 @@ node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與
 2. 推上 GitHub 並開 Pull Request，Cloudflare Pages 會產生預覽網址，不影響正式網站。
 3. 合併到 `main` 後自動上線。部署前會先跑測試，沒通過就保留舊版。
 
-刻意修改公式或法規參數時，先確認 `tests/official.json` 要不要跟著改，再執行 `node tests/golden.js --write` 更新基準。線材與電纜外徑的預設值要和 `tests/catalog.json`（大亞型錄）一致。
+刻意修改公式或法規參數時，先確認 `tests/official.json` 要不要跟著改，再執行 `node tests/golden.js --write` 更新基準。線材與電纜的外徑、電阻預設值要和 `tests/catalog.json`（大亞、泰通型錄）一致。
 
 ## 處理回報
 

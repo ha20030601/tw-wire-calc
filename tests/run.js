@@ -59,7 +59,7 @@ section('馬達壓降：法規案例', () => {
   // 舊寫法在 V8 14.6 連續計算幾百次後，表外電壓會把馬力數當成電流（tests/acceptance/engine.js）
   for (let i = 0; i < 50; i++) MO({ volt: [220, 380, 440][i % 3], power: [1, 5, 15, 50][i % 4] }); for (let i = 0; i < 1000; i++) MO({ phase: 1, volt: [110, 120, 220, 240][i % 4], power: [.5, 1, 3, 10, .25][i % 5] });
   eq('連續計算上千次後結果不變', FL({ volt: 400, power: 50 }), ['calc', 71.98, '50 mm²']);
-  r = MO({ up: null }); eq('上游壓降不知道時要說明', [/檢核 14 mm²：.*本段合格/.test(C.motorText(P, r)), /要在 2\.49% 以內，合計才不超過 5%/.test(C.motorText(P, r)), r.notes.some(n => /還沒確認/.test(n.text))], [true, true, true]);
+  r = MO({ up: null }); eq('上游壓降不知道時要說明', [/檢核 14 mm²：估算壓降.*本段沒有超過上限/.test(C.motorText(P, r)), /要在 2\.49% 以內，合計才不超過 5%/.test(C.motorText(P, r)), r.notes.some(n => /還沒確認/.test(n.text))], [true, true, true]);
   eq('上游填 0 就照 0 計算', /上游/.test(C.motorText(P, MO({}))), false);
 });
 
@@ -95,23 +95,27 @@ section('線徑配管與馬達：自訂參數不冒充法規', () => {
   Q.amp.pvc60['14mm2'][0] = 55; eq('選線用到改過的安全電流', C.motor(Q, m).ampOwn, true); Q.pipes.pvc[2].area = 700; eq('選管', has(C.indoor(Q, { ...base, cont: 40, rest: 0, earth: 'table' }), /^選管/), '自訂');
   for (const x of [{ rest: 26 }, { cont: 40 }, { rest: 84, use: 'outlet' }, { rest: 24, use: 'feeder', short: true }]) eq('沒改過就沒有自訂', [...IN(x).notes, ...C.motor(P, m).notes].some(n => n.tag === '自訂'), false);
 });
-section('XLPE 多芯電纜選管', () => {
-  for (const w of C.WIRES) { eq(`${w.name} 多芯外徑等於型錄`, P.cable[w.id], catalog.多芯[w.id]); eq(`${w.name} 單芯外徑等於型錄`, P.wires[w.id].xlpeOd, catalog.單芯[w.id]); }
-  const CB = o => IN({ ins: 'xlpe', core: 4, cables: 1, ...o }), pipe = r => [r.wire.name, r.pipe.size?.mm ?? null, +(r.pipe.pct ?? 0).toFixed(1), r.pipe.cable.inside, r.pipe.earth?.name ?? null];
-  eq('4 芯三相：地線用芯線，53%', pipe(CB({})), ['14 mm²', 28, 51.1, true, null]);
-  eq('3 芯三相：地線另穿，31%', pipe(CB({ core: 3, rest: 36, pipe: 'emt' })), ['8 mm²', 39, 23.7, false, '8 mm²']);
-  eq('三條 3 芯：40%，條數照相線合計', [pipe(CB({ core: 3, n: 6, cables: 3, rest: 25 })), CB({ core: 3, n: 6, cables: 3 }).m], [['8 mm²', 52, 28.1, true, null], 6]);
-  eq('4 芯放三相四線：地線另穿', pipe(CB({ neutral: 'harm', rest: 45 })), ['22 mm²', 52, 25.1, false, '22 mm²']);
-  eq('無地線、空芯', [C.coreUse(CB({ earth: 'none' }).pipe.cable), CB({ earth: 'none' }).pipe.N], ['相線 3 芯、空 1 芯', 1]);
-  eq('同級線徑的管徑另外列', (r => [r.wire.name, r.pipe.size.mm, r.twin.name, r.twinPipe.size.mm, /同級 5\.5 mm² 也可（配 20 mm）/.test(C.indoorText(P, r))])(CB({ rest: 20 })), ['2.6 mm', 16, '5.5 mm²', 20, true]);
-  const r = CB({}), note = re => r.notes.find(n => re.test(n.text))?.tag;
-  eq('依據標示', [note(/^選管：4 芯電纜整條當 1 條.*第 343 條第 4 款、表三二八～八註 3/), note(/外徑 20 mm 取自大亞型錄/), note(/綠色芯線.*第 94 條/), note(/第 362 條/), note(/第 290 條/)], ['法規', '估算', '法規', '範圍', undefined]);
-  eq('複製文字', [/XLPE 90°C 4 芯電纜/, /4 芯電纜 1 條（外徑 20 mm，每條相線 3 芯、地線 1 芯）/, /依據：規則第 .*94.*343 條/].every(re => re.test(C.indoorText(P, r))) && !/undefined|NaN|null/.test(C.indoorText(P, r)), true);
-  const Q = C.clone(P); Q.cable['14mm2'][2] = 21; const q = C.indoor(Q, { ...base, ins: 'xlpe', core: 4, cables: 1 });
-  eq('自訂外徑會影響管徑並標示自訂', [q.pipe.size.mm, q.notes.filter(n => n.tag === '自訂').length, C.sanity(Q)], [35, 2, []]); Q.cable['14mm2'][2] = 12; eq('外徑打錯會提醒', C.sanity(Q).length, 2);
-  const MO = o => C.motor(P, { phase: 3, volt: 220, power: 15, unit: 'HP', pf: .85, eff: .88, src: 'table', amps: 0, dist: 60, up: 0, pipe: 'pvc', ins: 'xlpe', term: 75, temp: '35', wire: '14mm2', core: 4, ...o });
-  eq('馬達：4 芯、3 芯＋地線', [MO({}).pipe.size.mm, MO({ core: 3 }).pipe.size.mm], [28, 41]);
-  eq('馬達：壓降不變，接近上限才提醒', [MO({}).test.v === MO({ core: 1 }).test.v, ...[60, 67, 68.5, 70].map(d => (m => m.near(m.wire))(MO({ dist: d }))), (m => m.near(m.wire))(MO({ dist: 70, core: 1 }))], [true, false, false, true, true, false]);
+section('XLPE 多芯電纜與同級線徑', () => {
+  const big = id => [0, 1, 2].map(i => Math.max(catalog.大亞.多芯[id][i], catalog.泰通.多芯[id]?.[i] ?? 0));
+  for (const w of C.WIRES) eq(`${w.name} 型錄數字`, [P.wires[w.id].xlpeOd, P.cable[w.id], P.cableR[w.id], C.CABLE_OD.大亞[w.i], C.CABLE_OD.泰通[w.i]], [catalog.大亞.單芯[w.id], big(w.id), catalog.電阻.多芯[w.id], catalog.大亞.多芯[w.id], catalog.泰通.多芯[w.id] ?? null]);
+  const CB = o => IN({ ins: 'xlpe', core: 4, cables: 1, earth: 'core', ...o }), pipe = r => [r.wire.name, r.pipe.size?.mm ?? null, +(r.pipe.pct ?? 0).toFixed(1), r.pipe.cable.inside, r.pipe.earth?.name ?? null], line = (r, re) => C.indoorText(P, r).split('\n').find(l => re.test(l)) ?? null;
+  eq('4 芯三相，地線用芯線：53%', pipe(CB({})), ['14 mm²', 35, 36.1, true, null]); eq('依廠牌', line(CB({}), /^依廠牌/), '依廠牌：大亞電纜外徑 20 mm，配 28 mm');
+  eq('3 芯三相，地線另穿：31%', pipe(CB({ core: 3, rest: 36, pipe: 'emt', earth: 'same' })), ['8 mm²', 39, 27.5, false, '8 mm²']);
+  eq('三條 3 芯：40%，條數照相線合計', [pipe(CB({ core: 3, n: 6, cables: 3, rest: 25 })), CB({ core: 3, n: 6, cables: 3 }).m], [['8 mm²', 52, 33.4, true, null], 6]);
+  eq('有空芯但選另外穿，就不放進電纜', [pipe(CB({ earth: 'same' })), C.coreUse(CB({ earth: 'same' }).pipe.cable)], [['14 mm²', 52, 19.8, false, '14 mm²'], '相線 3 芯、空 1 芯']);
+  eq('芯線用完就改另外穿，並提醒芯色', [pipe(CB({ neutral: 'harm', rest: 45 })), ...[CB({ neutral: 'harm' }), CB({}), CB({ earth: 'none' })].map(r => r.notes.filter(n => /沒有綠色芯線/.test(n.text)).length)], [['22 mm²', 52, 25.8, false, '22 mm²'], 1, 0, 0]);
+  eq('電纜同級線徑', (r => [r.wire.name, r.pipe.size.mm, r.twin.name, r.twinPipe.size.mm, /同級 5\.5 mm² 也可（配 20 mm）/.test(C.indoorText(P, r))])(CB({ rest: 20 })), ['2.6 mm', 16, '5.5 mm²', 20, true]);
+  eq('單芯 XLPE 同級線徑也列', (r => [r.pipe.size.mm, r.twinPipe.size.mm, line(r, /同級/)])(IN({ ins: 'xlpe', rest: 20 })), [16, 20, '最小合格線徑：2.6 mm（安全電流 24.0 A），同級 5.5 mm² 也可（配 20 mm）']); eq('PVC 線查同一列，不必另列', [IN({ rest: 20 }).twinPipe, /配 \d+ mm/.test(C.indoorText(P, IN({ rest: 20 })))], [null, false]);
+  const tag = (r, re) => r.notes.find(n => re.test(n.text))?.tag, r = CB({}), r3 = CB({ core: 3, n: 2 }), rs = CB({ core: 3, earth: 'same' });
+  eq('依據標示', [tag(r, /^選管：4 芯電纜整條當 1 條.*第 343 條第 4 款、表三二八～八註 3/), tag(r, /外徑 21 mm 取大亞、泰通型錄較大者/), tag(r, /綠色芯線（第 94 條第 7 款）/), tag(r3, /一般只有黑、白、紅.*第 94 條第 7、8 款/), tag(rs, /另外穿的地線用 XLPE 單芯線外徑/), tag(r, /第 362 條.*第 25 條第 8 款/), tag(r, /第 290 條/)], ['法規', '估算', '法規', '法規', '保守', '範圍', undefined]);
+  eq('複製文字', [/XLPE 90°C 4 芯電纜/, /4 芯電纜 1 條（外徑 21 mm，每條相線 3 芯、地線 1 芯）/, /依據：規則第 .*94.*343 條/].every(re => re.test(C.indoorText(P, r))) && !/undefined|NaN|null/.test(C.indoorText(P, r)), true);
+  const Q = C.clone(P); Q.cable['14mm2'][2] = 20; const q = C.indoor(Q, { ...base, ins: 'xlpe', core: 4, cables: 1, earth: 'core' });
+  eq('自訂外徑：影響管徑、標示自訂、不再列廠牌', [q.pipe.size.mm, q.notes.filter(n => n.tag === '自訂').length, q.brands, C.sanity(Q)], [28, 2, [], []]); Q.cable['14mm2'][2] = 12; Q.cableR['14mm2'] = 13.3; eq('外徑、電阻打錯會提醒', C.sanity(Q).length, 3);
+  const MO = o => C.motor(P, { phase: 3, volt: 220, power: 15, unit: 'HP', pf: .85, eff: .88, src: 'table', amps: 0, dist: 60, up: 0, pipe: 'pvc', ins: 'xlpe', term: 75, temp: '35', wire: '14mm2', core: 4, earth: 'core', ...o });
+  eq('馬達管徑：4 芯、3 芯＋地線', [MO({}).pipe.size.mm, MO({ core: 3, earth: 'same' }).pipe.size.mm], [35, 41]);
+  eq('馬達壓降：電纜用標準電阻，單芯不變', [MO({}), MO({ core: 1 }), MO({ dist: 70 }), MO({ dist: 70, core: 1 })].map(m => [+m.test.v.toFixed(3), m.test.okV, m.wire.name]), [[5.745, true, '14 mm²'], [5.505, true, '14 mm²'], [6.702, false, '22 mm²'], [6.423, true, '14 mm²']]);
+  eq('馬達同級線徑：單芯、電纜都列管徑；自訂後不合格就不列', [1, 4].map(core => (m => [m.wire.name, m.pipe.size.mm, m.twin.name, m.twinPipe.size.mm])(MO({ power: 5, dist: 60, core }))).concat([C.motor((q => (q.amp.pvc60['5.5mm2'] = q.amp.pvc60['5.5mm2'].map(() => 10), q))(C.clone(P)), { ...MO({}).x, power: 5, dist: 60, core: 1 }).twin]), [['2.6 mm', 16, '5.5 mm²', 20], ['2.6 mm', 16, '5.5 mm²', 20], null]);
+  eq('馬達標示工程估算', [tag(MO({}), /CNS 2655 最大導體電阻（14 mm² 為 1\.33 Ω\/km，20°C）/), /壓降為工程估算/.test(C.motorText(P, MO({}))), /壓降為工程估算/.test(C.motorText(P, MO({ core: 1 })))], ['估算', true, true]);
   for (const x of [{ rest: 26 }, { cont: 40 }, { rest: 84, use: 'outlet' }, { rest: 24, use: 'feeder', n: 6 }]) for (const pipe of ['pvc', 'emt']) { const a = IN({ ins: 'xlpe', pipe, ...x }), b = IN({ ins: 'xlpe', pipe, ...x, core: 1, cables: 3 }); eq('單芯線不受電纜欄位影響', [C.indoorText(P, a), a.notes], [C.indoorText(P, b), b.notes]); }
 });
 section('雙向一致：查電流的容許值，反推回去必須合格；多一點就不合格', () => {
@@ -146,7 +150,7 @@ section('參數備份、匯入與舊版轉換', () => {
   // 3.0 匯出的檔案沒有馬達的 115／200／208 V 欄與 60% 欄
   const v30 = C.clone(P); v30.rev = 2; v30.motor3 = v30.motor3.map(m => m.slice(0, 4)); v30.motor1 = v30.motor1.map(m => m.slice(0, 3)); for (const k in v30.pipes) v30.pipes[k].forEach(p => delete p.a60); v30.pipes.pvc[7].area = 5000; v30.motor3[9][1] = 41;
   const w = C.adopt(v30); eq('3.0 設定檔', [w.errors, w.value.motor3[9], w.value.motor1[9], w.value.pipes.pvc[7], w.value.pipes.pvc[6].a60, C.diff(P, w.value).length], [[], [15, 41, 23.2, 20, null, 44, 42.3], [5, 56, 29, 32.2, 30.8], { mm: 80, inch: '3"', area: 5000, a60: 3000 }, 2115, 3]);
-  const v31 = C.clone(P); delete v31.cable; v31.amp.pvc60['5.5mm2'][0] = 26; const z = C.adopt(v31); eq('3.1 設定檔沒有電纜外徑', [z.errors, z.missing, z.value.cable['8mm2'], C.diff(P, z.value).length], [[], ['cable'], [14.7, 15.6, 17.1], 1]);
+  const v31 = C.clone(P); delete v31.cable; delete v31.cableR; v31.amp.pvc60['5.5mm2'][0] = 26; const z = C.adopt(v31); eq('3.1 設定檔沒有電纜外徑與電阻', [z.errors, z.missing, z.value.cable['8mm2'], z.value.cableR['8mm2'], C.diff(P, z.value).length], [[], ['cable', 'cableR'], [16, 17, 18.5], 2.36, 1]);
   const bad = C.clone(P); bad.amp.pvc60['8mm2'][0] = 'x'; bad.temp['40'].c60 = -1; eq('擋下壞資料', C.adopt(bad).errors.length, 2);
 });
 
