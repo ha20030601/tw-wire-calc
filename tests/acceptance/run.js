@@ -1,13 +1,14 @@
 // 驗收測試總控：node tests/acceptance/run.js [--offline]
-// 每一組是獨立的程序，最多同時 5 組；全部約 1 分鐘。結果寫到 results-<版本>.json
+// 每一組是獨立的程序，預設同時 4 組，約 2 分鐘；電腦在忙時可以加 --jobs=2。用較低的優先權執行，不和其他程式搶處理器。結果寫到 results-<版本>.json
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path'),http=require('http'),os=require('os'),groups=require('./items'),dir=__dirname,out=path.join(os.tmpdir(),'twc-accept/out');
-const version=fs.readFileSync(path.join(dir,'../../wire-calc/index.html'),'utf8').match(/version:'([\d.]+)'/)[1],offline=process.argv.includes('--offline');
+const version=fs.readFileSync(path.join(dir,'../../wire-calc/index.html'),'utf8').match(/version:'([\d.]+)'/)[1],offline=process.argv.includes('--offline'),JOBS=+(process.argv.find(a=>a.startsWith('--jobs='))||'').slice(7)||4;
+os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); // 子程序會沿用
 // 計算測試關掉 Maglev 最佳化，避免 Node 26.15.1 的引擎問題混進結果；那個問題另外由 engine.js 測（X05）
 const jobs=[...['pipe','law','wire','amp','volt','motor'].map(p=>['--no-maglev','calc.js',p]),['engine.js'],['ui/input.js'],['ui/pwa.js'],['ui/params.js'],['ui/hand.js','chrome'],['ui/hand.js','edge'],['ui/sweep.js','wire'],['ui/table.js'],['ui/layout.js','chrome'],['ui/layout.js','edge'],['ui/report.js'],['ui/sweep.js','motor'],['ui/sweep.js','lookup'],['ui/pages.js'],['ui/engine.js','chrome'],['ui/engine.js','edge'],...(offline?[]:[['ui/live.js']])];
 const run=a=>new Promise(r=>{const p=spawn(process.execPath,a,{cwd:dir});let t='';p.stdout.on('data',d=>t+=d);p.stderr.on('data',d=>t+=d);p.on('close',c=>r({a,t,c}))}),up=()=>new Promise(r=>http.get('http://127.0.0.1:8765/',s=>{s.resume();r(true)}).on('error',()=>r(false)));
 (async()=>{
   fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});let srv;if(!await up()){srv=spawn(process.execPath,[path.join(dir,'../serve.js'),'8765'],{stdio:'ignore'});for(let i=0;i<30&&!await up();i++)await new Promise(r=>setTimeout(r,100))}
-  const t0=Date.now(),q=[...jobs],broken=[];await Promise.all(Array.from({length:5},async()=>{while(q.length){const r=await run(q.shift()),name=r.a.filter(x=>!x.startsWith('--')).join(' ');const first=r.t.trim().split('\n').filter(l=>/^[✓✗]/.test(l));console.log(r.c===0&&first.length?`完成 ${name}`:`✗ ${name} 沒有跑完\n${r.t.slice(-600)}`);if(r.c!==0||!first.length)broken.push(r.a)}}));
+  const t0=Date.now(),q=[...jobs],broken=[];await Promise.all(Array.from({length:JOBS},async()=>{while(q.length){const r=await run(q.shift()),name=r.a.filter(x=>!x.startsWith('--')).join(' ');const first=r.t.trim().split('\n').filter(l=>/^[✓✗]/.test(l));console.log(r.c===0&&first.length?`完成 ${name}`:`✗ ${name} 沒有跑完\n${r.t.slice(-600)}`);if(r.c!==0||!first.length)broken.push(r.a)}}));
   // 同時開多個瀏覽器偶爾會斷線：沒跑完的組別最後單獨補跑一次
   for(const x of [...broken]){const r=await run(x);console.log('補跑',x.join(' '),r.c===0&&/^[✓✗].*項，不符/m.test(r.t)?'完成':'仍沒有跑完\n'+r.t.slice(-600));if(r.c===0&&/^[✓✗]/m.test(r.t))broken.splice(broken.indexOf(x),1)}if(srv)srv.kill();
   // 合併：計算結果＋畫面結果 → 逐項判定

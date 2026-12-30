@@ -1,15 +1,17 @@
 // 說明文字與適用範圍（V13、M13、M16、X02、X03）、無障礙（X04）
-const {main,wait}=require('../browser');
+const {main,wait,HELP}=require('../browser');
 main('pages',{},async({page,R})=>{const p=await page();await p.S('Accessibility.enable');
   // V13：上游壓降不知道的時候
   await p.ev(`T.go('motor')`);const hint=await p.ev(`T.text('#f2-up')||document.querySelector('#f2-up').closest('.fld').querySelector('.hint').textContent`);
-  for(const [k,v] of [['沒有動過（預設 0）',null],['留白','']]){if(v!=null)await p.ev(`T.set('#f2',{up:''})`);const g=await p.ev(`T.text('#r2 .plate .alarm')`);R('V13','上游壓降：'+k,'不可直接顯示合格，要說明上游未計入',`「${g}」；提示寫「${hint.split('。').slice(-2)[0]}」`,!/^合格/.test(g)||/上游/.test(g),v==null?await p.shot('V13-upstream','#f2 .fld:has(#f2-up),#r2 .plate'):undefined)}
+  for(const [k,v] of [['沒有動過（預設）',null],['清掉','']]){if(v!=null)await p.ev(`T.set('#f2',{up:'2'})`),await p.ev(`T.set('#f2',{up:''})`);const g=await p.ev(`T.text('#r2 .plate')`),bar=await p.ev(`T.text('#bar span')`);R('V13','上游壓降：'+k,'不可直接顯示合格，要說明上游未計入',`「${g.match(/本段合格.*?。.*?。/)?.[0]||g.slice(0,80)}」；底部列「${bar}」；欄位提示「${hint.slice(-34)}」`,/本段合格/.test(g)&&!/不知道就填 0/.test(hint)&&/上游壓降沒有填，要在 2\.49% 以內/.test(g)&&/上游未填/.test(bar),v==null?await p.shot('V13-upstream','#f2 .fld:has(#f2-up),#r2 .plate'):undefined)}
+  // 3.0 存的「0」分不出是真的 0 還是不知道，更新後要變成留白；3.1 起自己填的 0 要保留
+  for(const [ver,want] of [[2,''],[3,'0']]){await p.ev(`(()=>{const s=JSON.parse(localStorage.getItem('twc.inputs'));s.v=${ver};s.f2.up='0';localStorage.setItem('twc.inputs',JSON.stringify(s))})()`);await p.reload();await p.ev(HELP);await p.ev(`T.go('motor')`);const g=await p.ev(`document.querySelector('#f2-up').value`);R('V13',`沿用${ver===2?' 3.0':' 3.1'} 版存的「0」`,want===''?'變成留白':'保留 0',g===''?'留白':g,g===want)}
   await p.ev(`T.set('#f2',{up:'0',dist:'100'})`);const v12=await p.ev(`(()=>{const e=document.querySelector('#r2 .alarm');return {t:e.textContent,c:getComputedStyle(e).color,bar:document.querySelector('#bar span').className}})()`);R('V12','14 mm² 拉 100 m','紅字說明超標，底部列同步變紅',v12.t+'｜'+v12.c+'｜底部列 '+v12.bar,/超過 3%/.test(v12.t)&&v12.bar==='red');
   const m16=await p.ev(`(()=>{const e=[...document.querySelectorAll('#r2 .basis li')].find(l=>/Y-△/.test(l.textContent));return {t:e?.textContent||'',v:!!e&&e.getClientRects().length>0}})()`);R('M16','馬達頁說明','看得到 Y-△、多段速不適用',m16.t,m16.v&&/Y-△ 起動、多段速/.test(m16.t));
   await p.ev(`T.set('#f2',{up:'5',dist:'5'})`);const m13=await p.ev(`[...document.querySelectorAll('#r2 .alarm')].map(e=>e.textContent)`);R('M13','上游 5%、只拉 5 m','不給線徑，並指出超過 5%',m13.join('｜').slice(0,200),/合計 5\.\d+%，超過 5%/.test(m13[0])&&!await p.ev(`!!document.querySelector('#r2 .big')`));
   // X02、X03
   await p.ev(`T.go('wire')`);await p.ev(`T.set('#f1',{mode:'pow',pc:'0',pr:'1650',unit:'W',volt:'110',phase:'1',pf:'1',n:'2'})`);for(const [t,n] of [['wire','線徑配管'],['lookup','查電流']]){await p.ev(`T.go('${t}')`);await wait(30);const has=await p.ev(`/壓降/.test(T.text('#s-${t}'))`);R('X02',n+'頁','說明「沒有計入壓降，長距離要另外檢查」',has?'有說明':'整頁沒有提到壓降',has,t==='wire'?await p.shot('X02-wire-no-voltage-drop','#r1 .stats,#r1 .basis'):undefined)}
-  const tp=await p.ev(`(()=>{const s=document.querySelector('#f1-temp');return {o:[...s.options].map(o=>o.textContent).join('、'),h:s.closest('.fld').textContent.replace([...s.options].map(o=>o.textContent).join(''),'')}})()`);R('X03','周溫選單','說明超過 50°C 不適用',`選項 ${tp.o}；沒有其他說明`,/50/.test(tp.h));
+  const tp=await p.ev(`(()=>{const s=document.querySelector('#f1-temp');return {o:[...s.options].map(o=>o.textContent).join('、'),h:s.closest('.fld').textContent.replace([...s.options].map(o=>o.textContent).join(''),'')}})()`);R('X03','周溫選單','說明超過 50°C 不適用',tp.h.replace(/^環境周溫/,'')||'沒有說明',/50/.test(tp.h));
   // V14：很接近限制時的顯示
   await p.ev(`T.go('motor')`);const shows=[];for(const d of ['74.75','75','75.25']){await p.ev(`T.set('#f2',{up:'0',pf:'0.6',src:'man',amps:'40',dist:'${d}'})`);shows.push(await p.ev(`document.querySelectorAll('#r2 .plate .mid')[1].textContent+(document.querySelector('#r2 .alarm.red')?' 不合格':' 合格')`))}R('V14','74.75／75／75.25 m','2.99% 合格、3.00% 合格、3.01% 不合格',shows.join('、'),shows.join()==='2.99% 合格,3.00% 合格,3.01% 不合格');
   // 觀察：不影響對錯、但容易看不懂的顯示

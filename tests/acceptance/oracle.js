@@ -79,13 +79,15 @@ function dropPct(x,id,I){ // 壓降：簡化公式（三相 30.8、單相 35.6�
   const z=(three?Math.sqrt(3):2)*I*L*(R*x.pf+X*Math.sqrt(1-x.pf*x.pf));
   return {simple,z,v:Math.max(simple,z),pct:Math.max(simple,z)/x.volt*100};
 }
+// 馬達規格的 kW 與馬力慣用對照；不在這張表、也不在官方表的馬力，就是「表裡沒有」
+const KW={.125:.167,.2:.25,.25:.333,.4:.5,.55:.75,.75:1,1.1:1.5,1.5:2,2.2:3,3.7:5,5.5:7.5,7.5:10,11:15,15:20,18.5:25,22:30,30:40,37:50,45:60,55:75,75:100,90:125,110:150,150:200};
 function motor(x,full=true){
-  const kw=x.unit==='HP'?x.power*.746:x.power,hp=kw/.746,near=HP[x.phase].find(h=>Math.abs(hp-h)<=h*.08);
+  const kw=x.unit==='HP'?x.power*.746:x.power,name=x.unit==='HP'?x.power:KW[x.power],near=HP[x.phase].includes(name)?name:null;
   const fla=near==null?null:tableAmps(x.phase,x.volt,near,full);
   const calc=kw*1000/((x.phase===3?Math.sqrt(3):1)*x.volt*x.pf*x.eff);
   const I=x.src==='man'?x.amps:x.src==='table'&&fla!=null?fla:calc,need=1.25*Math.max(I,fla??0),n=x.phase===3?3:2; // 第 214 條
-  const okA=id=>{const c=ampacity(x,id,n);return c!=null&&c>=need-tol},okV=id=>{const p=dropPct(x,id,I).pct;return p<=3+tol&&p+x.up<=5+tol}; // 第 7 條
+  const okA=id=>{const c=ampacity(x,id,n);return c!=null&&c>=need-tol},okV=id=>{const p=dropPct(x,id,I).pct;return p<=3+tol&&p+(x.up??0)<=5+tol}; // 第 7 條
   const list=ORDER.slice(2),wire=list.find(id=>okA(id)&&okV(id))??null;
   return {fla,calc,I,need,wire,byAmp:list.find(okA)??null,byDrop:list.find(okV)??null,drop:id=>dropPct(x,id,I),okA,okV,pipe:wire&&conduit(x,wire,n,wire)};
 }
-module.exports={D,CU,ORDER,RATINGS,HP,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};
+module.exports={D,CU,ORDER,RATINGS,HP,KW,baseTemp,tableOf,tempFactor,ampacity,protects,conduit,indoor,motor,tableAmps,dropPct,areaOf};

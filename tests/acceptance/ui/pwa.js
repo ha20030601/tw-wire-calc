@@ -28,5 +28,5 @@ main('pwa',{},async({B,R})=>{await start();try{let p=await B.page({width:390,mob
   const inp=await p.ev(`document.querySelector('#f1-ic').value`);R('D07','改版後使用者輸入','保留',inp,inp==='24');
   R('D02','整段操作的程式錯誤','0',p.log.errors.join('|')||'0',p.log.errors.length===0);await p.close();
   // 無 JavaScript
-  const q=await B.page({width:390,js:false});await q.go(U);await wait(300);await q.shot('D17-no-javascript');const {root}=await q.S('DOM.getDocument',{depth:-1}),{outerHTML}=await q.S('DOM.getOuterHTML',{nodeId:root.nodeId});R('D17','停用 JavaScript','顯示提示或說明',/<noscript/i.test(outerHTML)?'有 noscript 提示':'沒有任何提示：看得到空的表單，但不會有結果',/<noscript/i.test(outerHTML));await q.close();
+  const q=await B.page({width:390,js:false});await q.go(U);await wait(300);await q.shot('D17-no-javascript');const {root}=await q.S('DOM.getDocument',{depth:-1}),{outerHTML}=await q.S('DOM.getOuterHTML',{nodeId:root.nodeId});const box=async s=>{const {nodeId}=await q.S('DOM.querySelector',{nodeId:root.nodeId,selector:s});if(!nodeId)return null;try{return (await q.S('DOM.getBoxModel',{nodeId})).model.height}catch{return 0}},msg=await box('.nojs'),form=await box('main'),said=(outerHTML.match(/<p class="nojs">([^<]*)/)||[])[1];R('D17','停用 JavaScript','看得到說明，不顯示不會動的表單',msg?`顯示「${said}」，表單${form?'還在':'已隱藏'}`:'沒有任何提示',msg>0&&!form);await q.close();
 }finally{try{await stop()}catch{}}});

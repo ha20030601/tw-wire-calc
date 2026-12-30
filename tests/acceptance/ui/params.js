@@ -16,6 +16,8 @@ const p=await page({url:URL+'#params'});await B.send('Browser.setDownloadBehavio
   for(const [n,f,k] of [['少一張表',q=>{delete q.amp.metal75},76],['少周溫表',q=>{delete q.temp},15],['少 updatedAt',q=>{delete q.updatedAt},1]]){const d=await imp(mod(f));const m=d?.b.match(/檔案沒有的 (\d+) 項/);R('R12','缺欄位：'+n,'說明會用預設值補上，按下套用前不生效',(d?.b||'').slice(0,120),!!m&&await saved()===base,{缺少項數:m&&+m[1]});await btn('')}
   // R12 params 全空
   {const d=await imp('{"app":"tw-wire-calc","params":{}}');R('R12','params 是空物件','說明缺少並用預設補上',(d?.b||'').slice(0,120),/檔案沒有的/.test(d?.b||''));await btn('')}
+  // 3.0 版匯出的檔案：沒有馬達新欄位與 60% 欄，管內面積改過
+  {const d=await imp(mod(q=>{q.rev=2;q.motor3=q.motor3.map(m=>m.slice(0,4));q.motor1=q.motor1.map(m=>m.slice(0,3));for(const k in q.pipes)q.pipes[k].forEach(p=>delete p.a60);q.pipes.pvc[7].area=5000}));const said=d?.b||'';await btn('yes');const v=JSON.parse(await saved());R('R12','匯入 3.0 版匯出的檔案','補上新欄位；改過的管內面積照 60% 換算',`${(said.match(/檔案沒有的 \d+ 項/)||[''])[0]}；三相 200 V 5 HP ${v.motor3[6][5]} A、PVC 80 mm 60% 面積 ${v.pipes.pvc[7].a60}`,/檔案沒有的 \d+ 項/.test(said)&&v.motor3[6][5]===15.4&&v.pipes.pvc[7].a60===3000&&v.pipes.pvc[6].a60===2115);await p.ev(`document.querySelector('#b-reset').click()`);await wait(60);await btn('yes')}
   // 惡意內容
   {const d=await imp(mod(q=>q.label='<img src=x onerror=window.__x=1>'));await btn('yes');await wait(60);const g=await p.ev(`({x:window.__x||0,imgs:document.querySelectorAll('img').length,law:T.text('[data-law]')})`);R('B10','匯入檔的版本名稱夾帶 HTML','只當文字顯示',g.law.slice(0,70),!g.x&&!g.imgs);await p.ev(`document.querySelector('#b-reset').click()`);await wait(60);await btn('yes')}
   {const evil='{"app":"tw-wire-calc","params":{"__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":1}}}}';await imp(evil);await btn('');const g=await p.ev(`({}).polluted===undefined`);R('B10','匯入檔夾帶 __proto__','不影響程式',g?'程式沒有受影響':'物件原型被改動',g)}
@@ -25,6 +27,8 @@ const p=await page({url:URL+'#params'});await B.send('Browser.setDownloadBehavio
   // 用畫面解鎖、修改、儲存，再匯出真的檔案、恢復預設、用檔案匯回
   await p.ev(`T.go('params')`);await p.ev(`document.querySelector('#b-unlock').click()`);await wait(80);await p.ev(`[...document.querySelectorAll('#secs details')].forEach(d=>d.open=true)`);await wait(150);
   for(const [k,v] of [['amp/pvc60/5.5mm2/0','27'],['temp/40/c60','0.9'],['rule/vdLimit','4'],['rule/motorK','1.3'],['wires/5.5mm2/nfbMax','40'],['motor3/9/1','41'],['same/pvc/4/3','35'],['earth/2/1','8mm2'],['label','工地版 115']])await p.ev(`(()=>{const e=document.querySelector('#secs [data-p="${k}"]');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+  // 改管內徑時 60% 面積要跟著變；改完再填回官方數字
+  {const set=(k,v)=>p.ev(`(()=>{const e=document.querySelector('#secs [data-p="${k}"]');if(!e)return '沒有這一欄';e.value='${v}';e.dispatchEvent(new Event('input',{bubbles:true}));return document.querySelector('#secs [data-p="pipes/pvc/7/a60"]')?.value||'沒有這一欄'})()`),a=await set('pipes/pvc/7/@d','80');await set('pipes/pvc/7/area','4730');const b=await set('pipes/pvc/7/a60','2808');R('R10','改 PVC 80 mm 管內徑','60% 面積跟著換算，也能單獨修改',`內徑 80 mm → ${a}；改回官方值 → ${b}`,a==='3016'&&b==='2808')}
   await p.ev(`document.querySelector('#bar [data-act=save]').click()`);await wait(80);let d=await dlg();if(d)await btn('yes');const custom=await saved();R('R10','畫面上修改 9 項並儲存','全部寫入',`${C.diff(D,JSON.parse(custom)).length} 項不同`,C.diff(D,JSON.parse(custom)).length===9);
   await p.ev(`document.querySelector('#b-export').click()`,{user:true});let file;for(let i=0;i<40&&!file;i++){await wait(100);file=fs.readdirSync(dl).find(f=>f.endsWith('.json'))}
   const text=file?fs.readFileSync(path.join(dl,file),'utf8'):'';R('R14','匯出真的下載檔案','電工參數_日期.json',file||'沒有檔案',/^電工參數_\d{4}-\d\d-\d\d\.json$/.test(file||''));
@@ -40,7 +44,7 @@ const p=await page({url:URL+'#params'});await B.send('Browser.setDownloadBehavio
   const look=await tags('lookup','#r4'),wirep=await tags('wire','#r1'),mot=await tags('motor','#r2');await p.shot('R16-motor-custom','#r2 .stats,#r2 .basis');
   await p.ev(`T.go('table')`);await wait(60);const tab=await p.ev(`({row:[...document.querySelectorAll('#t1 tbody tr')].find(r=>r.children[0].textContent==='5.5 mm²').textContent,all:T.text('#s-table'),marks:/自訂參數|使用者修改|自訂值|自訂/.test(T.text('#s-table'))})`);await p.shot('L12-table-custom','#f3,#t1 .scroll');
   const L=(id,n,l,re)=>{const x=l.find(t=>re.test(t));R(id,n,'標示「自訂參數」',x?.slice(0,90)||'找不到',/^自訂參數/.test(x||''))};
-  L('L12','查電流：5.5 mm² 改 27 A',look,/表列安培容量/);R('L12','速查表：5.5 mm² 改 27 A','標示自訂',`${tab.row.slice(0,14)}…；頁面${tab.marks?'有':'沒有'}自訂標示，仍寫「規則表二五～五」`,tab.marks);
+  L('L12','查電流：5.5 mm² 改 27 A',look,/表列安培容量/);R('L12','速查表：5.5 mm² 改 27 A','標示自訂',`${tab.row.slice(0,14)}…；頁面${tab.marks?'有':'沒有'}自訂標示`,tab.marks);
   L('R16','線徑配管：5.5 mm² 改 27 A',wirep,/安全電流：表二五/);L('R16','馬達：1.25 倍改 1.3、15 HP 改 41 A',mot,/滿載電流的/);L('R16','馬達：壓降上限改 4%',mot,/本段不超過/);
   const st=await p.ev(`(T.go('params'),T.text('#p-state'))`);R('R16','法規參數頁說明目前是自訂','說明有幾項不同',st,/目前使用自訂參數/.test(st));
   R('R10','程式錯誤','0',String(p.log.errors.length),p.log.errors.length===0);

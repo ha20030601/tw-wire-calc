@@ -6,7 +6,7 @@ const DEF={wire:{mode:'amp',ic:'0',ir:'0',pc:'0',pr:'0',unit:'kW',volt:'220',pha
 const F={wire:'#f1',motor:'#f2',lookup:'#f4'};
 const READ={wire:`(()=>{const t=s=>T.text(s),st=[...document.querySelectorAll('#r1 .stats>div')].map(d=>d.textContent.replace(/\\u00a0/g,' ')),dl=Object.fromEntries([...document.querySelectorAll('#r1 .rows>div')].map(d=>[d.children[0].textContent,d.children[1].textContent.replace(/\\u00a0/g,' ')]));
   return {st,wire:document.querySelector('#r1 .big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:t('#r1 .plate'),pipe:t('#r1 .pipe .mid'),pct:t('#r1 .pipe b'),dl,all:t('#r1'),bar:t('#bar')}})()`,
- motor:`(()=>{const P=[...document.querySelectorAll('#r2 .plate')];return {st:[...document.querySelectorAll('#r2 .stats>div')].map(d=>d.textContent.replace(/\\u00a0/g,' ')),mid:P[0]?[...P[0].querySelectorAll('.mid')].map(e=>e.textContent):[],alarm:P[0]?[...P[0].querySelectorAll('.alarm')].map(e=>e.textContent.replace(/\\u00a0/g,' ')).join('；'):'',red:!!P[0]?.querySelector('.alarm.red'),wire:P[1]?.querySelector('.big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:P[1]?.textContent||'',pipe:T.text('#r2 .pipe .mid'),bar:T.text('#bar')}})()`,
+ motor:`(()=>{const P=[...document.querySelectorAll('#r2 .plate')];return {st:[...document.querySelectorAll('#r2 .stats>div')].map(d=>d.textContent.replace(/\\u00a0/g,' ')),mid:P[0]?[...P[0].querySelectorAll('.mid')].map(e=>e.textContent):[],alarm:P[0]?[...P[0].querySelectorAll('.alarm')].map(e=>e.textContent.replace(/\\u00a0/g,' ')).join('；'):'',red:!!P[0]?.querySelector('.alarm.red'),wire:P[1]?.querySelector('.big')?.firstChild.textContent.replace(/\\u00a0/g,' ')||null,plate:P[1]?.textContent||'',pipe:T.text('#r2 .pipe .mid'),all:T.text('#r2'),bar:T.text('#bar')}})()`,
  lookup:`(()=>({cap:document.querySelector('#r4 .big')?.firstChild.textContent||null,plate:T.text('#r4 .plate'),nfb:[...document.querySelectorAll('#r4 tbody tr')].map(r=>r.children[1].textContent.replace(/\\u00a0/g,' ')),bar:T.text('#bar')}))()`};
 const n=s=>{const m=String(s).match(/-?\d+(\.\d+)?/);return m?+m[0]:null},near=(a,b,t)=>a!=null&&Math.abs(a-b)<=t;
 function judge(c,g){const w=c.want,bad=[],got={},ck=(k,ok,v)=>{got[k]=v;if(!ok)bad.push(k)};
@@ -24,7 +24,7 @@ function judge(c,g){const w=c.want,bad=[],got={},ck=(k,ok,v)=>{got[k]=v;if(!ok)b
     if(w.I!=null)ck('I',near(n(g.st[0].replace('額定運轉電流 I','')),w.I,.051),n(g.st[0].replace('額定運轉電流 I','')));
     if(w.need!=null)ck('need',near(n(g.st[1].replace('導線至少 1.25 倍','')),w.need,.051),n(g.st[1].replace('導線至少 1.25 倍','')));
     if(w.v!=null)ck('v',near(n(g.mid[0]),w.v,.0051),n(g.mid[0]));if(w.pct!=null)ck('pct',near(n(g.mid[1]),w.pct,.0051),n(g.mid[1]));
-    if(w.ok!=null)ck('ok',!g.red===w.ok,g.alarm);if('wire' in w)ck('wire',g.wire===w.wire,g.wire??g.plate.slice(0,30));if(w.pipe!=null)ck('pipe',n(g.pipe)===w.pipe,n(g.pipe));
+    if(w.ok!=null)ck('ok',!g.red===w.ok,g.alarm);if('wire' in w)ck('wire',g.wire===w.wire,g.wire??g.plate.slice(0,30));if(w.pipe!=null)ck('pipe',n(g.pipe)===w.pipe,n(g.pipe));if(w.text)ck('text',w.text.test(g.all),g.alarm);
   }else{
     if(w.none){ck('未列訊息',w.none.test(g.plate)&&!g.cap,g.plate.slice(0,60));return {bad,got}}
     ck('cap',+g.cap===w.cap,+g.cap);ck('nfb',JSON.stringify(g.nfb.map(n))===JSON.stringify(w.nfb),g.nfb);
