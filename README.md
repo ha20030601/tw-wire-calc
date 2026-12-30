@@ -22,7 +22,7 @@
 ```
 node tests/serve.js            # 本機預覽 http://localhost:8765
 node tests/run.js              # 計算、法規附表、回報內容的測試
-node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與 Edge
+node tests/acceptance/run.js   # 驗收測試，約 2 分鐘，需要 Chrome 與 Edge。加 --preview 會連目前分支的預覽站一起測
 ```
 
 畫面測試：啟動本機預覽後開 http://localhost:8765/__test ，約 30 秒。
