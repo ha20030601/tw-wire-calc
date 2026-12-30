@@ -70,6 +70,8 @@ section('線徑查電流：自訂參數不冒充法規', () => {
   const Q = C.clone(P); Q.amp.pvc60['5.5mm2'][0] = 27; Q.temp['40'].c60 = .9; Q.wires['5.5mm2'].nfbMax = 40;
   const q = C.lookup(Q, { wire: '5.5mm2', ins: 'pvc', pipe: 'pvc', term: 75, temp: '40', m: 3 });
   eq('改過的數值標成自訂', [q.rows[0][2].tag, q.rows[1][2].tag, q.rows[2][2].tag, q.uses[0].why.tag], ['自訂', '法規', '自訂', '自訂']); eq('沒改過的仍是法規', LK({}).rows.map(x => x[2].tag), ['法規', '法規', '法規']);
+  const t = C.lookupTable(Q, { pipe: 'pvc', term: 75, temp: '35', m: 3 }), own = t.rows.filter(r => C.isOwn(r.pvc)).map(r => r.wire.id);
+  eq('整張表只標改過的那一格', own, ['5.5mm2']); eq('複製文字也標示', C.lookupTableText(Q, t).match(/（自訂）/g).length, 2);
 });
 section('雙向一致：查電流的容許值，反推回去必須合格；多一點就不合格', () => {
   const lvOk = (r, w) => r.wire && r.wire.i <= w.i;
@@ -84,8 +86,16 @@ section('雙向一致：查電流的容許值，反推回去必須合格；多�
     }
   }
 });
-section('整張速查表與單條查詢相同', () => {
-  for (const [pipe, term] of [['pvc', 75], ['emt', 60], ['rsg', 75], ['emt', 90]]) for (const temp of ['35', '45']) for (const m of [3, 5, 9, 30]) for (const r of C.lookupTable(P, { pipe, term, temp, m }).rows) for (const ins of ['pvc', 'xlpe']) eq(`${r.wire.id} ${ins} ${pipe} ${m} 條`, r[ins], LK({ wire: r.wire.id, ins, pipe, term, temp, m }).cap);
+section('整張速查表：每一格等於官方附表 × 係數', () => {
+  for (const [pipe, term] of [['pvc', 75], ['emt', 60], ['rsg', 75], ['emt', 90]]) for (const temp of ['35', '45']) for (const m of [3, 5, 9, 30]) {
+    const t = C.lookupTable(P, { pipe, term, temp, m }), text = C.lookupTableText(P, t);
+    for (const r of t.rows) for (const ins of ['pvc', 'xlpe']) {
+      const c = ins === 'pvc' || pipe === 'pvc' ? 60 : term, o = official.amp[pipe === 'pvc' ? 'pvc60' : 'metal' + c][r.wire.id][{ 3: 0, 5: 2, 9: 3, 30: 0 }[m]];
+      const want = o == null ? null : o * (m === 30 ? .45 : 1) * official.temp[temp][{ 60: 0, 75: 1, 90: 2 }[c]];
+      eq(`${r.wire.id} ${ins} ${pipe} ${m} 條`, r[ins].cap, want, 1e-9); eq('複製文字有這一格', text.includes(want == null ? '規則未列' : C.down(want) + ' A'), true);
+    }
+    eq('文字正常', [/undefined|NaN|null/.test(text), text.split('\n').length], [false, C.WIRES.length + 5]);
+  }
 });
 
 section('參數備份、匯入與舊版轉換', () => {
