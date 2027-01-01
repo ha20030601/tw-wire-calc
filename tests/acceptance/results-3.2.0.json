@@ -1,6 +1,6 @@
 {
  "版本": "3.2.0",
- "日期": "2026-12-30",
+ "日期": "2027-01-01",
  "環境": {
   "系統": "Windows_NT 10.0.26200",
   "瀏覽器": [
@@ -2003,7 +2003,7 @@
      "id": "V13",
      "what": "上游壓降：沒有動過（預設）",
      "want": "不可直接顯示合格，要說明上游未計入",
-     "got": "「安全電流 50.0 A 足夠，本段估算壓降沒有超過 3%。上游壓降沒有填，要在 2.49% 以內，合計才不超過 5%。」；底部列「壓降 2.50%・上游未填」；欄位提示「游合計不超過 5%。直接從變壓器或總開關接出、沒有上游幹線才填 0。」",
+     "got": "「安全電流 50.0 A 足夠，本段估算壓降沒有超過 3%。上游壓降沒有填，要在 2.49% 以內，合計才不超過 5%。」；底部列「估算壓降 2.50%・上游未填」；欄位提示「游合計不超過 5%。直接從變壓器或總開關接出、沒有上游幹線才填 0。」",
      "ok": true,
      "shot": "V13-upstream"
     },
@@ -2012,7 +2012,7 @@
      "id": "V13",
      "what": "上游壓降：清掉",
      "want": "不可直接顯示合格，要說明上游未計入",
-     "got": "「安全電流 50.0 A 足夠，本段估算壓降沒有超過 3%。上游壓降沒有填，要在 2.49% 以內，合計才不超過 5%。」；底部列「壓降 2.50%・上游未填」；欄位提示「游合計不超過 5%。直接從變壓器或總開關接出、沒有上游幹線才填 0。」",
+     "got": "「安全電流 50.0 A 足夠，本段估算壓降沒有超過 3%。上游壓降沒有填，要在 2.49% 以內，合計才不超過 5%。」；底部列「估算壓降 2.50%・上游未填」；欄位提示「游合計不超過 5%。直接從變壓器或總開關接出、沒有上游幹線才填 0。」",
      "ok": true
     },
     {
@@ -4221,7 +4221,7 @@
      "id": "R14",
      "what": "匯出真的下載檔案",
      "want": "電工參數_日期.json",
-     "got": "電工參數_2026-12-30.json",
+     "got": "電工參數_2027-01-01.json",
      "ok": true
     },
     {
@@ -4237,7 +4237,7 @@
      "id": "R14",
      "what": "記事本另存（UTF-8 BOM）的檔案",
      "want": "可以讀取",
-     "got": "套用這份設定？：適用法規：用戶用電設備裝置規則（工地版 115）／最後更新日期：2026-12-30 數值和目前完全相同。",
+     "got": "套用這份設定？：適用法規：用戶用電設備裝置規則（工地版 115）／最後更新日期：2027-01-01 數值和目前完全相同。",
      "ok": true
     }
    ]
@@ -4480,7 +4480,7 @@
      "id": "B07",
      "what": "勾選診斷資訊",
      "want": "只有版本、日期、瀏覽器、裝置、使用功能五項",
-     "got": "\n- 工具版本：3.2.0\n- 回報日期：2026-12-30\n- 瀏覽器：Chrome 159\n- 系統或裝置：Windows 電腦\n- 使用中的功能：線徑配管",
+     "got": "\n- 工具版本：3.2.0\n- 回報日期：2027-01-01\n- 瀏覽器：Chrome 159\n- 系統或裝置：Windows 電腦\n- 使用中的功能：線徑配管",
      "ok": true
     },
     {
@@ -4556,7 +4556,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "B09",
-     "what": "正式站 3.1.0：網路請求",
+     "what": "正式站 3.1.1：網路請求",
      "want": "沒有第三方、沒有上傳",
      "got": "共 5 筆，第三方 0 筆 ",
      "ok": true
@@ -4633,7 +4633,7 @@
      "id": "B10",
      "what": "20 萬字超長文字",
      "want": "可預覽與複製，網址不變長",
-     "got": "內容 200402 字、剪貼簿 200414 字、1079 ms、網址 183 字",
+     "got": "內容 200402 字、剪貼簿 200414 字、6776 ms、網址 183 字",
      "ok": true
     },
     {
@@ -4720,33 +4720,33 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D01",
-     "what": "正式站 3.1.0：http 自動轉 https",
+     "what": "正式站 3.1.1：憑證 wire.punkbull.win",
+     "want": "有效、名稱相符",
+     "got": "有效，TLSv1.3，Google Trust Services WE6，到期 2027-03-30（剩 88 天），DNS:wire.punkbull.win",
+     "ok": true
+    },
+    {
+     "在": "Chrome/159.0.8154.113",
+     "id": "D01",
+     "what": "正式站 3.1.1：憑證 tw-wire-calc.pages.dev",
+     "want": "有效、名稱相符",
+     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 88 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
+     "ok": true
+    },
+    {
+     "在": "Chrome/159.0.8154.113",
+     "id": "D01",
+     "what": "正式站 3.1.1：http 自動轉 https",
      "want": "301／308 到 https",
      "got": "301 https://wire.punkbull.win/",
      "ok": true
     },
     {
-     "在": "Chrome/159.0.8154.113",
-     "id": "D01",
-     "what": "正式站 3.1.0：憑證 wire.punkbull.win",
-     "want": "有效、名稱相符",
-     "got": "有效，TLSv1.3，Google Trust Services WE6，到期 2027-03-30（剩 90 天），DNS:wire.punkbull.win",
-     "ok": true
-    },
-    {
-     "在": "Chrome/159.0.8154.113",
-     "id": "D01",
-     "what": "正式站 3.1.0：憑證 tw-wire-calc.pages.dev",
-     "want": "有效、名稱相符",
-     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 90 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
-     "ok": true
-    },
-    {
      "在": "Edg/159.0.4402.78",
      "id": "D01",
      "what": "預覽站 3.2.0：憑證 feat-multicore.tw-wire-calc.pages.dev",
      "want": "有效、名稱相符",
-     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 90 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
+     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 88 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
      "ok": true
     },
     {
@@ -4760,17 +4760,17 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D01",
-     "what": "預覽站 3.2.0：憑證 feat-multicore.tw-wire-calc.pages.dev",
-     "want": "有效、名稱相符",
-     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 90 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
+     "what": "預覽站 3.2.0：http 自動轉 https",
+     "want": "301／308 到 https",
+     "got": "301 https://feat-multicore.tw-wire-calc.pages.dev/",
      "ok": true
     },
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D01",
-     "what": "預覽站 3.2.0：http 自動轉 https",
-     "want": "301／308 到 https",
-     "got": "301 https://feat-multicore.tw-wire-calc.pages.dev/",
+     "what": "預覽站 3.2.0：憑證 feat-multicore.tw-wire-calc.pages.dev",
+     "want": "有效、名稱相符",
+     "got": "有效，TLSv1.3，Let's Encrypt YE2，到期 2027-03-30（剩 88 天），DNS:*.tw-wire-calc.pages.dev, DNS:tw-wire-calc.pages.dev",
      "ok": true
     }
    ]
@@ -4787,9 +4787,9 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D02",
-     "what": "正式站 3.1.0：首次載入",
+     "what": "正式站 3.1.1：首次載入",
      "want": "畫面正常、沒有錯誤",
-     "got": "載入 819 ms、傳輸 125 KB、版本 3.1.0、錯誤 0",
+     "got": "載入 2454 ms、傳輸 126 KB、版本 3.1.1、錯誤 0",
      "ok": true
     },
     {
@@ -4797,7 +4797,7 @@
      "id": "D02",
      "what": "預覽站 3.2.0：首次載入",
      "want": "畫面正常、沒有錯誤",
-     "got": "載入 255 ms、傳輸 140 KB、版本 3.2.0、錯誤 0",
+     "got": "載入 1493 ms、傳輸 140 KB、版本 3.2.0、錯誤 0",
      "ok": true
     },
     {
@@ -4805,7 +4805,7 @@
      "id": "D02",
      "what": "預覽站 3.2.0：首次載入",
      "want": "畫面正常、沒有錯誤",
-     "got": "載入 276 ms、傳輸 140 KB、版本 3.2.0、錯誤 0",
+     "got": "載入 831 ms、傳輸 140 KB、版本 3.2.0、錯誤 0",
      "ok": true
     },
     {
@@ -4813,7 +4813,7 @@
      "id": "D02",
      "what": "首次載入",
      "want": "畫面正常、沒有錯誤",
-     "got": "464 ms，標題「電工線徑、安全電流、壓降與配管管徑計算器」，錯誤 0",
+     "got": "854 ms，標題「電工線徑、安全電流、壓降與配管管徑計算器」，錯誤 0",
      "ok": true
     },
     {
@@ -4839,7 +4839,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D03",
-     "what": "正式站 3.1.0：Android 安裝所需欄位（只驗條件，沒有在實機安裝）",
+     "what": "正式站 3.1.1：Android 安裝所需欄位（只驗條件，沒有在實機安裝）",
      "want": "名稱、192／512 圖示、standalone",
      "got": "線徑計算／standalone／192x192 any、512x512 any、512x512 maskable",
      "ok": true
@@ -4882,7 +4882,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D04",
-     "what": "正式站 3.1.0：桌面 Chrome 可安裝條件",
+     "what": "正式站 3.1.1：桌面 Chrome 可安裝條件",
      "want": "沒有錯誤",
      "got": "manifest 錯誤 0、可安裝性錯誤 0 []",
      "ok": true
@@ -4917,7 +4917,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D05",
-     "what": "正式站 3.1.0：關掉瀏覽器、斷網後重開",
+     "what": "正式站 3.1.1：關掉瀏覽器、斷網後重開",
      "want": "照常開啟並能計算",
      "got": "其他網站 net::ERR_NAME_NOT_RESOLVED；本站 14 mm²絞線",
      "ok": true,
@@ -4995,9 +4995,9 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D06",
-     "what": "正式站 3.1.0：HTTPS 下的 Service Worker",
+     "what": "正式站 3.1.1：HTTPS 下的 Service Worker",
      "want": "已啟用",
-     "got": "{\"scope\":\"https://wire.punkbull.win/\",\"keys\":[\"wire-calc-3.1.0\"]}",
+     "got": "{\"scope\":\"https://wire.punkbull.win/\",\"keys\":[\"wire-calc-3.1.1\"]}",
      "ok": true
     },
     {
@@ -5172,7 +5172,7 @@
     {
      "在": "Edg/159.0.4402.78",
      "id": "D09",
-     "what": "320×568",
+     "what": "360×640",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2134 個元件都正常",
      "ok": true
@@ -5180,7 +5180,7 @@
     {
      "在": "Edg/159.0.4402.78",
      "id": "D09",
-     "what": "360×640",
+     "what": "320×568",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2134 個元件都正常",
      "ok": true
@@ -5204,19 +5204,19 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D09",
-     "what": "360×640",
-     "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
-     "got": "2134 個元件都正常",
-     "ok": true
-    },
-    {
-     "在": "Chrome/159.0.8154.113",
-     "id": "D09",
      "what": "320×568",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2134 個元件都正常",
      "ok": true,
      "shot": "D09-320px"
+    },
+    {
+     "在": "Chrome/159.0.8154.113",
+     "id": "D09",
+     "what": "360×640",
+     "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
+     "got": "2134 個元件都正常",
+     "ok": true
     },
     {
      "在": "Chrome/159.0.8154.113",
@@ -5350,7 +5350,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D13",
-     "what": "正式站 3.1.0：GitHub Actions 工作流程數",
+     "what": "正式站 3.1.1：GitHub Actions 工作流程數",
      "want": "（記錄用）",
      "got": "0 個",
      "ok": true
@@ -5369,7 +5369,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D14",
-     "what": "正式站 3.1.0：回應標頭",
+     "what": "正式站 3.1.1：回應標頭",
      "want": "不被改寫、不可被嵌入、關閉定位相機麥克風",
      "got": "cache-control: public, max-age=0, must-revalidate, no-transform；x-frame-options: DENY；referrer-policy: no-referrer；permissions-policy: geolocation=(), camera=(), microphone=()；x-content-type-options: nosniff",
      "ok": true
@@ -5377,9 +5377,17 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D14",
-     "what": "正式站 3.1.0：main 最新提交的部署結果",
+     "what": "正式站 3.1.1：main 最新提交的部署結果",
      "want": "success",
-     "got": "666b829：Cloudflare Pages success，2026-12-30T11:43:25Z",
+     "got": "97c10a3：Cloudflare Pages success，2027-01-01T11:01:01Z",
+     "ok": true
+    },
+    {
+     "在": "Edg/159.0.4402.78",
+     "id": "D14",
+     "what": "預覽站 3.2.0：feat/multicore 最新提交的部署結果",
+     "want": "success",
+     "got": "7f1683f：Cloudflare Pages success，2027-01-01T11:05:59Z",
      "ok": true
     },
     {
@@ -5391,14 +5399,6 @@
      "ok": true
     },
     {
-     "在": "Edg/159.0.4402.78",
-     "id": "D14",
-     "what": "預覽站 3.2.0：feat/multicore 最新提交的部署結果",
-     "want": "success",
-     "got": "9ca241e：Cloudflare Pages success，2026-12-30T11:52:08Z",
-     "ok": true
-    },
-    {
      "在": "Chrome/159.0.8154.113",
      "id": "D14",
      "what": "預覽站 3.2.0：回應標頭",
@@ -5411,7 +5411,7 @@
      "id": "D14",
      "what": "預覽站 3.2.0：feat/multicore 最新提交的部署結果",
      "want": "success",
-     "got": "9ca241e：Cloudflare Pages success，2026-12-30T11:52:08Z",
+     "got": "7f1683f：Cloudflare Pages success，2027-01-01T11:05:59Z",
      "ok": true
     }
    ]
@@ -5428,7 +5428,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D15",
-     "what": "正式站 3.1.0：網站檔案 ⇄ GitHub main",
+     "what": "正式站 3.1.1：網站檔案 ⇄ GitHub main",
      "want": "網站檔案雜湊相同",
      "got": "首頁、sw.js、manifest、圖示全部相同；404 頁被 Cloudflare 多插入一段偵測程式",
      "ok": true
@@ -5463,7 +5463,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D16",
-     "what": "正式站 3.1.0：打錯網址",
+     "what": "正式站 3.1.1：打錯網址",
      "want": "狀態 404，顯示自訂說明頁",
      "got": "404 找不到這個頁面｜線徑計算",
      "ok": true
@@ -5471,7 +5471,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D16",
-     "what": "正式站 3.1.0：/index.html",
+     "what": "正式站 3.1.1：/index.html",
      "want": "轉到首頁",
      "got": "308 /",
      "ok": true
@@ -5479,7 +5479,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D16",
-     "what": "正式站 3.1.0：斷網時打錯網址",
+     "what": "正式站 3.1.1：斷網時打錯網址",
      "want": "不是白畫面",
      "got": "電工線徑、安全電流、壓降與配管管徑計算器",
      "ok": true
@@ -5637,14 +5637,6 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D18",
-     "what": "844×390 橫向",
-     "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
-     "got": "2134 個元件都正常",
-     "ok": true
-    },
-    {
-     "在": "Chrome/159.0.8154.113",
-     "id": "D18",
      "what": "640×360 橫向",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2134 個元件都正常",
@@ -5653,7 +5645,15 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D18",
-     "what": "915×412 橫向",
+     "what": "844×390 橫向",
+     "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
+     "got": "2134 個元件都正常",
+     "ok": true
+    },
+    {
+     "在": "Chrome/159.0.8154.113",
+     "id": "D18",
+     "what": "1024×768 橫向",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2098 個元件都正常",
      "ok": true
@@ -5661,7 +5661,7 @@
     {
      "在": "Chrome/159.0.8154.113",
      "id": "D18",
-     "what": "1024×768 橫向",
+     "what": "915×412 橫向",
      "want": "沒有溢出、截斷、過小按鈕、底部列遮擋",
      "got": "2098 個元件都正常",
      "ok": true
@@ -5969,7 +5969,7 @@
      "id": "X04",
      "what": "72 條導線＋地線，以慢 4 倍的處理器估算",
      "want": "輸入後 0.5 秒內更新",
-     "got": "132 ms",
+     "got": "140 ms",
      "ok": true
     }
    ]
