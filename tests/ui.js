@@ -92,6 +92,20 @@
     p.close(); const again = await open(); ok('選擇有存起來', again.q('#f2').elements.core.value === '4' && again.q('#f1').elements.core.value === '3'); again.close();
   }
 
+  // 馬達壓降是估算：每一種結果都要標示，畫面與底部列不能寫合格，也不能有沒標「估算」的壓降數字
+  async function motor() {
+    const p = await open(), P = p.C.defaults(), base = { phase: '3', volt: '220', power: '15', unit: 'HP', pf: '0.85', eff: '0.88', src: 'table', dist: '60', up: '0', pipe: 'pvc', ins: 'pvc', temp: '35', wire: '14mm2' }; await p.go('motor');
+    for (const [name, x, says, bar] of [
+      ['沒超過、上游不知道', { up: '' }, /^安全電流 50\.0 A 足夠，本段估算壓降沒有超過 3%。$/, /^估算壓降 2\.50%・上游未填$/], ['沒超過、上游填 0', {}, /^安全電流 50\.0 A 足夠，估算壓降沒有超過 3%，加上游沒有超過 5%。$/, /^估算壓降 2\.50%・占積率/],
+      ['超過 3%', { dist: '100' }, /^估算壓降 4\.17% 超過 3%，線徑太小。$/, /^檢核的 14 mm² 估算壓降 4\.17%$/], ['加上游超過 5%', { up: '2.6' }, /^估算壓降加上游 2\.6% 合計 5\.10%，超過 5%。$/, /^檢核的 14 mm² 估算壓降 2\.50%$/],
+      ['電流不足', { dist: '10', wire: '5.5mm2' }, /^電流不足：/, /^檢核的 5\.5 mm² 電流不足$/], ['單條線徑不夠', { dist: '3000' }, /^估算壓降 [\d.]+% 超過 3%/, /^請改並聯或分管$/]]) {
+      p.set('#f2', { ...base, ...x }); const t = p.text('#r2'), b = p.text('#bar span'), v = { ...base, ...x }, r = p.C.motor(P, { ...v, phase: 3, volt: 220, power: 15, pf: .85, eff: .88, amps: 0, dist: +v.dist, up: v.up === '' ? null : +v.up, term: 75 });
+      ok(name + ' 說明', says.test(p.text('#r2 .alarm'))); ok(name + ' 底部列', bar.test(b)); ok(name + ' 欄名', p.all('#r2 .pair p:first-child').map(e => e.textContent).join() === '估算電壓降,估算百分比' && /壓降是工程估算，不保證符合法規。/.test(p.text('#r2 .plate')) && /估算壓降 ≤\u00a03%/.test(p.q('#r2 .rows').textContent));
+      ok(name + ' 數字', p.all('#r2 .pair .mid').map(e => e.textContent.replace(/\u00a0/g, ' ')).join() === `${r.test.v.toFixed(2)} V,${r.test.pct.toFixed(2)}%`); ok(name + ' 不寫合格、壓降數字都標估算', !/合格|超標|(?<!估算電?|上游)壓降 ?[\d≤]/.test(t + b));
+    }
+    p.set('#f2', { ...base, up: '' }); p.q('#bar [data-copy]').click(); await wait(20); ok('複製的文字相同標示', /估算壓降 5\.51 V（2\.50%）本段沒有超過上限/.test(p.log.copied.at(-1)) && !/合格/.test(p.log.copied.at(-1))); p.close();
+  }
+
   async function report() {
     const p = await open(), { q, set, log, shown } = p, F = q('#f5');
     set('#f1', { ic: '43.21' }); set('#f2', { dist: '77.7' }); set('#f4', { wire: '38mm2', ins: 'xlpe', pipe: 'emt', m: '6' }); // 特殊數字，用來找有沒有偷偷附上
@@ -150,7 +164,7 @@
   }
 
   const lines = [], out = document.querySelector('#out');
-  for (const [name, run] of [['查電流', lookup], ['多芯電纜', cable], ['問題回報', report], ['參數與備份', params], ['排版', layout]]) {
+  for (const [name, run] of [['查電流', lookup], ['馬達壓降', motor], ['多芯電纜', cable], ['問題回報', report], ['參數與備份', params], ['排版', layout]]) {
     localStorage.clear(); where = name; const n = count, b = bad.length, t = performance.now();
     try { await run(); } catch (e) { bad.push(`${name}：${e.message}`); }
     lines.push(`${bad.length === b ? '✓' : '✗'} ${name}（${count - n} 項，${Math.round(performance.now() - t)} ms）`); out.textContent = lines.join('\n'); await wait(0);

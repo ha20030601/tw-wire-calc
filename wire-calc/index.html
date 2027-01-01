@@ -933,7 +933,7 @@ const num=s=>{
   if(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t))t=t.replace(/,/g,'');else if(/^(\d*,\d{0,2}|0?,\d+)$/.test(t))t=t.replace(',','.');
   return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN;
 };
-const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
+const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/≤ (?=\d)/g,'≤\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
 const n1=v=>v.toLocaleString('en-US',{maximumFractionDigits:1}),mult=f=>'×'+(Number.isInteger(C.round(f*10,6))?f.toFixed(1):f.toFixed(2));
 
 /* ---- 參數讀寫 ---- */
@@ -1357,8 +1357,8 @@ function drawBar(){
   let big='請先填好輸入欄位',sub='',red=false;
   if(r?.wire){
     big=`${r.wire.name}・${r.pipe.size?`${r.x.pipe.toUpperCase()} ${r.pipe.size.mm} mm`:'請分管'}`;
-    if(t&&!(t.okA&&t.okV&&t.okMin)){sub=`檢核的 ${t.wire.name} ${[!t.okV&&`壓降 ${t.pct.toFixed(2)}%`,!t.okA&&'電流不足',t.okA&&t.okV&&'低於最小線徑'].filter(Boolean).join('，')}`;red=true}
-    else sub=[t?`壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,t&&r.x.up==null?'上游未填':r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
+    if(t&&!(t.okA&&t.okV&&t.okMin)){sub=`檢核的 ${t.wire.name} ${[!t.okV&&`估算壓降 ${t.pct.toFixed(2)}%`,!t.okA&&'電流不足',t.okA&&t.okV&&'低於最小線徑'].filter(Boolean).join('，')}`;red=true}
+    else sub=[t?`估算壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,t&&r.x.up==null?'上游未填':r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
   }else if(r){big='超出單條導線範圍';sub='請改並聯或分管';red=true}
   bar.innerHTML=nb(`<a href="${tab==='motor'?'#r2':'#r1'}" data-jump><strong>${esc(big)}</strong><span class="${red?'red':''}">${esc(sub)}</span></a><button class="btn" type="button" data-copy>複製結果</button>`);
 }

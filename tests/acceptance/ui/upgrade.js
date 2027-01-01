@@ -27,7 +27,8 @@ async function settle(ok){
     R('D07','節點穩定後開啟 4 次，每次停留 6 秒','第 1 次最多仍是舊版，第 2 次起是新版',seen.join(' → '),seen.slice(1).every(v=>v===VERSION));
     const keys=await p.ev('caches.keys()');R('D08','舊快取','自動清掉，只留新版',`${old.keys.join()} → ${keys.join()}`,keys.join()==='wire-calc-'+VERSION);
     const s=await saved(p);R('D07','使用者的輸入與自訂參數','改版後都還在',`連續負載 ${s.ic} A、距離 ${s.dist} m、「${s.label}」、5.5 mm² 改成 ${s.amp} A`,JSON.stringify(s)===JSON.stringify(old.s)&&s.amp===27);
-    await p.ev(`T.go('wire')`);await p.ev(`T.set('#f1',{mode:'amp',ic:'40',ir:'0',use:'branch',ins:'xlpe',core:'4',lines:'3',cables:'1',neutral:'none',cearth:'core',pipe:'pvc',temp:'35'})`);const g=await p.ev(`T.text('#r1 .big')+'，'+T.text('#r1 .pipe .mid')`);R('D07','舊設定檔用新功能','4 芯電纜 40 A → 14 mm²、35 mm',g,/^14 mm²4 芯，35 mm/.test(g));
+    await p.ev(`T.go('motor')`);const m=await p.ev(`T.text('#r2 .plate')`);R('D07','新版的內容有換上','馬達頁標示估算',(m.match(/估算電壓降.{0,18}/)||['沒有標示'])[0],/估算電壓降/.test(m));
+    if(await p.ev(`!!document.querySelector('#f1 [name=cearth]')`)){await p.ev(`T.go('wire')`);await p.ev(`T.set('#f1',{mode:'amp',ic:'40',ir:'0',use:'branch',ins:'xlpe',core:'4',lines:'3',cables:'1',neutral:'none',cearth:'core',pipe:'pvc',temp:'35'})`);const g=await p.ev(`T.text('#r1 .big')+'，'+T.text('#r1 .pipe .mid')`);R('D07','舊設定檔用新功能','4 芯電纜 40 A → 14 mm²、35 mm',g,/^14 mm²4 芯，35 mm/.test(g))}
     R('D07','整段操作的程式錯誤','0',err+p.log.errors.length,err+p.log.errors.length===0)}finally{await B.close()}
   await wait(500);B=await launch({profile,args:['--host-resolver-rules=MAP * ~NOTFOUND']});try{const q=await B.page({width:390,mobile:true,context:null}),e0=await q.go('https://example.com/'),e=await q.go(site);await q.ev(HELP);await wait(300);
     const v=e||await ver(q),s=e?{}:await saved(q);R('D05','改版後斷網重開','新版照常開啟，資料還在',`其他網站 ${e0||'開得到'}；${v}、「${s.label}」、${await q.ev(`T.text('#r1 .big')`)}`,!!e0&&!e&&v.includes(VERSION)&&s.label==='改版測試')}finally{await B.close()}

@@ -61,6 +61,8 @@ section('馬達壓降：法規案例', () => {
   eq('連續計算上千次後結果不變', FL({ volt: 400, power: 50 }), ['calc', 71.98, '50 mm²']);
   r = MO({ up: null }); eq('上游壓降不知道時要說明', [/檢核 14 mm²：估算壓降.*本段沒有超過上限/.test(C.motorText(P, r)), /要在 2\.49% 以內，合計才不超過 5%/.test(C.motorText(P, r)), r.notes.some(n => /還沒確認/.test(n.text))], [true, true, true]);
   eq('上游填 0 就照 0 計算', /上游/.test(C.motorText(P, MO({}))), false);
+  // 沒超過、超過 3%、加上游超過 5%、電流不足、沒有單條線徑可用：都要標「估算」，不能寫合格。「上游壓降」是使用者填的，不算
+  eq('壓降標示估算，不寫合格', [{}, { up: null }, { dist: 100 }, { up: 2.6 }, { wire: '5.5mm2' }, { dist: 3000 }].map(o => { const t = C.motorText(P, MO(o)); return [/檢核 \S+ mm²：估算壓降 /.test(t), /\n估算壓降 ≤ 3%：/.test(t), /；壓降為工程估算，/.test(t), /合格|超標|(?<!估算|上游)壓降 [\d≤]/.test(t)]; }), Array(6).fill([true, true, true, false]));
 });
 
 const LK = o => C.lookup(P, { wire: '5.5mm2', ins: 'pvc', pipe: 'pvc', term: 75, temp: '35', m: 3, ...o });
