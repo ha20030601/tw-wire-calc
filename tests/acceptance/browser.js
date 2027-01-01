@@ -65,4 +65,4 @@ async function suite(name,opt,run){
   const bad=rows.filter(r=>!r.ok);console.log(`${bad.length?'✗':'✓'} ${name}（${B.version.product}）${rows.length} 項，不符 ${bad.length}，${((Date.now()-t)/1000).toFixed(1)} 秒`);for(const b of bad)console.log('   ✗',b.id,b.what,'→',b.got.slice(0,160));
 }
 const main=(...a)=>suite(...a).catch(e=>{console.error('✗',a[0],e);process.exit(1)});
-module.exports={launch,wait,HELP,EXE,OUT,SCREENS,TMP,URL:URL_,main};
+module.exports={launch,wait,HELP,EXE,OUT,SCREENS,TMP,VERSION,URL:URL_,main};

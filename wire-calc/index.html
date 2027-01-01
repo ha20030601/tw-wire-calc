@@ -795,11 +795,11 @@ function motorText(P,r){
   const x=r.x,t=r.test,src={table:'規則表列',calc:'公式計算',man:'手動輸入'}[r.src];
   const L=['【馬達拉線與電壓降】',`馬達：${x.power} ${x.unit}，${x.phase}Φ ${x.volt} V，功因 ${x.pf}`,`滿載電流：${amps(r.I)}（${src}），導線至少 ${amps(r.need)}`,
     `條件：單趟 ${x.dist} m，${PIPES[x.pipe].name}，${INS[x.ins]}${x.ins==='xlpe'&&x.pipe!=='pvc'?`（端子 ${x.term}°C）`:''}，周溫 ${x.temp}°C${x.up==null?'，上游壓降沒有填':x.up?`，上游壓降 ${x.up}%`:''}`,
-    `檢核 ${t.wire.name}：壓降 ${f2(t.v)} V（${f2(t.pct)}%）${t.okV?(x.up==null?'本段合格':'合格'):'超標'}${t.byZ?`，簡化公式為 ${f2(t.simple)} V（${f2(t.simple/x.volt*100)}%）`:''}；安全電流 ${t.cap==null?'未列':amps(t.cap)} ${t.okA?'足夠':'不足'}`,
-    `滿足 ${r.K} 倍電流：${r.byAmp?r.byAmp.name:'超過 325 mm²'}`,`滿足壓降 ≤ ${r.limit}%：${r.byDrop?r.byDrop.name:'超過 325 mm²'}`];
-  if(r.wire){const d=r.drop(r.wire);L.push(`最終建議線徑：${r.wire.name}（壓降 ${f2(d.pct)}%）`,`${pipeText(x,r.pipe)}，${r.n} 條＋地線 1 條`);if(x.up==null)L.push('注意：'+upstream(r,d.pct))}
-  else L.push('最終建議：單條 325 mm² 仍不合格，請改並聯、升壓或縮短距離');
-  L.push(...(hasOwn(r)?[OWN]:[]),articles(r.notes,19,25,PIPES[x.pipe].art)+'；壓降取簡化公式與阻抗法較大者');
+    `檢核 ${t.wire.name}：估算壓降 ${f2(t.v)} V（${f2(t.pct)}%）${t.okV?(x.up==null?'本段沒有超過上限':'沒有超過上限'):'超過上限'}${t.byZ?`，簡化公式為 ${f2(t.simple)} V（${f2(t.simple/x.volt*100)}%）`:''}；安全電流 ${t.cap==null?'未列':amps(t.cap)} ${t.okA?'足夠':'不足'}`,
+    `滿足 ${r.K} 倍電流：${r.byAmp?r.byAmp.name:'超過 325 mm²'}`,`估算壓降 ≤ ${r.limit}%：${r.byDrop?r.byDrop.name:'超過 325 mm²'}`];
+  if(r.wire){const d=r.drop(r.wire);L.push(`最終建議線徑：${r.wire.name}（估算壓降 ${f2(d.pct)}%）`,`${pipeText(x,r.pipe)}，${r.n} 條＋地線 1 條`);if(x.up==null)L.push('注意：'+upstream(r,d.pct))}
+  else L.push('最終建議：單條 325 mm² 仍不能同時滿足電流與壓降，請改並聯、升壓或縮短距離');
+  L.push(...(hasOwn(r)?[OWN]:[]),articles(r.notes,19,25,PIPES[x.pipe].art)+'；壓降為工程估算，取簡化公式與阻抗法較大者');
   return [...L,lawLine(P)].join('\n');
 }
 
@@ -811,7 +811,7 @@ if(typeof module!=='undefined')module.exports=WireCalc;
 <script id="report">
 /* 問題回報：只在本機整理文字，不連線、不上傳，也不含任何金鑰。可單獨在 Node 測試。 */
 const Report=(()=>{
-const APP={version:'3.1.0',repo:'ha20030601/tw-wire-calc'};
+const APP={version:'3.1.1',repo:'ha20030601/tw-wire-calc'};
 const HOME=`https://github.com/${APP.repo}`;
 const TYPES=[['calc','計算結果錯誤'],['law','法規或參數疑問'],['wire','配管或線徑問題'],['ui','手機介面及操作問題'],['offline','離線功能問題'],['idea','功能改善建議'],['other','其他問題']];
 const FIELDS=[['detail','問題描述'],['steps','操作步驟'],['expect','預期結果'],['actual','實際結果']];
@@ -854,7 +854,7 @@ const num=s=>{
   if(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t))t=t.replace(/,/g,'');else if(/^(\d*,\d{0,2}|0?,\d+)$/.test(t))t=t.replace(',','.');
   return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN;
 };
-const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
+const nb=h=>h.replace(/(\d) (?=(mm|A|V|HP|kW)\b)/g,'$1\u00a0').replace(/≤ (?=\d)/g,'≤\u00a0').replace(/mm \(/g,'mm\u00a0('); // 數字與單位不拆行
 const n1=v=>v.toLocaleString('en-US',{maximumFractionDigits:1}),mult=f=>'×'+(Number.isInteger(C.round(f*10,6))?f.toFixed(1):f.toFixed(2));
 
 /* ---- 參數讀寫 ---- */
@@ -959,11 +959,11 @@ function drawMotor(){
   $('#f2-fla').textContent=r.fla?C.amps(r.fla)+(r.flaOwn?'（自訂）':''):'表未列';$('#f2-calc').textContent=C.amps(r.calc);
   $('#f2-src').textContent=x.src==='table'&&!r.fla?'這個馬力或電壓不在規則表列，改用公式計算。':r.fla?`規則第 214 條以表列值選線；壓降用這裡選的電流計算。`:'';
   const red=ok=>ok?'':' red',capText=t.cap==null?'規則未列':C.amps(t.cap);
-  const alarms=[t.pct>r.limit+1e-9&&`壓降 ${t.pct.toFixed(2)}% 超過 ${r.limit}%，線徑太小。`,t.pct<=r.limit+1e-9&&!t.okV&&`加上游 ${x.up}% 合計 ${t.total.toFixed(2)}%，超過 ${r.limitAll}%。`,!t.okA&&`電流不足：安全電流 ${capText}，需要 ${C.amps(r.need)}。`,!t.okMin&&`小型電動機分路至少要 ${r.small.name}。`].filter(Boolean);
-  const test=`<div class="plate"><h3>檢核 ${t.wire.name} ${t.wire.kind}</h3><div class="pair"><div><p>電壓降</p><p class="mid${red(t.okV)}">${t.v.toFixed(2)} V</p></div><div><p>壓降百分比</p><p class="mid${red(t.okV)}">${t.pct.toFixed(2)}%</p></div></div>${alarms.length?alarms.map(a=>`<p class="alarm red">${a}</p>`).join(''):`<p class="alarm">${x.up==null?'本段合格':'合格'}：安全電流 ${capText}，壓降在 ${r.limit}% 以內。</p>${x.up==null?`<p class="todo">${C.upstream(r,t.pct)}。</p>`:''}`}<p class="hint">簡化公式 ${t.simple.toFixed(2)} V（${pc(t.simple)}），阻抗法 ${t.z.toFixed(2)} V（${pc(t.z)}），取較大者</p></div>`;
-  const conds=`<dl class="rows">${row(`${r.K} 倍電流`,r.byAmp?`${r.byAmp.name}，${C.amps(r.amp(r.byAmp).cap)}`:'超過 325 mm²')}${row(`壓降 ≤ ${r.limit}%`,r.byDrop?`${r.byDrop.name}，${r.drop(r.byDrop).pct.toFixed(2)}%`:'超過 325 mm²')}</dl>`;
+  const alarms=[t.pct>r.limit+1e-9&&`估算壓降 ${t.pct.toFixed(2)}% 超過 ${r.limit}%，線徑太小。`,t.pct<=r.limit+1e-9&&!t.okV&&`估算壓降加上游 ${x.up}% 合計 ${t.total.toFixed(2)}%，超過 ${r.limitAll}%。`,!t.okA&&`電流不足：安全電流 ${capText}，需要 ${C.amps(r.need)}。`,!t.okMin&&`小型電動機分路至少要 ${r.small.name}。`].filter(Boolean);
+  const test=`<div class="plate"><h3>檢核 ${t.wire.name} ${t.wire.kind}</h3><div class="pair"><div><p>估算電壓降</p><p class="mid${red(t.okV)}">${t.v.toFixed(2)} V</p></div><div><p>估算百分比</p><p class="mid${red(t.okV)}">${t.pct.toFixed(2)}%</p></div></div>${alarms.length?alarms.map(a=>`<p class="alarm red">${a}</p>`).join(''):`<p class="alarm">安全電流 ${capText} 足夠，${x.up==null?`本段估算壓降沒有超過 ${r.limit}%`:`估算壓降沒有超過 ${r.limit}%，加上游沒有超過 ${r.limitAll}%`}。</p>${x.up==null?`<p class="todo">${C.upstream(r,t.pct)}。</p>`:''}`}<p class="hint">簡化公式 ${t.simple.toFixed(2)} V（${pc(t.simple)}），阻抗法 ${t.z.toFixed(2)} V（${pc(t.z)}），取較大者。壓降是工程估算，不保證符合法規。</p></div>`;
+  const conds=`<dl class="rows">${row(`${r.K} 倍電流`,r.byAmp?`${r.byAmp.name}，${C.amps(r.amp(r.byAmp).cap)}`:'超過 325 mm²')}${row(`估算壓降 ≤ ${r.limit}%`,r.byDrop?`${r.byDrop.name}，${r.drop(r.byDrop).pct.toFixed(2)}%`:'超過 325 mm²')}</dl>`;
   const d=w&&r.drop(w);
-  const final=w?`<div class="plate"><h3>最終建議線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>壓降 <b>${d.v.toFixed(2)} V，${d.pct.toFixed(2)}%</b>；安全電流 <b>${C.amps(r.amp(w).cap)}</b></p><p class="hint">${x.up==null?'本段':''}同時滿足 ${r.K} 倍電流與壓降 ≤ ${r.limit}%</p>${x.up==null?`<p class="todo">${C.upstream(r,d.pct)}。</p>`:''}</div>`:`<div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">單條 325 mm² 仍不能同時滿足電流與壓降。大線徑的壓降主要來自電抗，再加粗也有限；請改並聯導線（每條 50 mm² 以上，規則第 22 條）、提高電壓或縮短距離。</p></div>`;
+  const final=w?`<div class="plate"><h3>最終建議線徑</h3><p class="big">${w.name}<small>${w.kind}</small></p><p>估算壓降 <b>${d.v.toFixed(2)} V，${d.pct.toFixed(2)}%</b>；安全電流 <b>${C.amps(r.amp(w).cap)}</b></p><p class="hint">${x.up==null?'本段':''}同時滿足 ${r.K} 倍電流與估算壓降 ≤ ${r.limit}%</p>${x.up==null?`<p class="todo">${C.upstream(r,d.pct)}。</p>`:''}</div>`:`<div class="plate"><h3>超出單條導線範圍</h3><p class="alarm red">單條 325 mm² 仍不能同時滿足電流與壓降。大線徑的壓降主要來自電抗，再加粗也有限；請改並聯導線（每條 50 mm² 以上，規則第 22 條）、提高電壓或縮短距離。</p></div>`;
   $('#r2').innerHTML=nb(`<div class="stats">${cell('額定運轉電流 I',C.amps(r.I),{table:r.listed?.up?`以大一級 ${C.hpName(r.listed.hp)} HP 計`:r.flaOwn?'表列值（自訂）':'規則表列值',calc:'公式計算',man:'手動輸入'}[r.src])}${cell(`導線至少 ${r.K} 倍`,C.amps(r.need),r.base>r.I?`以表列 ${r.fla} A 計`:'')}</div>${test}${final}${conds}${w?pipeBlock(r.pipe):''}${basisBlock(r.notes)}${COPY}`);
 }
 
@@ -1258,8 +1258,8 @@ function drawBar(){
   let big='請先填好輸入欄位',sub='',red=false;
   if(r?.wire){
     big=`${r.wire.name}・${r.pipe.size?`${r.x.pipe.toUpperCase()} ${r.pipe.size.mm} mm`:'請分管'}`;
-    if(t&&!(t.okA&&t.okV&&t.okMin)){sub=`檢核的 ${t.wire.name} ${[!t.okV&&`壓降 ${t.pct.toFixed(2)}%`,!t.okA&&'電流不足',t.okA&&t.okV&&'低於最小線徑'].filter(Boolean).join('，')}`;red=true}
-    else sub=[t?`壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,t&&r.x.up==null?'上游未填':r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
+    if(t&&!(t.okA&&t.okV&&t.okMin)){sub=`檢核的 ${t.wire.name} ${[!t.okV&&`估算壓降 ${t.pct.toFixed(2)}%`,!t.okA&&'電流不足',t.okA&&t.okV&&'低於最小線徑'].filter(Boolean).join('，')}`;red=true}
+    else sub=[t?`估算壓降 ${r.drop(r.wire).pct.toFixed(2)}%`:`NFB ${r.R} A`,t&&r.x.up==null?'上游未填':r.pipe.size&&`占積率 ${r.pipe.pct.toFixed(1)}%`].filter(Boolean).join('・');
   }else if(r){big='超出單條導線範圍';sub='請改並聯或分管';red=true}
   bar.innerHTML=nb(`<a href="${tab==='motor'?'#r2':'#r1'}" data-jump><strong>${esc(big)}</strong><span class="${red?'red':''}">${esc(sub)}</span></a><button class="btn" type="button" data-copy>複製結果</button>`);
 }

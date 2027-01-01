@@ -76,27 +76,27 @@
   },
   "馬達壓降 3Φ pvc/pvc": {
    "n": 540,
-   "sha256": "7db3e638790fe3b3fcb2bac48bcf087fabcf8ff20105a4d7bf6ab40dcbe3d41a"
+   "sha256": "17b9dfe027d997f535db8d60f3b1a16b9ae10f62c7feb4955c9b6c25a47d014b"
   },
   "馬達壓降 3Φ xlpe/emt": {
    "n": 540,
-   "sha256": "8093fbbfab9fcea89a01868fcfa0de934a79ba4647097f4698f803430a3bde33"
+   "sha256": "73a4f5c2bb6fcf4f9a1240a8966a545e01fae8e348b514c529c77a58b3562f8f"
   },
   "馬達壓降 3Φ xlpe/rsg": {
    "n": 540,
-   "sha256": "e8f4bb4150c6158dd6a3ae30da63e1ff20a94f5dd9032868a6e66fa3bd18c340"
+   "sha256": "db29bcd5a614384456b6f86881dc47f25ce3b9ccb780d2ecfe81ed6bc927b224"
   },
   "馬達壓降 1Φ pvc/pvc": {
    "n": 540,
-   "sha256": "00be8b598691f0b31562c091eb0a8ee3fdd09e0c51f7f10b4f73531655dc0aec"
+   "sha256": "f81aa3063e4276ce807dbe973e02129a470451e18e7c800953ae2ffc6293a4b5"
   },
   "馬達壓降 1Φ xlpe/emt": {
    "n": 540,
-   "sha256": "7e6100901727b7898132ddf571a7c8c2e58b8647ae0db1a62bafa9c1f2e0c9c8"
+   "sha256": "5c1414139c204db7ae9a84e86f472986d96f1eb8dd34f33a1b3a12cb712d00ba"
   },
   "馬達壓降 1Φ xlpe/rsg": {
    "n": 540,
-   "sha256": "ad39aeb173885c72381b70f1c11821656abbfad5deb1fc1423670e7c539e62fb"
+   "sha256": "b41800990e582194e729a460aa506fab670141dec11ac781f3a50ff1db709ea5"
   }
  },
  "samples": {
